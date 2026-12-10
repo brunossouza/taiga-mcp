@@ -3,6 +3,21 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.2] - 2026-12-10
+
+### CI
+
+- Workflow de release extrai as notas da seção correspondente do `CHANGELOG.md` e as
+  publica no corpo da release (`body_path`), acabando com releases de corpo vazio.
+- Actions atualizados para o runtime Node 24: `actions/checkout@v7`,
+  `Swatinem/rust-cache@v2.9.3` e `softprops/action-gh-release@v3`.
+- O marcador "Latest" passa a ser decidido por versão: apenas a maior versão estável
+  recebe `--latest`, então empurrar várias tags de uma vez não elege mais uma versão
+  antiga como a mais recente.
+- Tags de pré-release (`-rc.`, `-beta.`, `-alpha.`) são publicadas como prerelease e
+  nunca viram latest.
+- Concorrência por tag no workflow de release.
+
 ## [1.0.1] - 2026-12-10
 
 ### Documentação
