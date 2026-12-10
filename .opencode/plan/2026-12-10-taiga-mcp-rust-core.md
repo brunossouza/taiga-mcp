@@ -32,7 +32,9 @@
 - [x] **v0.8.1** (`v0.8.1`, 2026-12-10) — empacotamento adaptado a Podman
       (`Containerfile`, `compose.yaml`, docs) e imagem validada com
       `podman build`/`podman run`.
-- [ ] 1.0.0 (congelamento de assinaturas com base no snapshot)
+- [x] **v1.0.0** (`v1.0.0`, 2026-12-10) — contrato público congelado: política de
+      estabilidade (`docs/STABILITY.md`), referência gerada (`docs/tools.md`), política
+      de segurança (`SECURITY.md`) e testes de sincronia do contrato.
 
 ---
 
