@@ -28,13 +28,45 @@ com paridade de nomes de tools no conjunto principal.
 
 ## Instalação
 
+### via mise (recomendado)
+
+```bash
+# global: fica disponível em qualquer diretório
+mise use -g github:brunossouza/taiga-mcp
+
+# por projeto: grava/atualiza o .mise.toml do diretório atual
+mise use github:brunossouza/taiga-mcp
+```
+
+O mise baixa o binário do GitHub Releases correspondente à sua plataforma
+(Linux e macOS em x86_64/aarch64, Windows em x86_64) e o coloca no `PATH`:
+
+```bash
+taiga-mcp --version   # taiga-mcp 1.0.0
+```
+
+Para fixar uma versão: `mise use -g github:brunossouza/taiga-mcp@1.0.0`.
+
+> Se você usa `minimum_release_age` (cooldown de releases novas), a versão recém-publicada
+> pode ficar oculta até passar o período. Libere pontualmente com
+> `MISE_MINIMUM_RELEASE_AGE=0 mise use -g github:brunossouza/taiga-mcp`.
+
+### via cargo
+
 ```bash
 cargo install --path .
+# ou, direto do repositório
+cargo install --git https://github.com/brunossouza/taiga-mcp
 # ou
 cargo build --release   # binário em target/release/taiga-mcp
 ```
 
 Requisito de compilação: Rust 1.88+ (edition 2024).
+
+### binários pré-compilados
+
+Linux (x86_64/aarch64), macOS (x86_64/aarch64) e Windows (x86_64) em
+[Releases](https://github.com/brunossouza/taiga-mcp/releases), com checksums SHA-256.
 
 ## Configuração
 

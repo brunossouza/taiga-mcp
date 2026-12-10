@@ -3,6 +3,15 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.1] - 2026-12-10
+
+### Documentação
+
+- README ganha seção de instalação via `mise` (`mise use -g github:brunossouza/taiga-mcp`
+  e `mise use github:brunossouza/taiga-mcp`), validada contra o release 1.0.0.
+- Instalação reorganizada em três caminhos: mise, cargo e binários pré-compilados.
+- Nota sobre `minimum_release_age` ocultando releases recém-publicadas.
+
 ## [1.0.0] - 2026-12-10
 
 Primeiro release estável. A superfície pública (nomes, descrições e JSON Schemas das
