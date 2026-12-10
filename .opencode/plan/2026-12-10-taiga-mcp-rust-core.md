@@ -10,7 +10,10 @@
 - [x] **v0.1.0** (`v0.1.0`, 2026-12-10) — Épicos 0, 1 e 2 concluídos; T3.1–T3.4
       entregues (69 tools de paridade) + `taiga_userstories_bulk_update_milestone`;
       testes unitários/`wiremock`/paridade; CI; README/CHANGELOG/CONTRIBUTING.
-- [ ] T3.5 (attachments write: create/update/delete × 5 domínios)
+- [x] **v0.2.0** (`v0.2.0`, 2026-12-10) — T3.5 concluído: upload/edição/exclusão de
+      anexos nos três domínios do núcleo (9 tools), sandbox de upload, base64,
+      limite de tamanho e 13 testes novos.
+- [ ] Anexos para epics (quando M2)
 - [ ] T4.2–T4.5 (E2E com Taiga em Docker, snapshot de schema dedicado,
       conformidade no CI)
 - [ ] T5.1–T5.2 (Dockerfile, compose) e T5.4 (release de binários)
