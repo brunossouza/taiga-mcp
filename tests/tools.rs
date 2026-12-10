@@ -112,6 +112,7 @@ fn update_tools_require_version() {
         "taiga_userstories_update",
         "taiga_tasks_update",
         "taiga_issues_update",
+        "taiga_epics_update",
     ] {
         let tool = router.get(name).expect("tool exists");
         let required = tool

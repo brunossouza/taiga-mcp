@@ -20,6 +20,7 @@ pub enum Domain {
     UserStory,
     Task,
     Issue,
+    Epic,
 }
 
 impl Domain {
@@ -28,6 +29,7 @@ impl Domain {
             Self::UserStory => "/userstories/attachments",
             Self::Task => "/tasks/attachments",
             Self::Issue => "/issues/attachments",
+            Self::Epic => "/epics/attachments",
         }
     }
 
@@ -36,6 +38,7 @@ impl Domain {
             Self::UserStory => "User story attachment",
             Self::Task => "Task attachment",
             Self::Issue => "Issue attachment",
+            Self::Epic => "Epic attachment",
         }
     }
 }
@@ -381,6 +384,39 @@ impl TaigaServer {
         Parameters(params): Parameters<IdParams>,
     ) -> CallToolResult {
         delete(self, Domain::Issue, params).await
+    }
+
+    #[tool(
+        name = "taiga_epics_attachment_create",
+        description = "Upload an attachment to an epic (file_path or content_base64)."
+    )]
+    pub async fn epics_attachment_create(
+        &self,
+        Parameters(params): Parameters<AttachmentCreateParams>,
+    ) -> CallToolResult {
+        create(self, Domain::Epic, params).await
+    }
+
+    #[tool(
+        name = "taiga_epics_attachment_update",
+        description = "Update an epic attachment description or deprecation flag."
+    )]
+    pub async fn epics_attachment_update(
+        &self,
+        Parameters(params): Parameters<AttachmentUpdateParams>,
+    ) -> CallToolResult {
+        update(self, Domain::Epic, params).await
+    }
+
+    #[tool(
+        name = "taiga_epics_attachment_delete",
+        description = "Delete an epic attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+    )]
+    pub async fn epics_attachment_delete(
+        &self,
+        Parameters(params): Parameters<IdParams>,
+    ) -> CallToolResult {
+        delete(self, Domain::Epic, params).await
     }
 }
 
