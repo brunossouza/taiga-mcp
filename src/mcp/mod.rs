@@ -65,6 +65,9 @@ impl TaigaServer {
         router.merge(Self::resolver_router());
         router.merge(Self::search_router());
         router.merge(Self::timeline_router());
+        router.merge(Self::history_router());
+        router.merge(Self::webhooks_router());
+        router.merge(Self::export_import_router());
         router.merge(Self::attachments_router());
 
         if self.config.toolset == Toolset::Core {
