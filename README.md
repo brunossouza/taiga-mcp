@@ -6,10 +6,15 @@ Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stor
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v0.4.0
+## Estado atual — v0.5.0
 
-- **148 tools**: 69 do conjunto de paridade principal (projects, user stories, tasks, issues)
-  + 79 em epics, milestones, wiki, memberships, roles, users e escrita de anexos.
+- **172 tools** cobrindo projects, user stories, tasks, issues, epics, milestones, wiki,
+  memberships, roles, users, statuses/taxonomias, custom attributes, resolver, search,
+  timeline e anexos.
+- Os 69 tools de paridade principal mantêm os mesmos nomes do servidor de referência.
+- Statuses e custom attributes são consolidados em tools genéricas com enum
+  (`taiga_statuses_*` e `taiga_custom_attributes_*`) em vez de dezenas de tools
+  quase idênticas.
 - Cliente HTTP com login/refresh de token, `Retry-After`, backoff, controle de concorrência e limite de resposta.
 - Concorrência otimista (OCC): updates exigem `version`; conflitos retornam mensagem acionável.
 - Paginação com `page`/`page_size`/`all` e envelope com metadados `x-pagination-*`.
@@ -88,6 +93,10 @@ O servidor fala JSON-RPC por stdin/stdout; logs vão para stderr.
 | Memberships | 6 | `taiga_memberships_create`, `taiga_memberships_bulk_create`, `taiga_memberships_update` |
 | Roles | 5 | `taiga_roles_create`, `taiga_roles_update`, `taiga_roles_delete` |
 | Users | 8 | `taiga_users_me`, `taiga_users_stats`, `taiga_users_contacts` |
+| Statuses/taxonomias | 6 | `taiga_statuses_list`, `taiga_statuses_bulk_update_order` (enum: statuses, tipos, prioridades, severidades, points) |
+| Custom attributes | 7 | `taiga_custom_attributes_create`, `taiga_custom_attributes_values_update` (enum: epic, userstory, task, issue) |
+| Resolver | 7 | `taiga_resolver_project`, `taiga_resolver_userstory`, `taiga_resolver_wiki` |
+| Search / Timeline | 4 | `taiga_search`, `taiga_timeline_project` |
 | Anexos | 15 extras | `taiga_userstories_attachment_create`, `taiga_epics_attachment_update`, `taiga_wiki_attachment_delete` |
 
 Convenções:
@@ -122,10 +131,14 @@ Testes de integração usam `wiremock` e não precisam de instância Taiga real.
 | 0.2.0 | anexos: upload (arquivo sandbox/base64), edição e exclusão |
 | 0.3.0 | epics (CRUD, relacionamento com user stories, anexos) e milestones |
 | 0.4.0 | wiki (páginas, links, anexos), memberships, roles e users |
-| 0.5.0 | statuses, custom attributes, resolver, search e timeline |
+| 0.5.0 | statuses/taxonomias, custom attributes, resolver, search e timeline |
 | 0.6.0 | webhooks, export/import e history |
 | 0.7.0 | Docker, release de binários, transporte HTTP e hardening |
-| 1.0.0 | cobertura completa da API, congelamento de assinaturas e paridade total |
+| 1.0.0 | cobertura completa da API e congelamento de assinaturas |
+
+> O servidor de referência expõe ~227 tools porque gera 42 tools de statuses e 28 de
+> custom attributes em loop. Aqui os mesmos domínios são atendidos por 13 tools
+> genéricas, reduzindo o consumo de contexto sem perder cobertura.
 
 Detalhes em [`.opencode/plan/`](.opencode/plan).
 
