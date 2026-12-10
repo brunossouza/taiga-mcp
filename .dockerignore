@@ -1,0 +1,11 @@
+target
+.git
+.gitignore
+.github
+.env
+.env.*
+.opencode
+tests
+*.log
+Dockerfile
+docker-compose.yml

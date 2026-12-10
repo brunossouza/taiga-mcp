@@ -1,0 +1,14 @@
+services:
+  taiga-mcp:
+    build: .
+    image: taiga-mcp:0.7.0
+    env_file:
+      - .env
+    environment:
+      # Host headers accepted by the HTTP transport. Add your public hostname
+      # when exposing the service beyond localhost.
+      TAIGA_HTTP_ALLOWED_HOSTS: localhost,127.0.0.1
+    ports:
+      - "8080:8080"
+    command: ["--transport", "http", "--bind", "0.0.0.0:8080"]
+    restart: unless-stopped

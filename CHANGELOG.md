@@ -3,6 +3,25 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.7.0] - 2026-12-10
+
+### Adicionado
+
+- Transporte Streamable HTTP em `/mcp` (`--transport http --bind ...`), com sessões
+  gerenciadas pelo `LocalSessionManager` do `rmcp`.
+- Validação de `Host` (`--allowed-hosts` / `TAIGA_HTTP_ALLOWED_HOSTS`), limite de corpo
+  (`--max-body-bytes` / `TAIGA_HTTP_MAX_BODY_BYTES`) e shutdown gracioso em
+  SIGINT/SIGTERM.
+- `Dockerfile` multi-stage com `cargo-chef`, imagem não-root e `docker-compose.yml`.
+- Workflow de release publicando binários Linux (x86_64/aarch64), macOS (x86_64/aarch64)
+  e Windows com checksums SHA-256.
+- Testes de integração do transporte HTTP (initialize, sessão e `tools/list`) e de
+  rejeição de `Host` forjado.
+
+### Alterado
+
+- `--transport` agora aceita `stdio` e `http` (antes só existia stdio).
+
 ## [0.6.0] - 2026-12-10
 
 ### Adicionado
