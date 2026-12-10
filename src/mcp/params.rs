@@ -535,6 +535,260 @@ pub struct UserListParams {
     pub filters: Option<Filters>,
 }
 
+// -------------------------------------------------------------- taxonomies
+
+/// Status-like configuration lists (statuses, types, priorities, severities, points).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum TaxonomyResource {
+    /// User story statuses (`/userstory-statuses`).
+    UserStoryStatus,
+    /// Task statuses (`/task-statuses`).
+    TaskStatus,
+    /// Issue statuses (`/issue-statuses`).
+    IssueStatus,
+    /// Issue types (`/issue-types`).
+    IssueType,
+    /// Issue priorities (`/priorities`).
+    Priority,
+    /// Issue severities (`/severities`).
+    Severity,
+    /// Story point values (`/points`), which also require `value`.
+    Points,
+}
+
+impl TaxonomyResource {
+    pub fn endpoint(self) -> &'static str {
+        match self {
+            Self::UserStoryStatus => "/userstory-statuses",
+            Self::TaskStatus => "/task-statuses",
+            Self::IssueStatus => "/issue-statuses",
+            Self::IssueType => "/issue-types",
+            Self::Priority => "/priorities",
+            Self::Severity => "/severities",
+            Self::Points => "/points",
+        }
+    }
+
+    pub fn bulk_field(self) -> &'static str {
+        match self {
+            Self::UserStoryStatus => "bulk_userstory_statuses",
+            Self::TaskStatus => "bulk_task_statuses",
+            Self::IssueStatus => "bulk_issue_statuses",
+            Self::IssueType => "bulk_issue_types",
+            Self::Priority => "bulk_priorities",
+            Self::Severity => "bulk_severities",
+            Self::Points => "bulk_points",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaxonomyListParams {
+    /// Which taxonomy to read.
+    pub resource: TaxonomyResource,
+    /// Project id.
+    pub project: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaxonomyCreateParams {
+    /// Which taxonomy to write.
+    pub resource: TaxonomyResource,
+    /// Project id.
+    pub project: i64,
+    /// Display name.
+    pub name: String,
+    /// HEX color, e.g. `#AABBCC`.
+    pub color: Option<String>,
+    pub order: Option<i64>,
+    pub is_closed: Option<bool>,
+    /// Numeric value (only for the `points` resource).
+    pub value: Option<f64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaxonomyUpdateParams {
+    /// Which taxonomy to update.
+    pub resource: TaxonomyResource,
+    /// Item id.
+    pub id: i64,
+    pub name: Option<String>,
+    pub color: Option<String>,
+    pub order: Option<i64>,
+    pub is_closed: Option<bool>,
+    pub value: Option<f64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaxonomyByIdParams {
+    /// Which taxonomy to access.
+    pub resource: TaxonomyResource,
+    /// Item id.
+    pub id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaxonomyBulkOrderParams {
+    /// Which taxonomy to reorder.
+    pub resource: TaxonomyResource,
+    /// Project id.
+    pub project: i64,
+    /// List of `[id, order]` pairs.
+    pub bulk_orders: Vec<[i64; 2]>,
+}
+
+// ------------------------------------------------------- custom attributes
+
+/// Entities that support custom attributes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum CustomAttributeEntity {
+    Epic,
+    Userstory,
+    Task,
+    Issue,
+}
+
+impl CustomAttributeEntity {
+    pub fn definitions(self) -> &'static str {
+        match self {
+            Self::Epic => "/epic-custom-attributes",
+            Self::Userstory => "/userstory-custom-attributes",
+            Self::Task => "/task-custom-attributes",
+            Self::Issue => "/issue-custom-attributes",
+        }
+    }
+
+    pub fn values(self) -> &'static str {
+        match self {
+            Self::Epic => "/epics/custom-attributes-values",
+            Self::Userstory => "/userstories/custom-attributes-values",
+            Self::Task => "/tasks/custom-attributes-values",
+            Self::Issue => "/issues/custom-attributes-values",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct CustomAttributeListParams {
+    /// Entity whose attributes are listed.
+    pub entity: CustomAttributeEntity,
+    /// Project id.
+    pub project: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct CustomAttributeCreateParams {
+    /// Entity that owns the attribute.
+    pub entity: CustomAttributeEntity,
+    /// Project id.
+    pub project: i64,
+    /// Attribute name.
+    pub name: String,
+    pub description: Option<String>,
+    pub order: Option<i64>,
+    /// `text`, `multiline`, `richtext`, `date`, `url`, `dropdown`, `checkbox` or `number`.
+    #[serde(rename = "type")]
+    #[schemars(rename = "type")]
+    pub attribute_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct CustomAttributeUpdateParams {
+    /// Entity that owns the attribute.
+    pub entity: CustomAttributeEntity,
+    /// Attribute id.
+    pub id: i64,
+    pub name: Option<String>,
+    pub description: Option<String>,
+    pub order: Option<i64>,
+    #[serde(rename = "type")]
+    #[schemars(rename = "type")]
+    pub attribute_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct CustomAttributeByIdParams {
+    /// Entity that owns the attribute.
+    pub entity: CustomAttributeEntity,
+    /// Attribute definition id.
+    pub id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct CustomAttributeValuesParams {
+    /// Entity instance whose values are read/written.
+    pub entity: CustomAttributeEntity,
+    /// Entity instance id (epic, user story, task or issue id).
+    pub id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct CustomAttributeValuesUpdateParams {
+    /// Entity instance whose values are written.
+    pub entity: CustomAttributeEntity,
+    /// Entity instance id.
+    pub id: i64,
+    /// Current object version (optimistic concurrency control).
+    pub version: u32,
+    /// Map of attribute id (as string) to value.
+    pub attributes_values: BTreeMap<String, Value>,
+    /// Optional description field kept by Taiga alongside the values.
+    pub description: Option<String>,
+}
+
+// ---------------------------------------------------------------- resolver
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ResolverProjectParams {
+    /// Project slug.
+    pub project: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ResolverProjectRefParams {
+    /// Project slug.
+    pub project: String,
+    /// Reference number inside the project.
+    pub r#ref: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ResolverProjectSlugParams {
+    /// Project slug.
+    pub project: String,
+    /// Slug of the milestone or wiki page.
+    pub slug: String,
+}
+
+// ------------------------------------------------------------ search/timeline
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct SearchParams {
+    /// Project id.
+    pub project: i64,
+    /// Text to search for.
+    pub text: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TimelineParams {
+    /// User or project id, depending on the timeline kind.
+    pub id: i64,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+}
+
 // -------------------------------------------------------------- milestones
 
 #[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
