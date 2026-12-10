@@ -3,6 +3,16 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.8.1] - 2026-12-10
+
+### Alterado
+
+- Empacotamento passa a ter Podman como alvo principal: `Containerfile` (symlink do
+  `Dockerfile`), `compose.yaml` (compatível com `podman-compose`, `podman compose` e
+  `docker compose`) e imagem sem tag versionada (`taiga-mcp:latest`).
+- README documenta os fluxos com `podman build`, `podman run`, `podman compose` e
+  `podman-compose`.
+
 ## [0.8.0] - 2026-12-10
 
 ### Adicionado

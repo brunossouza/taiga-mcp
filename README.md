@@ -106,16 +106,39 @@ taiga-mcp --transport http --bind 0.0.0.0:8080
 Proteções: requisições com `Host` fora da allowlist são rejeitadas (anti DNS rebinding),
 o corpo é limitado e o processo encerra graciosamente em SIGINT/SIGTERM.
 
-## Docker
+## Contêiner (Podman e Docker)
+
+O `Dockerfile` é compatível com Podman; há também um `Containerfile` (symlink) para
+quem usa a convenção do Podman. O `compose.yaml` funciona com `podman-compose`,
+`podman compose` e `docker compose`.
+
+### Podman
 
 ```bash
 cp .env.example .env   # preencha TAIGA_URL, TAIGA_USERNAME e TAIGA_PASSWORD
-docker compose up --build
+
+podman build -t taiga-mcp:latest .
+podman run --rm -p 8080:8080 --env-file .env taiga-mcp:latest
 # endpoint: http://localhost:8080/mcp
 ```
 
+Ou com compose (plugin ou standalone):
+
+```bash
+podman compose up --build -d     # plugin podman compose
+podman-compose up --build -d     # binário podman-compose
+podman-compose logs -f taiga-mcp
+```
+
+### Docker
+
+```bash
+docker compose up --build -d
+```
+
 A imagem roda como usuário não-root (`uid 10001`) e usa o transporte HTTP por padrão.
-Ao expor fora do host, ajuste `TAIGA_HTTP_ALLOWED_HOSTS` com o hostname público.
+Ao expor fora do host, ajuste `TAIGA_HTTP_ALLOWED_HOSTS` com o hostname público e
+publique a porta apenas na interface desejada (ex.: `-p 127.0.0.1:8080:8080`).
 
 ## Tools
 
