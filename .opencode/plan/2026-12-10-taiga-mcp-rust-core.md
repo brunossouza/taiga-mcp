@@ -29,6 +29,9 @@
       dourado das 189 tools, conformidade MCP via binário stdio e E2E opcional
       (`scripts/e2e.sh`). E2E com Taiga em Docker não executado (Docker indisponível
       na máquina), mas o teste e o script estão prontos.
+- [x] **v0.8.1** (`v0.8.1`, 2026-12-10) — empacotamento adaptado a Podman
+      (`Containerfile`, `compose.yaml`, docs) e imagem validada com
+      `podman build`/`podman run`.
 - [ ] 1.0.0 (congelamento de assinaturas com base no snapshot)
 
 ---
