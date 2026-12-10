@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: ${{ matrix.target }}
@@ -32,13 +36,13 @@ jobs:
             target: x86_64-pc-windows-msvc
             bin: taiga-mcp.exe
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
 
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install cross linker
         if: matrix.target == 'aarch64-unknown-linux-gnu'
@@ -49,6 +53,21 @@ jobs:
 
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }} --bin taiga-mcp
+
+      - name: Extract release notes from CHANGELOG
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v ver="$version" '
+            index($0, "## [" ver "]") == 1 { found = 1; next }
+            found && index($0, "## [") == 1 { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            printf 'See CHANGELOG.md for %s.\n' "$GITHUB_REF_NAME" > release-notes.md
+          fi
+          echo "--- release notes ---"
+          cat release-notes.md
 
       - name: Package (unix)
         if: runner.os != 'Windows'
@@ -66,11 +85,32 @@ jobs:
           (Get-FileHash "taiga-mcp-${{ matrix.target }}.zip" -Algorithm SHA256).Hash | Out-File "taiga-mcp-${{ matrix.target }}.zip.sha256"
 
       - name: Upload release asset
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
+          body_path: release-notes.md
+          make_latest: false
+          prerelease: ${{ contains(github.ref_name, '-rc.') || contains(github.ref_name, '-beta.') || contains(github.ref_name, '-alpha.') }}
           files: |
             taiga-mcp-${{ matrix.target }}.tar.gz
             taiga-mcp-${{ matrix.target }}.tar.gz.sha256
             taiga-mcp-${{ matrix.target }}.zip
             taiga-mcp-${{ matrix.target }}.zip.sha256
           fail_on_unmatched_files: false
+
+      # A single job decides "latest" by comparing versions, so pushing several
+      # tags at once cannot leave an older release marked as the newest one.
+      - name: Point latest at the newest stable release
+        if: matrix.target == 'x86_64-unknown-linux-gnu' && !contains(github.ref_name, '-')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(gh release list --exclude-drafts --limit 200 --json tagName,isPrerelease \
+            --jq '.[] | select(.isPrerelease == false) | .tagName' \
+            | sed 's/^v//' | sort -V | tail -1)
+          if [ "v${newest}" = "${GITHUB_REF_NAME}" ]; then
+            gh release edit "${GITHUB_REF_NAME}" --latest
+            echo "marked ${GITHUB_REF_NAME} as latest"
+          else
+            echo "${GITHUB_REF_NAME} is not the newest stable release (v${newest:-none}); leaving latest as is"
+          fi
