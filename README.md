@@ -162,7 +162,35 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-Testes de integração usam `wiremock` e não precisam de instância Taiga real.
+### Camadas de teste
+
+| Camada | Arquivo | Precisa de Taiga? |
+| --- | --- | --- |
+| Unidades (config, erros, MIME, política) | `src/**` | não |
+| Cliente HTTP (`wiremock`, auth/retry/OCC/paginação) | `tests/client.rs` | não |
+| Tools por domínio (`wiremock`) | `tests/{tools,attachments,epics,collab,taxonomy,ops}.rs` | não |
+| Transporte HTTP (initialize, sessão, `Host` forjado) | `tests/http.rs` | não |
+| Conformidade MCP via binário stdio | `tests/stdio.rs` | não |
+| **Snapshot das 189 assinaturas de tools** | `tests/schema.rs` + `tests/snapshots/tools.json` | não |
+| E2E opcional | `tests/e2e.rs` | **sim** |
+
+O snapshot em `tests/snapshots/tools.json` congela nomes, descrições e JSON Schemas.
+Qualquer mudança intencional deve ser confirmada com:
+
+```bash
+UPDATE_SNAPSHOTS=1 cargo test --test schema
+```
+
+E2E contra uma instância real:
+
+```bash
+TAIGA_E2E_URL=https://taiga.example.com \
+TAIGA_E2E_USERNAME=user TAIGA_E2E_PASSWORD=secret \
+  ./scripts/e2e.sh
+```
+
+O teste cria um projeto temporário, user story (com update via OCC), task, issue,
+consulta stats e busca, e remove o projeto no final.
 
 ## Roadmap
 
