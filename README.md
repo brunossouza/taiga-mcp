@@ -6,11 +6,14 @@ Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stor
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v0.6.0
+## Estado atual — v0.7.0
 
 - **189 tools** cobrindo projects, user stories, tasks, issues, epics, milestones, wiki,
   memberships, roles, users, statuses/taxonomias, custom attributes, resolver, search,
   timeline, history/comentários, webhooks, export/import e anexos.
+- Dois transportes: **stdio** (padrão) e **Streamable HTTP** em `/mcp`.
+- Hardening: validação de `Host`, limite de corpo, shutdown gracioso (SIGINT/SIGTERM),
+  timeout por requisição e semáforo de concorrência.
 - Os 69 tools de paridade principal mantêm os mesmos nomes do servidor de referência.
 - Statuses e custom attributes são consolidados em tools genéricas com enum
   (`taiga_statuses_*` e `taiga_custom_attributes_*`) em vez de dezenas de tools
@@ -79,6 +82,41 @@ Opcionais:
 
 O servidor fala JSON-RPC por stdin/stdout; logs vão para stderr.
 
+## Transportes
+
+### stdio (padrão)
+
+```bash
+taiga-mcp
+```
+
+### Streamable HTTP
+
+```bash
+taiga-mcp --transport http --bind 0.0.0.0:8080
+# endpoint MCP: http://localhost:8080/mcp
+```
+
+| Flag | Env | Default | Descrição |
+| --- | --- | --- | --- |
+| `--bind` | — | `127.0.0.1:8080` | endereço de escuta |
+| `--allowed-hosts` | `TAIGA_HTTP_ALLOWED_HOSTS` | loopback + host do bind | hosts aceitos no header `Host` |
+| `--max-body-bytes` | `TAIGA_HTTP_MAX_BODY_BYTES` | `8388608` | limite de corpo por requisição |
+
+Proteções: requisições com `Host` fora da allowlist são rejeitadas (anti DNS rebinding),
+o corpo é limitado e o processo encerra graciosamente em SIGINT/SIGTERM.
+
+## Docker
+
+```bash
+cp .env.example .env   # preencha TAIGA_URL, TAIGA_USERNAME e TAIGA_PASSWORD
+docker compose up --build
+# endpoint: http://localhost:8080/mcp
+```
+
+A imagem roda como usuário não-root (`uid 10001`) e usa o transporte HTTP por padrão.
+Ao expor fora do host, ajuste `TAIGA_HTTP_ALLOWED_HOSTS` com o hostname público.
+
 ## Tools
 
 | Domínio | Tools | Exemplos |
@@ -136,7 +174,7 @@ Testes de integração usam `wiremock` e não precisam de instância Taiga real.
 | 0.4.0 | wiki (páginas, links, anexos), memberships, roles e users |
 | 0.5.0 | statuses/taxonomias, custom attributes, resolver, search e timeline |
 | 0.6.0 | history/comentários, webhooks e export/import |
-| 0.7.0 | Docker, release de binários, transporte HTTP e hardening |
+| 0.7.0 | transporte Streamable HTTP, Docker, release de binários e hardening |
 | 1.0.0 | cobertura completa da API e congelamento de assinaturas |
 
 > O servidor de referência expõe ~227 tools porque gera 42 tools de statuses e 28 de
