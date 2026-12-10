@@ -3,6 +3,23 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.8.0] - 2026-12-10
+
+### Adicionado
+
+- Snapshot dourado das assinaturas das 189 tools (`tests/snapshots/tools.json`),
+  com atualização explícita via `UPDATE_SNAPSHOTS=1`. Serve como contrato para o
+  congelamento de assinaturas da 1.0.0.
+- Teste de conformidade MCP executando o binário real via stdio (`tests/stdio.rs`):
+  handshake, instruções do servidor, `tools/list` e erro de tool sem rede.
+- Teste E2E opcional contra instância Taiga viva (`tests/e2e.rs`) e `scripts/e2e.sh`:
+  projeto → user story (update com OCC) → task → issue → stats → search → cleanup.
+- Seção de camadas de teste no README.
+
+### Alterado
+
+- `tokio` passa a habilitar `process` e `io-util` para os testes de processo.
+
 ## [0.7.0] - 2026-12-10
 
 ### Adicionado

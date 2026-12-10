@@ -25,9 +25,11 @@
 - [x] **v0.7.0** (`v0.7.0`, 2026-12-10) — transporte Streamable HTTP, Dockerfile +
       compose, release de binários e hardening (Host allowlist, limite de corpo,
       shutdown gracioso).
-- [ ] T4.2–T4.5 (E2E com Taiga em Docker, snapshot de schema dedicado,
-      conformidade no CI)
-- [ ] T8.x adicionais e 1.0.0 (congelamento de assinaturas)
+- [x] **v0.8.0** (`v0.8.0`, 2026-12-10) — T4.3/T4.4/T4.5 concluídos: snapshot
+      dourado das 189 tools, conformidade MCP via binário stdio e E2E opcional
+      (`scripts/e2e.sh`). E2E com Taiga em Docker não executado (Docker indisponível
+      na máquina), mas o teste e o script estão prontos.
+- [ ] 1.0.0 (congelamento de assinaturas com base no snapshot)
 
 ---
 
