@@ -3,10 +3,14 @@
 pub mod attachments;
 pub mod epics;
 pub mod issues;
+pub mod memberships;
 pub mod milestones;
 pub mod projects;
+pub mod roles;
 pub mod tasks;
+pub mod users;
 pub mod userstories;
+pub mod wiki;
 
 use rmcp::model::CallToolResult;
 use serde::Serialize;
@@ -139,6 +143,47 @@ pub const EXTRA_TOOLS: &[&str] = &[
     "taiga_milestones_watch",
     "taiga_milestones_unwatch",
     "taiga_milestones_watchers",
+    // wiki
+    "taiga_wiki_list",
+    "taiga_wiki_create",
+    "taiga_wiki_get",
+    "taiga_wiki_get_by_slug",
+    "taiga_wiki_update",
+    "taiga_wiki_delete",
+    "taiga_wiki_watch",
+    "taiga_wiki_unwatch",
+    "taiga_wiki_watchers",
+    "taiga_wiki_attachments_list",
+    "taiga_wiki_attachment_create",
+    "taiga_wiki_attachment_update",
+    "taiga_wiki_attachment_delete",
+    "taiga_wiki_links_list",
+    "taiga_wiki_links_create",
+    "taiga_wiki_links_get",
+    "taiga_wiki_links_update",
+    "taiga_wiki_links_delete",
+    // memberships
+    "taiga_memberships_list",
+    "taiga_memberships_create",
+    "taiga_memberships_get",
+    "taiga_memberships_update",
+    "taiga_memberships_delete",
+    "taiga_memberships_bulk_create",
+    // roles
+    "taiga_roles_list",
+    "taiga_roles_create",
+    "taiga_roles_get",
+    "taiga_roles_update",
+    "taiga_roles_delete",
+    // users
+    "taiga_users_list",
+    "taiga_users_get",
+    "taiga_users_me",
+    "taiga_users_stats",
+    "taiga_users_liked",
+    "taiga_users_voted",
+    "taiga_users_watched",
+    "taiga_users_contacts",
 ];
 
 /// Serializes tool parameters into a JSON request body.
