@@ -1,13 +1,18 @@
+use std::net::SocketAddr;
+
 use clap::{Parser, ValueEnum};
 use rmcp::ServiceExt;
 use rmcp::transport::stdio;
 
+use taiga_mcp::mcp::http;
 use taiga_mcp::{Config, TaigaServer};
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
 enum Transport {
     /// Newline-delimited JSON-RPC over stdin/stdout.
     Stdio,
+    /// Streamable HTTP served at `/mcp`.
+    Http,
 }
 
 #[derive(Debug, Parser)]
@@ -20,6 +25,15 @@ struct Cli {
     /// MCP transport to serve.
     #[arg(long, value_enum, default_value_t = Transport::Stdio)]
     transport: Transport,
+    /// Address to bind when using the HTTP transport.
+    #[arg(long, default_value = "127.0.0.1:8080")]
+    bind: String,
+    /// Comma-separated hosts accepted in the `Host` header (HTTP transport).
+    #[arg(long, env = "TAIGA_HTTP_ALLOWED_HOSTS", value_delimiter = ',')]
+    allowed_hosts: Vec<String>,
+    /// Maximum JSON-RPC request body size in bytes (HTTP transport).
+    #[arg(long, env = "TAIGA_HTTP_MAX_BODY_BYTES", default_value_t = 8 * 1024 * 1024)]
+    max_body_bytes: usize,
     /// Log filter (tracing EnvFilter syntax), written to stderr.
     #[arg(long, env = "TAIGA_LOG_LEVEL", default_value = "info")]
     log_level: String,
@@ -60,6 +74,18 @@ async fn main() -> anyhow::Result<()> {
         Transport::Stdio => {
             let service = server.serve(stdio()).await?;
             service.waiting().await?;
+        }
+        Transport::Http => {
+            let bind: SocketAddr = cli
+                .bind
+                .parse()
+                .map_err(|error| anyhow::anyhow!("invalid --bind '{}': {error}", cli.bind))?;
+            let allowed_hosts = if cli.allowed_hosts.is_empty() {
+                http::default_allowed_hosts(&bind)
+            } else {
+                cli.allowed_hosts
+            };
+            http::serve_http(server, bind, allowed_hosts, cli.max_body_bytes).await?;
         }
     }
     Ok(())

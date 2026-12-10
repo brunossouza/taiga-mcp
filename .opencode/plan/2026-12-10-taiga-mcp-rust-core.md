@@ -22,11 +22,12 @@
       timeline (3).
 - [x] **v0.6.0** (`v0.6.0`, 2026-12-10) — T3.21/T3.22/T3.23 concluídos com tools
       genéricas de history (6), webhooks (9) e export/import (2).
+- [x] **v0.7.0** (`v0.7.0`, 2026-12-10) — transporte Streamable HTTP, Dockerfile +
+      compose, release de binários e hardening (Host allowlist, limite de corpo,
+      shutdown gracioso).
 - [ ] T4.2–T4.5 (E2E com Taiga em Docker, snapshot de schema dedicado,
       conformidade no CI)
-- [ ] T5.1–T5.2 (Dockerfile, compose) e T5.4 (release de binários)
-- [ ] Transporte Streamable HTTP (adicionado como MINOR)
-- [ ] T6 (hardening) e M2/M3 (paridade total 170 + 1.0.0)
+- [ ] T8.x adicionais e 1.0.0 (congelamento de assinaturas)
 
 ---
 

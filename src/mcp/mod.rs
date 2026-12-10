@@ -1,5 +1,6 @@
 //! MCP server wiring for the Taiga tools.
 
+pub mod http;
 pub mod params;
 pub mod policy;
 pub mod response;
