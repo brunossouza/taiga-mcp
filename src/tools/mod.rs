@@ -1,7 +1,9 @@
 //! Tool implementations, grouped by Taiga domain.
 
 pub mod attachments;
+pub mod epics;
 pub mod issues;
+pub mod milestones;
 pub mod projects;
 pub mod tasks;
 pub mod userstories;
@@ -103,6 +105,40 @@ pub const EXTRA_TOOLS: &[&str] = &[
     "taiga_issues_attachment_create",
     "taiga_issues_attachment_update",
     "taiga_issues_attachment_delete",
+    // epics
+    "taiga_epics_list",
+    "taiga_epics_create",
+    "taiga_epics_get",
+    "taiga_epics_get_by_ref",
+    "taiga_epics_update",
+    "taiga_epics_delete",
+    "taiga_epics_bulk_create",
+    "taiga_epics_filters_data",
+    "taiga_epics_related_userstories_list",
+    "taiga_epics_related_userstories_add",
+    "taiga_epics_related_userstories_remove",
+    "taiga_epics_related_userstories_bulk_create",
+    "taiga_epics_upvote",
+    "taiga_epics_downvote",
+    "taiga_epics_voters",
+    "taiga_epics_watch",
+    "taiga_epics_unwatch",
+    "taiga_epics_watchers",
+    "taiga_epics_attachments_list",
+    "taiga_epics_attachment_get",
+    "taiga_epics_attachment_create",
+    "taiga_epics_attachment_update",
+    "taiga_epics_attachment_delete",
+    // milestones
+    "taiga_milestones_list",
+    "taiga_milestones_create",
+    "taiga_milestones_get",
+    "taiga_milestones_update",
+    "taiga_milestones_delete",
+    "taiga_milestones_stats",
+    "taiga_milestones_watch",
+    "taiga_milestones_unwatch",
+    "taiga_milestones_watchers",
 ];
 
 /// Serializes tool parameters into a JSON request body.
