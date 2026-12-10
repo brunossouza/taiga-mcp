@@ -196,6 +196,17 @@ impl TaigaClient {
             .await
     }
 
+    /// POST with query parameters and an optional body.
+    pub async fn post_query(
+        &self,
+        path: &str,
+        query: &Query,
+        body: &Value,
+    ) -> Result<ApiResponse, TaigaError> {
+        let body = if body.is_null() { None } else { Some(body) };
+        self.request(Verb::Post, path, query, body).await
+    }
+
     pub async fn delete(&self, path: &str) -> Result<ApiResponse, TaigaError> {
         self.request(Verb::Delete, path, &Query::new(), None).await
     }

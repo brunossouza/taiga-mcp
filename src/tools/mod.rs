@@ -3,6 +3,8 @@
 pub mod attachments;
 pub mod custom_attributes;
 pub mod epics;
+pub mod export_import;
+pub mod history;
 pub mod issues;
 pub mod memberships;
 pub mod milestones;
@@ -15,6 +17,7 @@ pub mod tasks;
 pub mod timeline;
 pub mod users;
 pub mod userstories;
+pub mod webhooks;
 pub mod wiki;
 
 use rmcp::model::CallToolResult;
@@ -217,6 +220,26 @@ pub const EXTRA_TOOLS: &[&str] = &[
     "taiga_timeline_user",
     "taiga_timeline_profile",
     "taiga_timeline_project",
+    // history
+    "taiga_history_get",
+    "taiga_history_comment_create",
+    "taiga_history_comment_versions",
+    "taiga_history_comment_edit",
+    "taiga_history_comment_delete",
+    "taiga_history_comment_undelete",
+    // webhooks
+    "taiga_webhooks_list",
+    "taiga_webhooks_create",
+    "taiga_webhooks_get",
+    "taiga_webhooks_update",
+    "taiga_webhooks_delete",
+    "taiga_webhooks_test",
+    "taiga_webhooklogs_list",
+    "taiga_webhooklogs_get",
+    "taiga_webhooklogs_resend",
+    // export/import
+    "taiga_project_export",
+    "taiga_project_import",
 ];
 
 /// Serializes tool parameters into a JSON request body.

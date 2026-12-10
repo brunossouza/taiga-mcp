@@ -789,6 +789,139 @@ pub struct TimelineParams {
     pub all: Option<bool>,
 }
 
+// ----------------------------------------------------------------- history
+
+/// Entities that expose change history and comments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum HistoryEntity {
+    Userstory,
+    Task,
+    Issue,
+    Wiki,
+}
+
+impl HistoryEntity {
+    pub fn path(self) -> &'static str {
+        match self {
+            Self::Userstory => "userstory",
+            Self::Task => "task",
+            Self::Issue => "issue",
+            Self::Wiki => "wiki",
+        }
+    }
+
+    /// Endpoint used to PATCH the entity when adding a comment.
+    pub fn collection(self) -> &'static str {
+        match self {
+            Self::Userstory => "/userstories",
+            Self::Task => "/tasks",
+            Self::Issue => "/issues",
+            Self::Wiki => "/wiki",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct HistoryParams {
+    /// Entity whose history is read.
+    pub entity: HistoryEntity,
+    /// Entity id.
+    pub id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct HistoryCommentParams {
+    /// Entity that owns the comment.
+    pub entity: HistoryEntity,
+    /// Entity id.
+    pub id: i64,
+    /// Comment id (from the history entry).
+    pub comment_id: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct HistoryCommentEditParams {
+    /// Entity that owns the comment.
+    pub entity: HistoryEntity,
+    /// Entity id.
+    pub id: i64,
+    /// Comment id (from the history entry).
+    pub comment_id: String,
+    /// New comment text.
+    pub comment: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct HistoryCommentCreateParams {
+    /// Entity receiving the comment.
+    pub entity: HistoryEntity,
+    /// Entity id.
+    pub id: i64,
+    /// Comment text.
+    pub comment: String,
+    /// Current entity version (optimistic concurrency control).
+    pub version: u32,
+}
+
+// ---------------------------------------------------------------- webhooks
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct WebhookListParams {
+    /// Project id.
+    pub project: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct WebhookCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Webhook name.
+    pub name: String,
+    /// Destination URL.
+    pub url: String,
+    /// Shared secret key.
+    pub key: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct WebhookUpdateParams {
+    /// Webhook id.
+    pub id: i64,
+    pub name: Option<String>,
+    pub url: Option<String>,
+    pub key: Option<String>,
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct WebhookLogListParams {
+    /// Webhook id.
+    pub webhook: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+// ----------------------------------------------------------- export/import
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ExportParams {
+    /// Project id to export.
+    pub id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ImportParams {
+    /// Project dump, as returned by `taiga_project_export`.
+    pub dump: Value,
+}
+
 // -------------------------------------------------------------- milestones
 
 #[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]

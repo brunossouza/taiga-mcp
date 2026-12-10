@@ -20,6 +20,8 @@
 - [x] **v0.5.0** (`v0.5.0`, 2026-12-10) — T3.16/T3.17/T3.18 concluídos com tools
       genéricas: taxonomias (6), custom attributes (7), resolver (7), search (1),
       timeline (3).
+- [x] **v0.6.0** (`v0.6.0`, 2026-12-10) — T3.21/T3.22/T3.23 concluídos com tools
+      genéricas de history (6), webhooks (9) e export/import (2).
 - [ ] T4.2–T4.5 (E2E com Taiga em Docker, snapshot de schema dedicado,
       conformidade no CI)
 - [ ] T5.1–T5.2 (Dockerfile, compose) e T5.4 (release de binários)

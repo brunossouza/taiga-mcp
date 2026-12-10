@@ -3,6 +3,22 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.6.0] - 2026-12-10
+
+### Adicionado
+
+- History e comentários (6 tools): histórico de user story/task/issue/wiki, criação de
+  comentário com `version` (OCC), listagem de versões, edição, exclusão e restauração.
+- Webhooks (9 tools): CRUD, envio de teste, logs de entrega, consulta e reenvio.
+- Export/Import (2 tools): exportação de projeto e importação via `load_dump`.
+- 9 novos testes de integração cobrindo history, comentários, webhooks e export/import.
+
+### Alterado
+
+- Conjunto exposto passa de 172 para 189 tools.
+- `taiga_webhooks_delete` exige `TAIGA_ENABLE_DESTRUCTIVE`; comentários são reversíveis
+  (exclusão/restauração) e exigem apenas escrita habilitada.
+
 ## [0.5.0] - 2026-12-10
 
 ### Adicionado
