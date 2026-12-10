@@ -1,7 +1,8 @@
 services:
   taiga-mcp:
     build: .
-    image: taiga-mcp:0.7.0
+    # Tag local (sem registry): funciona com podman e docker.
+    image: taiga-mcp:latest
     env_file:
       - .env
     environment:

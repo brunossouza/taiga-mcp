@@ -7,5 +7,4 @@ target
 .opencode
 tests
 *.log
-Dockerfile
-docker-compose.yml
+compose.yaml
