@@ -1,0 +1,95 @@
+//! MCP server wiring for the Taiga tools.
+
+pub mod params;
+pub mod policy;
+pub mod response;
+
+use std::sync::Arc;
+
+use rmcp::handler::server::router::tool::ToolRouter;
+use rmcp::tool_handler;
+
+use crate::client::TaigaClient;
+use crate::config::{Config, Toolset};
+use crate::error::TaigaError;
+use crate::tools::CORE_TOOLS;
+
+pub use policy::Policy;
+
+/// The MCP server: owns the Taiga client plus runtime policy.
+#[derive(Clone)]
+pub struct TaigaServer {
+    client: Arc<TaigaClient>,
+    policy: Arc<Policy>,
+    config: Arc<Config>,
+}
+
+impl TaigaServer {
+    pub fn new(config: Config) -> Result<Self, TaigaError> {
+        let client = TaigaClient::new(&config)?;
+        let policy = Policy::from_config(&config);
+        Ok(Self {
+            client: Arc::new(client),
+            policy: Arc::new(policy),
+            config: Arc::new(config),
+        })
+    }
+
+    pub fn client(&self) -> &TaigaClient {
+        &self.client
+    }
+
+    pub fn policy(&self) -> &Policy {
+        &self.policy
+    }
+
+    pub fn config(&self) -> &Config {
+        &self.config
+    }
+
+    /// Merges every domain router and applies toolset/allowlist filtering.
+    pub fn tool_router(&self) -> ToolRouter<Self> {
+        let mut router = ToolRouter::new();
+        router.merge(Self::projects_router());
+        router.merge(Self::userstories_router());
+        router.merge(Self::tasks_router());
+        router.merge(Self::issues_router());
+
+        if self.config.toolset == Toolset::Core {
+            let names: Vec<String> = router
+                .list_all()
+                .into_iter()
+                .map(|tool| tool.name.to_string())
+                .collect();
+            for name in names {
+                if !CORE_TOOLS.contains(&name.as_str()) {
+                    router.disable_route(name);
+                }
+            }
+        }
+
+        for name in &self.config.disabled_tools {
+            router.disable_route(name.clone());
+        }
+
+        router
+    }
+}
+
+#[tool_handler(
+    router = self.tool_router(),
+    name = "taiga-mcp",
+    instructions = "Taiga project management tools (Taiga API v1).\n\n\
+        Conventions:\n\
+        - Tool names are taiga_<domain>_<action> (projects, userstories, tasks, issues).\n\
+        - Updates require the current `version` of the object (optimistic concurrency control).\n\
+          Call the matching *_get tool first and send its `version`. On a version conflict,\n\
+          re-fetch the object and retry with the new version.\n\
+        - List tools accept `page`, `page_size` and `all`. When the response is paginated it is\n\
+          wrapped as {\"data\": [...], \"pagination\": {...}}.\n\
+        - Any filter not modelled as a named field can be passed through `filters`, e.g.\n\
+          {\"status__is_closed\": false, \"assigned_to\": 12}.\n\
+        - Write tools fail when the server runs with TAIGA_READ_ONLY; delete tools additionally\n\
+          require TAIGA_ENABLE_DESTRUCTIVE=true."
+)]
+impl rmcp::ServerHandler for TaigaServer {}

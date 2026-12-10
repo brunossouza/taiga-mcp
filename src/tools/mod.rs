@@ -1,0 +1,159 @@
+//! Tool implementations, grouped by Taiga domain.
+
+pub mod issues;
+pub mod projects;
+pub mod tasks;
+pub mod userstories;
+
+use rmcp::model::CallToolResult;
+use serde::Serialize;
+use serde_json::Value;
+
+use crate::client::Query;
+use crate::mcp::params::Filters;
+use crate::mcp::{TaigaServer, response};
+
+/// Every tool exposed by the `core` toolset (69, matching the reference server).
+pub const CORE_TOOLS: &[&str] = &[
+    // projects
+    "taiga_projects_list",
+    "taiga_projects_create",
+    "taiga_projects_get",
+    "taiga_projects_get_by_slug",
+    "taiga_projects_update",
+    "taiga_projects_delete",
+    "taiga_projects_stats",
+    "taiga_projects_member_stats",
+    "taiga_projects_issues_stats",
+    "taiga_projects_create_tag",
+    "taiga_projects_edit_tag",
+    "taiga_projects_delete_tag",
+    "taiga_projects_like",
+    "taiga_projects_unlike",
+    "taiga_projects_fans",
+    "taiga_projects_watch",
+    "taiga_projects_unwatch",
+    "taiga_projects_watchers",
+    // user stories
+    "taiga_userstories_list",
+    "taiga_userstories_create",
+    "taiga_userstories_get",
+    "taiga_userstories_get_by_ref",
+    "taiga_userstories_update",
+    "taiga_userstories_delete",
+    "taiga_userstories_bulk_create",
+    "taiga_userstories_bulk_update_backlog_order",
+    "taiga_userstories_bulk_update_sprint_order",
+    "taiga_userstories_bulk_update_kanban_order",
+    "taiga_userstories_filters_data",
+    "taiga_userstories_upvote",
+    "taiga_userstories_downvote",
+    "taiga_userstories_voters",
+    "taiga_userstories_watch",
+    "taiga_userstories_unwatch",
+    "taiga_userstories_watchers",
+    "taiga_userstories_attachments_list",
+    "taiga_userstories_attachment_get",
+    // tasks
+    "taiga_tasks_list",
+    "taiga_tasks_create",
+    "taiga_tasks_get",
+    "taiga_tasks_get_by_ref",
+    "taiga_tasks_update",
+    "taiga_tasks_delete",
+    "taiga_tasks_bulk_create",
+    "taiga_tasks_filters_data",
+    "taiga_tasks_upvote",
+    "taiga_tasks_downvote",
+    "taiga_tasks_voters",
+    "taiga_tasks_watch",
+    "taiga_tasks_unwatch",
+    "taiga_tasks_watchers",
+    "taiga_tasks_attachments_list",
+    "taiga_tasks_attachment_get",
+    // issues
+    "taiga_issues_list",
+    "taiga_issues_create",
+    "taiga_issues_get",
+    "taiga_issues_get_by_ref",
+    "taiga_issues_update",
+    "taiga_issues_delete",
+    "taiga_issues_bulk_create",
+    "taiga_issues_filters_data",
+    "taiga_issues_upvote",
+    "taiga_issues_downvote",
+    "taiga_issues_voters",
+    "taiga_issues_watch",
+    "taiga_issues_unwatch",
+    "taiga_issues_watchers",
+    "taiga_issues_attachments_list",
+    "taiga_issues_attachment_get",
+];
+
+/// Tools available on top of the core parity set.
+pub const EXTRA_TOOLS: &[&str] = &["taiga_userstories_bulk_update_milestone"];
+
+/// Serializes tool parameters into a JSON request body.
+pub(crate) fn body<T: Serialize>(value: &T) -> Value {
+    serde_json::to_value(value).unwrap_or(Value::Null)
+}
+
+/// Serializes an optional field, yielding `Null` when absent.
+pub(crate) fn opt_value<T: Serialize>(value: &Option<T>) -> Value {
+    value
+        .as_ref()
+        .and_then(|inner| serde_json::to_value(inner).ok())
+        .unwrap_or(Value::Null)
+}
+
+/// Builds a JSON object, dropping `Null` entries.
+pub(crate) fn object(pairs: Vec<(&str, Value)>) -> Value {
+    let mut map = serde_json::Map::new();
+    for (key, value) in pairs {
+        if !value.is_null() {
+            map.insert(key.to_string(), value);
+        }
+    }
+    Value::Object(map)
+}
+
+/// Removes the `id` field from an update body (it lives in the URL).
+pub(crate) fn without_id(mut value: Value) -> Value {
+    if let Value::Object(map) = &mut value {
+        map.remove("id");
+    }
+    value
+}
+
+pub(crate) fn with_filters(query: Query, filters: &Option<Filters>) -> Query {
+    let mut query = query;
+    if let Some(filters) = filters {
+        query.insert_filters(filters);
+    }
+    query
+}
+
+/// Runs a list call, honoring `all`, `page` and `page_size`.
+pub(crate) async fn fetch_list(
+    server: &TaigaServer,
+    path: &str,
+    query: Query,
+    page: Option<u32>,
+    page_size: Option<u32>,
+    all: Option<bool>,
+) -> CallToolResult {
+    if all.unwrap_or(false) {
+        let result = server
+            .client()
+            .get_all(path, &query, server.config().max_pagination_pages)
+            .await;
+        return match result {
+            Ok(data) => response::ok(data),
+            Err(error) => response::error(&error),
+        };
+    }
+    let mut query = query;
+    query.insert_opt("page", page);
+    query.insert_opt("page_size", page_size);
+    response::finish_list(server.client().get(path, &query).await)
+}

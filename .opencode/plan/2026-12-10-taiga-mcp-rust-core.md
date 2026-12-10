@@ -5,6 +5,18 @@
 **Escopo do primeiro ciclo:** núcleo — Projects, User Stories, Tasks, Issues (69 tools de paridade + extras opcionais).
 **Fora do primeiro ciclo:** epics, milestones, wiki, memberships, roles, statuses, custom attributes, history, search, timeline, resolver, webhooks, export/import (backlog futuro, M2/M3).
 
+## 0. Status de execução
+
+- [x] **v0.1.0** (`v0.1.0`, 2026-12-10) — Épicos 0, 1 e 2 concluídos; T3.1–T3.4
+      entregues (69 tools de paridade) + `taiga_userstories_bulk_update_milestone`;
+      testes unitários/`wiremock`/paridade; CI; README/CHANGELOG/CONTRIBUTING.
+- [ ] T3.5 (attachments write: create/update/delete × 5 domínios)
+- [ ] T4.2–T4.5 (E2E com Taiga em Docker, snapshot de schema dedicado,
+      conformidade no CI)
+- [ ] T5.1–T5.2 (Dockerfile, compose) e T5.4 (release de binários)
+- [ ] Transporte Streamable HTTP (adicionado como MINOR)
+- [ ] T6 (hardening) e M2/M3 (paridade total 170 + 1.0.0)
+
 ---
 
 ## 1. Stack

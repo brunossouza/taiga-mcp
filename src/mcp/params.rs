@@ -1,0 +1,436 @@
+//! Tool input schemas shared by the project/user-story/task/issue tools.
+
+use std::collections::BTreeMap;
+
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// Escape hatch for Taiga filters not modelled explicitly (`status__is_closed`, ...).
+pub type Filters = BTreeMap<String, Value>;
+
+/// A plain resource identifier.
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct IdParams {
+    /// Taiga resource id.
+    pub id: i64,
+}
+
+/// Common pagination controls.
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct PageParams {
+    /// Page number, starting at 1.
+    pub page: Option<u32>,
+    /// Results per page (1-500).
+    pub page_size: Option<u32>,
+    /// Fetch every page up to TAIGA_MAX_PAGINATION_PAGES.
+    pub all: Option<bool>,
+}
+
+// ---------------------------------------------------------------- projects
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct ProjectsListParams {
+    /// Page number, starting at 1.
+    pub page: Option<u32>,
+    /// Results per page (1-500).
+    pub page_size: Option<u32>,
+    /// Fetch every page up to TAIGA_MAX_PAGINATION_PAGES.
+    pub all: Option<bool>,
+    /// Only projects where this user id is a member.
+    pub member: Option<i64>,
+    pub is_looking_for_people: Option<bool>,
+    pub is_featured: Option<bool>,
+    pub is_backlog_activated: Option<bool>,
+    pub is_kanban_activated: Option<bool>,
+    /// Ordering field, e.g. `name` or `-created_date`.
+    pub order_by: Option<String>,
+    /// Extra raw filters, e.g. `{"name__icontains": "demo"}`.
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ProjectCreateParams {
+    /// Project name.
+    pub name: String,
+    /// Project description.
+    pub description: Option<String>,
+    /// Base project template id.
+    pub creation_template: Option<i64>,
+    pub is_backlog_activated: Option<bool>,
+    pub is_issues_activated: Option<bool>,
+    pub is_kanban_activated: Option<bool>,
+    pub is_wiki_activated: Option<bool>,
+    pub is_private: Option<bool>,
+    /// `whereby-com`, `jitsi`, `talky` or `custom`.
+    pub videoconferences: Option<String>,
+    pub videoconferences_extra_data: Option<String>,
+    pub total_milestones: Option<f64>,
+    pub total_story_points: Option<f64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ProjectUpdateParams {
+    /// Project id.
+    pub id: i64,
+    /// Current project version (optimistic concurrency control).
+    pub version: u32,
+    pub name: Option<String>,
+    pub description: Option<String>,
+    pub is_backlog_activated: Option<bool>,
+    pub is_issues_activated: Option<bool>,
+    pub is_kanban_activated: Option<bool>,
+    pub is_wiki_activated: Option<bool>,
+    pub is_private: Option<bool>,
+    pub videoconferences: Option<String>,
+    pub videoconferences_extra_data: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ProjectSlugParams {
+    /// Project slug (the URL-friendly name).
+    pub slug: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ProjectTagCreateParams {
+    /// Project id.
+    pub id: i64,
+    /// Tag name.
+    pub tag: String,
+    /// Optional HEX color, e.g. `#AABBCC`.
+    pub color: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ProjectTagEditParams {
+    /// Project id.
+    pub id: i64,
+    /// Current tag name.
+    pub from_tag: String,
+    /// New tag name.
+    pub to_tag: Option<String>,
+    /// New HEX color.
+    pub color: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct ProjectTagDeleteParams {
+    /// Project id.
+    pub id: i64,
+    /// Tag name.
+    pub tag: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct WatchParams {
+    /// Resource id.
+    pub id: i64,
+    /// Notification level: 1 = all, 2 = involved, 3 = none.
+    pub notify_level: Option<i64>,
+}
+
+// ----------------------------------------------------------- user stories
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct UserStoryListParams {
+    /// Project id.
+    pub project: i64,
+    pub status: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub owner: Option<i64>,
+    pub epic: Option<i64>,
+    pub milestone: Option<i64>,
+    pub role: Option<i64>,
+    /// Tag names.
+    pub tags: Option<Vec<String>>,
+    /// User id watching the story.
+    pub watchers: Option<i64>,
+    /// Filter by open/closed state (`status__is_closed`).
+    pub is_closed: Option<bool>,
+    pub exclude_status: Option<i64>,
+    pub exclude_tags: Option<Vec<String>>,
+    pub exclude_assigned_to: Option<i64>,
+    pub exclude_epic: Option<i64>,
+    /// Ordering field, e.g. `backlog_order`.
+    pub order_by: Option<String>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct UserStoryCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Story title.
+    pub subject: String,
+    pub description: Option<String>,
+    pub status: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub milestone: Option<i64>,
+    pub tags: Option<Vec<String>>,
+    /// Story points keyed by point id (as string), e.g. `{"1": 3}`.
+    pub points: Option<BTreeMap<String, f64>>,
+    pub is_blocked: Option<bool>,
+    pub blocked_note: Option<String>,
+    pub client_requirement: Option<bool>,
+    pub team_requirement: Option<bool>,
+    /// Tuple `[service, id]`.
+    pub external_reference: Option<Vec<String>>,
+    pub sprint_order: Option<i64>,
+    pub backlog_order: Option<i64>,
+    pub kanban_order: Option<i64>,
+    pub watchers: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct UserStoryUpdateParams {
+    /// User story id.
+    pub id: i64,
+    /// Current version (optimistic concurrency control).
+    pub version: u32,
+    pub subject: Option<String>,
+    pub description: Option<String>,
+    pub status: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub milestone: Option<i64>,
+    pub tags: Option<Vec<String>>,
+    pub points: Option<BTreeMap<String, f64>>,
+    pub is_blocked: Option<bool>,
+    pub blocked_note: Option<String>,
+    pub client_requirement: Option<bool>,
+    pub team_requirement: Option<bool>,
+    pub external_reference: Option<Vec<String>>,
+    pub sprint_order: Option<i64>,
+    pub backlog_order: Option<i64>,
+    pub kanban_order: Option<i64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct RefParams {
+    /// Project id.
+    pub project: i64,
+    /// Resource reference number inside the project.
+    #[serde(rename = "ref")]
+    #[schemars(rename = "ref")]
+    pub r#ref: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct UserStoryBulkCreateParams {
+    /// Project id.
+    pub project_id: i64,
+    /// Story subjects, one per line.
+    pub bulk_stories: String,
+    pub status_id: Option<i64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct BulkOrderItem {
+    /// User story id.
+    pub us_id: i64,
+    /// New position.
+    pub order: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct UserStoryBulkOrderParams {
+    /// Project id.
+    pub project_id: i64,
+    /// New order for each story.
+    pub bulk_stories: Vec<BulkOrderItem>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct UserStoryBulkMilestoneParams {
+    /// Project id.
+    pub project_id: i64,
+    /// Target milestone (sprint) id.
+    pub milestone_id: i64,
+    /// New order for each story.
+    pub bulk_stories: Vec<BulkOrderItem>,
+}
+
+// -------------------------------------------------------------- attachments
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct AttachmentsListParams {
+    /// Project id.
+    pub project: i64,
+    /// Owning object id (user story, task, issue, ...).
+    pub object_id: i64,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+}
+
+// ------------------------------------------------------------------- tasks
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaskListParams {
+    /// Project id.
+    pub project: i64,
+    pub status: Option<i64>,
+    pub user_story: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub owner: Option<i64>,
+    pub milestone: Option<i64>,
+    pub role: Option<i64>,
+    pub tags: Option<Vec<String>>,
+    pub watchers: Option<i64>,
+    /// Filter by open/closed state (`status__is_closed`).
+    pub is_closed: Option<bool>,
+    pub exclude_status: Option<i64>,
+    pub exclude_tags: Option<Vec<String>>,
+    pub exclude_assigned_to: Option<i64>,
+    pub exclude_owner: Option<i64>,
+    pub order_by: Option<String>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaskCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Task title.
+    pub subject: String,
+    pub description: Option<String>,
+    pub user_story: Option<i64>,
+    pub status: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub milestone: Option<i64>,
+    pub tags: Option<Vec<String>>,
+    pub is_blocked: Option<bool>,
+    pub blocked_note: Option<String>,
+    pub is_iocaine: Option<bool>,
+    /// Tuple `[service, id]`.
+    pub external_reference: Option<Vec<String>>,
+    pub us_order: Option<i64>,
+    pub taskboard_order: Option<i64>,
+    pub watchers: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaskUpdateParams {
+    /// Task id.
+    pub id: i64,
+    /// Current version (optimistic concurrency control).
+    pub version: u32,
+    pub subject: Option<String>,
+    pub description: Option<String>,
+    pub user_story: Option<i64>,
+    pub status: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub milestone: Option<i64>,
+    pub tags: Option<Vec<String>>,
+    pub is_blocked: Option<bool>,
+    pub blocked_note: Option<String>,
+    pub is_iocaine: Option<bool>,
+    pub external_reference: Option<Vec<String>>,
+    pub us_order: Option<i64>,
+    pub taskboard_order: Option<i64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaskBulkCreateParams {
+    /// Project id.
+    pub project_id: i64,
+    /// Task subjects, one per line.
+    pub bulk_tasks: String,
+    pub status_id: Option<i64>,
+    pub user_story_id: Option<i64>,
+}
+
+// ------------------------------------------------------------------ issues
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct IssueListParams {
+    /// Project id.
+    pub project: i64,
+    pub status: Option<i64>,
+    pub severity: Option<i64>,
+    pub priority: Option<i64>,
+    /// Issue type id.
+    #[serde(rename = "type")]
+    #[schemars(rename = "type")]
+    pub issue_type: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub owner: Option<i64>,
+    pub milestone: Option<i64>,
+    pub role: Option<i64>,
+    pub tags: Option<Vec<String>>,
+    pub watchers: Option<i64>,
+    /// Filter by open/closed state (`status__is_closed`).
+    pub is_closed: Option<bool>,
+    pub exclude_status: Option<i64>,
+    pub exclude_severity: Option<i64>,
+    pub exclude_priority: Option<i64>,
+    pub exclude_assigned_to: Option<i64>,
+    pub order_by: Option<String>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct IssueCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Issue title.
+    pub subject: String,
+    pub description: Option<String>,
+    pub status: Option<i64>,
+    /// Issue type id.
+    #[serde(rename = "type")]
+    #[schemars(rename = "type")]
+    pub issue_type: Option<i64>,
+    pub severity: Option<i64>,
+    pub priority: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub milestone: Option<i64>,
+    pub tags: Option<Vec<String>>,
+    pub is_blocked: Option<bool>,
+    pub blocked_note: Option<String>,
+    pub is_closed: Option<bool>,
+    pub watchers: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct IssueUpdateParams {
+    /// Issue id.
+    pub id: i64,
+    /// Current version (optimistic concurrency control).
+    pub version: u32,
+    pub subject: Option<String>,
+    pub description: Option<String>,
+    pub status: Option<i64>,
+    #[serde(rename = "type")]
+    #[schemars(rename = "type")]
+    pub issue_type: Option<i64>,
+    pub severity: Option<i64>,
+    pub priority: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub milestone: Option<i64>,
+    pub tags: Option<Vec<String>>,
+    pub is_blocked: Option<bool>,
+    pub blocked_note: Option<String>,
+    pub is_closed: Option<bool>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct IssueBulkCreateParams {
+    /// Project id.
+    pub project_id: i64,
+    /// Issue subjects, one per line.
+    pub bulk_issues: String,
+    pub status_id: Option<i64>,
+    pub priority_id: Option<i64>,
+    pub severity_id: Option<i64>,
+    pub type_id: Option<i64>,
+}
