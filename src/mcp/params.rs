@@ -266,6 +266,156 @@ pub struct AttachmentsListParams {
     pub all: Option<bool>,
 }
 
+// ------------------------------------------------------------------- epics
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct EpicListParams {
+    /// Project id.
+    pub project: Option<i64>,
+    /// Project slug (alternative to `project`).
+    #[serde(rename = "project__slug")]
+    #[schemars(rename = "project__slug")]
+    pub project_slug: Option<String>,
+    pub assigned_to: Option<i64>,
+    pub status: Option<i64>,
+    /// Filter by open/closed state (`status__is_closed`).
+    pub is_closed: Option<bool>,
+    pub order_by: Option<String>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct EpicCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Epic title.
+    pub subject: String,
+    pub description: Option<String>,
+    pub status: Option<i64>,
+    pub assigned_to: Option<i64>,
+    /// HEX color, e.g. `#ABCABC`.
+    pub color: Option<String>,
+    pub tags: Option<Vec<String>>,
+    pub is_blocked: Option<bool>,
+    pub blocked_note: Option<String>,
+    pub is_closed: Option<bool>,
+    pub client_requirement: Option<bool>,
+    pub team_requirement: Option<bool>,
+    pub epics_order: Option<i64>,
+    pub watchers: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct EpicUpdateParams {
+    /// Epic id.
+    pub id: i64,
+    /// Current version (optimistic concurrency control).
+    pub version: u32,
+    pub subject: Option<String>,
+    pub description: Option<String>,
+    pub status: Option<i64>,
+    pub assigned_to: Option<i64>,
+    pub color: Option<String>,
+    pub tags: Option<Vec<String>>,
+    pub is_blocked: Option<bool>,
+    pub blocked_note: Option<String>,
+    pub is_closed: Option<bool>,
+    pub client_requirement: Option<bool>,
+    pub team_requirement: Option<bool>,
+    pub epics_order: Option<i64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct EpicBulkCreateParams {
+    /// Project id.
+    pub project_id: i64,
+    /// Epic subjects, one per line.
+    pub bulk_epics: String,
+    pub status_id: Option<i64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct EpicIdParams {
+    /// Epic id.
+    pub epic_id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct EpicRelateParams {
+    /// Epic id.
+    pub epic_id: i64,
+    /// User story id.
+    pub user_story: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct EpicUnrelateParams {
+    /// Epic id.
+    pub epic_id: i64,
+    /// User story id.
+    pub userstory_id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct EpicRelatedBulkParams {
+    /// Epic id.
+    pub epic_id: i64,
+    /// Project id.
+    pub project_id: i64,
+    /// User story subjects, one per line.
+    pub bulk_userstories: String,
+}
+
+// -------------------------------------------------------------- milestones
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct MilestoneListParams {
+    /// Project id.
+    pub project: Option<i64>,
+    /// `true` for closed milestones, `false` for open ones.
+    pub closed: Option<bool>,
+    pub order_by: Option<String>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct MilestoneCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Sprint name.
+    pub name: String,
+    /// Start date (YYYY-MM-DD).
+    pub estimated_start: String,
+    /// End date (YYYY-MM-DD).
+    pub estimated_finish: String,
+    /// Available story points.
+    pub disponibility: Option<f64>,
+    pub slug: Option<String>,
+    pub order: Option<i64>,
+    pub watchers: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct MilestoneUpdateParams {
+    /// Milestone id.
+    pub id: i64,
+    pub name: Option<String>,
+    /// Start date (YYYY-MM-DD).
+    pub estimated_start: Option<String>,
+    /// End date (YYYY-MM-DD).
+    pub estimated_finish: Option<String>,
+    pub disponibility: Option<f64>,
+    pub slug: Option<String>,
+    pub order: Option<i64>,
+    pub closed: Option<bool>,
+}
+
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
 pub struct AttachmentCreateParams {
     /// Project id.
