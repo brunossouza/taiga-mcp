@@ -6,11 +6,11 @@ Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stor
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v0.5.0
+## Estado atual — v0.6.0
 
-- **172 tools** cobrindo projects, user stories, tasks, issues, epics, milestones, wiki,
+- **189 tools** cobrindo projects, user stories, tasks, issues, epics, milestones, wiki,
   memberships, roles, users, statuses/taxonomias, custom attributes, resolver, search,
-  timeline e anexos.
+  timeline, history/comentários, webhooks, export/import e anexos.
 - Os 69 tools de paridade principal mantêm os mesmos nomes do servidor de referência.
 - Statuses e custom attributes são consolidados em tools genéricas com enum
   (`taiga_statuses_*` e `taiga_custom_attributes_*`) em vez de dezenas de tools
@@ -97,6 +97,9 @@ O servidor fala JSON-RPC por stdin/stdout; logs vão para stderr.
 | Custom attributes | 7 | `taiga_custom_attributes_create`, `taiga_custom_attributes_values_update` (enum: epic, userstory, task, issue) |
 | Resolver | 7 | `taiga_resolver_project`, `taiga_resolver_userstory`, `taiga_resolver_wiki` |
 | Search / Timeline | 4 | `taiga_search`, `taiga_timeline_project` |
+| History | 6 | `taiga_history_get`, `taiga_history_comment_create`, `taiga_history_comment_undelete` (enum: userstory, task, issue, wiki) |
+| Webhooks | 9 | `taiga_webhooks_create`, `taiga_webhooks_test`, `taiga_webhooklogs_resend` |
+| Export/Import | 2 | `taiga_project_export`, `taiga_project_import` |
 | Anexos | 15 extras | `taiga_userstories_attachment_create`, `taiga_epics_attachment_update`, `taiga_wiki_attachment_delete` |
 
 Convenções:
@@ -132,7 +135,7 @@ Testes de integração usam `wiremock` e não precisam de instância Taiga real.
 | 0.3.0 | epics (CRUD, relacionamento com user stories, anexos) e milestones |
 | 0.4.0 | wiki (páginas, links, anexos), memberships, roles e users |
 | 0.5.0 | statuses/taxonomias, custom attributes, resolver, search e timeline |
-| 0.6.0 | webhooks, export/import e history |
+| 0.6.0 | history/comentários, webhooks e export/import |
 | 0.7.0 | Docker, release de binários, transporte HTTP e hardening |
 | 1.0.0 | cobertura completa da API e congelamento de assinaturas |
 
