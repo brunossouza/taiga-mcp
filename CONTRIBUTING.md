@@ -30,18 +30,29 @@ Escopos: `config`, `client`, `auth`, `mcp`, `projects`, `userstories`, `tasks`, 
 
 ## Versionamento (SemVer)
 
-Série `0.x` até o congelamento da API de tools:
+A partir da **1.0.0** o contrato público está congelado — veja
+[`docs/STABILITY.md`](docs/STABILITY.md) para a definição completa.
 
 | Mudança | Bump |
 | --- | --- |
-| novo domínio de tools / nova tool | MINOR |
-| correção de path, parâmetro ou mensagem de erro | PATCH |
-| renomear/remover tool, mudar assinatura ou default | MAJOR |
+| nova tool, novo campo opcional, novo valor de enum, novo env/flag opcional | MINOR |
+| correção de comportamento sem mudar contrato, correção de segurança | PATCH |
+| renomear/remover tool, campo obrigatório novo, mudança de tipo/default observável | MAJOR |
 | refactor, testes, CI, docs (sem efeito externo) | nenhum |
 
-O bump acontece **apenas** em `release/*` ou `hotfix/*`: editar `version` no
-`Cargo.toml`, atualizar o `CHANGELOG.md`, commitar, mergear em `master` e criar
-a tag anotada `vX.Y.Z`. Pré-releases usam `vX.Y.Z-rc.N`.
+Regras do fluxo:
+
+- O bump acontece **apenas** em `release/*` ou `hotfix/*`: editar `version` no
+  `Cargo.toml`, atualizar o `CHANGELOG.md`, commitar, mergear em `master` e criar
+  a tag anotada `vX.Y.Z`. Pré-releases usam `vX.Y.Z-rc.N`.
+- Mudanças de contrato exigem atualizar os artefatos no mesmo PR:
+
+  ```bash
+  UPDATE_SNAPSHOTS=1 cargo test --test schema
+  UPDATE_DOCS=1 cargo test --test docs
+  ```
+
+  O CI falha se `tests/snapshots/tools.json` ou `docs/tools.md` ficarem defasados.
 
 ## Qualidade
 

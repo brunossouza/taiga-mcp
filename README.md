@@ -6,7 +6,7 @@ Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stor
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v0.7.0
+## Estado atual — v1.0.0
 
 - **189 tools** cobrindo projects, user stories, tasks, issues, epics, milestones, wiki,
   memberships, roles, users, statuses/taxonomias, custom attributes, resolver, search,
@@ -14,6 +14,8 @@ com paridade de nomes de tools no conjunto principal.
 - Dois transportes: **stdio** (padrão) e **Streamable HTTP** em `/mcp`.
 - Hardening: validação de `Host`, limite de corpo, shutdown gracioso (SIGINT/SIGTERM),
   timeout por requisição e semáforo de concorrência.
+- **API estável**: nomes e schemas das tools são o contrato público a partir da 1.0.0
+  (veja [docs/STABILITY.md](docs/STABILITY.md)).
 - Os 69 tools de paridade principal mantêm os mesmos nomes do servidor de referência.
 - Statuses e custom attributes são consolidados em tools genéricas com enum
   (`taiga_statuses_*` e `taiga_custom_attributes_*`) em vez de dezenas de tools
@@ -163,6 +165,8 @@ publique a porta apenas na interface desejada (ex.: `-p 127.0.0.1:8080:8080`).
 | Export/Import | 2 | `taiga_project_export`, `taiga_project_import` |
 | Anexos | 15 extras | `taiga_userstories_attachment_create`, `taiga_epics_attachment_update`, `taiga_wiki_attachment_delete` |
 
+Referência completa, gerada do catálogo: [docs/tools.md](docs/tools.md).
+
 Convenções:
 
 - **Updates exigem `version`.** Chame `taiga_*_get`, envie o `version` retornado; em
@@ -225,8 +229,10 @@ consulta stats e busca, e remove o projeto no final.
 | 0.4.0 | wiki (páginas, links, anexos), memberships, roles e users |
 | 0.5.0 | statuses/taxonomias, custom attributes, resolver, search e timeline |
 | 0.6.0 | history/comentários, webhooks e export/import |
-| 0.7.0 | transporte Streamable HTTP, Docker, release de binários e hardening |
-| 1.0.0 | cobertura completa da API e congelamento de assinaturas |
+| 0.7.0 | transporte Streamable HTTP, container, release de binários e hardening |
+| 0.8.0 | snapshot de assinaturas, conformidade MCP e E2E opcional |
+| 0.8.1 | empacotamento Podman (`Containerfile`, `compose.yaml`) |
+| 1.0.0 | contrato público congelado (nomes + schemas) e política de estabilidade |
 
 > O servidor de referência expõe ~227 tools porque gera 42 tools de statuses e 28 de
 > custom attributes em loop. Aqui os mesmos domínios são atendidos por 13 tools

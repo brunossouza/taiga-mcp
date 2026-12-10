@@ -3,6 +3,33 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.0] - 2026-12-10
+
+Primeiro release estável. A superfície pública (nomes, descrições e JSON Schemas das
+189 tools, variáveis de ambiente e flags) passa a ser contrato versionado por SemVer.
+
+### Adicionado
+
+- `docs/STABILITY.md`: o que é público, classificação de mudanças (MINOR x MAJOR),
+  política de depreciação e mecanismos de verificação.
+- `docs/tools.md`: referência das 189 tools gerada do catálogo, com teste de sincronia
+  (`UPDATE_DOCS=1 cargo test --test docs`).
+- `SECURITY.md`: modelo de segurança, recomendações de implantação e canal de reporte.
+- Teste `tests/docs.rs` que falha quando a referência sai de sincronia com o catálogo.
+
+### Congelado
+
+- Nomes das 189 tools (`taiga_*`).
+- JSON Schema de entrada de cada tool (campos, tipos, obrigatoriedade, enums).
+- Formato de resposta: JSON puro; envelope `data`/`pagination` em listagens paginadas.
+- Variáveis de ambiente e flags documentadas.
+
+### Alterado
+
+- `CONTRIBUTING.md` passa a descrever o fluxo SemVer pós-1.0 (breaking = MAJOR).
+- README promove `docs/tools.md` a referência oficial e aponta para a política de
+  estabilidade.
+
 ## [0.8.1] - 2026-12-10
 
 ### Alterado
