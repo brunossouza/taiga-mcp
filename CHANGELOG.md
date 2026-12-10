@@ -3,6 +3,25 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.0] - 2026-12-10
+
+### Adicionado
+
+- Taxonomias (6 tools): CRUD + reordenação em lote para statuses de user story, de
+  task e de issue, tipos de issue, prioridades, severidades e points, com enum
+  `resource` e campo de lote específico por recurso.
+- Custom attributes (7 tools): definições (CRUD) e valores (`values_get`,
+  `values_update` com `version`) para epic, userstory, task e issue.
+- Resolver (7 tools): projeto por slug, refs de user story/issue/task/epic, slugs de
+  milestone e wiki.
+- Search (1 tool) e Timeline (3 tools: usuário, perfil e projeto).
+- 8 novos testes de integração cobrindo taxonomias, custom attributes, resolver,
+  search e timeline.
+
+### Alterado
+
+- Conjunto exposto passa de 148 para 172 tools.
+
 ## [0.4.0] - 2026-12-10
 
 ### Adicionado

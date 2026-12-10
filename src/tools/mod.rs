@@ -1,13 +1,18 @@
 //! Tool implementations, grouped by Taiga domain.
 
 pub mod attachments;
+pub mod custom_attributes;
 pub mod epics;
 pub mod issues;
 pub mod memberships;
 pub mod milestones;
 pub mod projects;
+pub mod resolver;
 pub mod roles;
+pub mod search;
+pub mod statuses;
 pub mod tasks;
+pub mod timeline;
 pub mod users;
 pub mod userstories;
 pub mod wiki;
@@ -184,6 +189,34 @@ pub const EXTRA_TOOLS: &[&str] = &[
     "taiga_users_voted",
     "taiga_users_watched",
     "taiga_users_contacts",
+    // taxonomies
+    "taiga_statuses_list",
+    "taiga_statuses_create",
+    "taiga_statuses_get",
+    "taiga_statuses_update",
+    "taiga_statuses_delete",
+    "taiga_statuses_bulk_update_order",
+    // custom attributes
+    "taiga_custom_attributes_list",
+    "taiga_custom_attributes_create",
+    "taiga_custom_attributes_get",
+    "taiga_custom_attributes_update",
+    "taiga_custom_attributes_delete",
+    "taiga_custom_attributes_values_get",
+    "taiga_custom_attributes_values_update",
+    // resolver
+    "taiga_resolver_project",
+    "taiga_resolver_userstory",
+    "taiga_resolver_issue",
+    "taiga_resolver_task",
+    "taiga_resolver_epic",
+    "taiga_resolver_milestone",
+    "taiga_resolver_wiki",
+    // search and timeline
+    "taiga_search",
+    "taiga_timeline_user",
+    "taiga_timeline_profile",
+    "taiga_timeline_project",
 ];
 
 /// Serializes tool parameters into a JSON request body.

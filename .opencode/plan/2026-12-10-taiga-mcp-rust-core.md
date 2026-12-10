@@ -17,6 +17,9 @@
       epics (CRUD, relacionamento com user stories, anexos) e 9 de milestones.
 - [x] **v0.4.0** (`v0.4.0`, 2026-12-10) — T3.19/T3.20/memberships/roles/users
       concluídos: 37 tools novas (wiki 18, memberships 6, roles 5, users 8).
+- [x] **v0.5.0** (`v0.5.0`, 2026-12-10) — T3.16/T3.17/T3.18 concluídos com tools
+      genéricas: taxonomias (6), custom attributes (7), resolver (7), search (1),
+      timeline (3).
 - [ ] T4.2–T4.5 (E2E com Taiga em Docker, snapshot de schema dedicado,
       conformidade no CI)
 - [ ] T5.1–T5.2 (Dockerfile, compose) e T5.4 (release de binários)
