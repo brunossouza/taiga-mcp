@@ -1,0 +1,7072 @@
+[
+  {
+    "description": "Create a custom attribute definition for an entity.",
+    "input_schema": {
+      "$defs": {
+        "CustomAttributeEntity": {
+          "description": "Entities that support custom attributes.",
+          "enum": [
+            "epic",
+            "userstory",
+            "task",
+            "issue"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entity": {
+          "$ref": "#/$defs/CustomAttributeEntity",
+          "description": "Entity that owns the attribute."
+        },
+        "name": {
+          "description": "Attribute name.",
+          "type": "string"
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "type": {
+          "description": "`text`, `multiline`, `richtext`, `date`, `url`, `dropdown`, `checkbox` or `number`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "entity",
+        "project",
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_custom_attributes_create"
+  },
+  {
+    "description": "Delete a custom attribute definition. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$defs": {
+        "CustomAttributeEntity": {
+          "description": "Entities that support custom attributes.",
+          "enum": [
+            "epic",
+            "userstory",
+            "task",
+            "issue"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/CustomAttributeEntity",
+          "description": "Entity that owns the attribute."
+        },
+        "id": {
+          "description": "Attribute definition id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_custom_attributes_delete"
+  },
+  {
+    "description": "Get a custom attribute definition by id.",
+    "input_schema": {
+      "$defs": {
+        "CustomAttributeEntity": {
+          "description": "Entities that support custom attributes.",
+          "enum": [
+            "epic",
+            "userstory",
+            "task",
+            "issue"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/CustomAttributeEntity",
+          "description": "Entity that owns the attribute."
+        },
+        "id": {
+          "description": "Attribute definition id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_custom_attributes_get"
+  },
+  {
+    "description": "List custom attribute definitions for epic, userstory, task or issue.",
+    "input_schema": {
+      "$defs": {
+        "CustomAttributeEntity": {
+          "description": "Entities that support custom attributes.",
+          "enum": [
+            "epic",
+            "userstory",
+            "task",
+            "issue"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "entity": {
+          "$ref": "#/$defs/CustomAttributeEntity",
+          "description": "Entity whose attributes are listed."
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "entity"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_custom_attributes_list"
+  },
+  {
+    "description": "Partially update a custom attribute definition.",
+    "input_schema": {
+      "$defs": {
+        "CustomAttributeEntity": {
+          "description": "Entities that support custom attributes.",
+          "enum": [
+            "epic",
+            "userstory",
+            "task",
+            "issue"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entity": {
+          "$ref": "#/$defs/CustomAttributeEntity",
+          "description": "Entity that owns the attribute."
+        },
+        "id": {
+          "description": "Attribute id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "entity",
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_custom_attributes_update"
+  },
+  {
+    "description": "Get the custom attribute values of a specific epic, user story, task or issue.",
+    "input_schema": {
+      "$defs": {
+        "CustomAttributeEntity": {
+          "description": "Entities that support custom attributes.",
+          "enum": [
+            "epic",
+            "userstory",
+            "task",
+            "issue"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/CustomAttributeEntity",
+          "description": "Entity instance whose values are read/written."
+        },
+        "id": {
+          "description": "Entity instance id (epic, user story, task or issue id).",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_custom_attributes_values_get"
+  },
+  {
+    "description": "Update custom attribute values. `version` must be current.",
+    "input_schema": {
+      "$defs": {
+        "CustomAttributeEntity": {
+          "description": "Entities that support custom attributes.",
+          "enum": [
+            "epic",
+            "userstory",
+            "task",
+            "issue"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "attributes_values": {
+          "additionalProperties": true,
+          "description": "Map of attribute id (as string) to value.",
+          "type": "object"
+        },
+        "description": {
+          "description": "Optional description field kept by Taiga alongside the values.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entity": {
+          "$ref": "#/$defs/CustomAttributeEntity",
+          "description": "Entity instance whose values are written."
+        },
+        "id": {
+          "description": "Entity instance id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "version": {
+          "description": "Current object version (optimistic concurrency control).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id",
+        "version",
+        "attributes_values"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_custom_attributes_values_update"
+  },
+  {
+    "description": "Upload an attachment to an epic (file_path or content_base64).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "content_base64": {
+          "description": "Base64-encoded content (alternative to `file_path`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_type": {
+          "description": "MIME type; inferred from the file extension when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Optional attachment description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_path": {
+          "description": "Path to a file inside TAIGA_ALLOWED_UPLOAD_DIRS.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "description": "File name sent to Taiga; inferred from `file_path` when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from_comment": {
+          "description": "Whether the upload originated from a comment.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task or issue id).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_attachment_create"
+  },
+  {
+    "description": "Delete an epic attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_attachment_delete"
+  },
+  {
+    "description": "Get an epic attachment by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_attachment_get"
+  },
+  {
+    "description": "Update an epic attachment description or deprecation flag.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "description": {
+          "description": "New description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Attachment id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_attachment_update"
+  },
+  {
+    "description": "List attachments of an epic.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task, issue, ...).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_attachments_list"
+  },
+  {
+    "description": "Create several epics from a newline-separated subject list.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_epics": {
+          "description": "Epic subjects, one per line.",
+          "type": "string"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "status_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project_id",
+        "bulk_epics"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_bulk_create"
+  },
+  {
+    "description": "Create an epic in a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "blocked_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "client_requirement": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "color": {
+          "description": "HEX color, e.g. `#ABCABC`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "epics_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "is_blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "description": "Epic title.",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "team_requirement": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "watchers": {
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "subject"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_create"
+  },
+  {
+    "description": "Delete an epic. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_delete"
+  },
+  {
+    "description": "Remove your vote from an epic.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_downvote"
+  },
+  {
+    "description": "Get the filter options available for epics of a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_filters_data"
+  },
+  {
+    "description": "Get an epic by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_get"
+  },
+  {
+    "description": "Get an epic by reference number, scoped by project id or slug.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "ref": {
+          "description": "Resource reference number inside the project.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_get_by_ref"
+  },
+  {
+    "description": "List epics by project (id or slug) with filters and pagination.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "description": "Filter by open/closed state (`status__is_closed`).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "order_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project__slug": {
+          "description": "Project slug (alternative to `project`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_epics_list"
+  },
+  {
+    "description": "Relate an existing user story to an epic.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "epic_id": {
+          "description": "Epic id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "user_story": {
+          "description": "User story id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "epic_id",
+        "user_story"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_related_userstories_add"
+  },
+  {
+    "description": "Create user stories from a newline-separated list and relate them to an epic.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_userstories": {
+          "description": "User story subjects, one per line.",
+          "type": "string"
+        },
+        "epic_id": {
+          "description": "Epic id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "epic_id",
+        "project_id",
+        "bulk_userstories"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_related_userstories_bulk_create"
+  },
+  {
+    "description": "List the user stories related to an epic.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "epic_id": {
+          "description": "Epic id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "epic_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_related_userstories_list"
+  },
+  {
+    "description": "Unlink a user story from an epic (reversible).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "epic_id": {
+          "description": "Epic id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "userstory_id": {
+          "description": "User story id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "epic_id",
+        "userstory_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_related_userstories_remove"
+  },
+  {
+    "description": "Stop watching an epic.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_unwatch"
+  },
+  {
+    "description": "Partially update an epic. `version` must be current.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "blocked_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "client_requirement": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "epics_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Epic id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "team_requirement": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "Current version (optimistic concurrency control).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_update"
+  },
+  {
+    "description": "Vote an epic.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_upvote"
+  },
+  {
+    "description": "List epic voters.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_voters"
+  },
+  {
+    "description": "Watch an epic. notify_level: 1 = all, 2 = involved, 3 = none.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Resource id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "notify_level": {
+          "description": "Notification level: 1 = all, 2 = involved, 3 = none.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_watch"
+  },
+  {
+    "description": "List epic watchers.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_epics_watchers"
+  },
+  {
+    "description": "Add a comment to an entity (posted through a PATCH with the current version).",
+    "input_schema": {
+      "$defs": {
+        "HistoryEntity": {
+          "description": "Entities that expose change history and comments.",
+          "enum": [
+            "userstory",
+            "task",
+            "issue",
+            "wiki"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "comment": {
+          "description": "Comment text.",
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/HistoryEntity",
+          "description": "Entity receiving the comment."
+        },
+        "id": {
+          "description": "Entity id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "version": {
+          "description": "Current entity version (optimistic concurrency control).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id",
+        "comment",
+        "version"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_history_comment_create"
+  },
+  {
+    "description": "Delete a history comment (reversible with undelete).",
+    "input_schema": {
+      "$defs": {
+        "HistoryEntity": {
+          "description": "Entities that expose change history and comments.",
+          "enum": [
+            "userstory",
+            "task",
+            "issue",
+            "wiki"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "comment_id": {
+          "description": "Comment id (from the history entry).",
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/HistoryEntity",
+          "description": "Entity that owns the comment."
+        },
+        "id": {
+          "description": "Entity id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id",
+        "comment_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_history_comment_delete"
+  },
+  {
+    "description": "Edit a history comment.",
+    "input_schema": {
+      "$defs": {
+        "HistoryEntity": {
+          "description": "Entities that expose change history and comments.",
+          "enum": [
+            "userstory",
+            "task",
+            "issue",
+            "wiki"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "comment": {
+          "description": "New comment text.",
+          "type": "string"
+        },
+        "comment_id": {
+          "description": "Comment id (from the history entry).",
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/HistoryEntity",
+          "description": "Entity that owns the comment."
+        },
+        "id": {
+          "description": "Entity id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id",
+        "comment_id",
+        "comment"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_history_comment_edit"
+  },
+  {
+    "description": "Restore a deleted comment.",
+    "input_schema": {
+      "$defs": {
+        "HistoryEntity": {
+          "description": "Entities that expose change history and comments.",
+          "enum": [
+            "userstory",
+            "task",
+            "issue",
+            "wiki"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "comment_id": {
+          "description": "Comment id (from the history entry).",
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/HistoryEntity",
+          "description": "Entity that owns the comment."
+        },
+        "id": {
+          "description": "Entity id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id",
+        "comment_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_history_comment_undelete"
+  },
+  {
+    "description": "List the versions of a history comment.",
+    "input_schema": {
+      "$defs": {
+        "HistoryEntity": {
+          "description": "Entities that expose change history and comments.",
+          "enum": [
+            "userstory",
+            "task",
+            "issue",
+            "wiki"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "comment_id": {
+          "description": "Comment id (from the history entry).",
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/HistoryEntity",
+          "description": "Entity that owns the comment."
+        },
+        "id": {
+          "description": "Entity id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id",
+        "comment_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_history_comment_versions"
+  },
+  {
+    "description": "Get the change history of a user story, task, issue or wiki page.",
+    "input_schema": {
+      "$defs": {
+        "HistoryEntity": {
+          "description": "Entities that expose change history and comments.",
+          "enum": [
+            "userstory",
+            "task",
+            "issue",
+            "wiki"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/HistoryEntity",
+          "description": "Entity whose history is read."
+        },
+        "id": {
+          "description": "Entity id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entity",
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_history_get"
+  },
+  {
+    "description": "Upload an attachment to an issue (file_path or content_base64).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "content_base64": {
+          "description": "Base64-encoded content (alternative to `file_path`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_type": {
+          "description": "MIME type; inferred from the file extension when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Optional attachment description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_path": {
+          "description": "Path to a file inside TAIGA_ALLOWED_UPLOAD_DIRS.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "description": "File name sent to Taiga; inferred from `file_path` when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from_comment": {
+          "description": "Whether the upload originated from a comment.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task or issue id).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_attachment_create"
+  },
+  {
+    "description": "Delete an issue attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_attachment_delete"
+  },
+  {
+    "description": "Get an issue attachment by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_attachment_get"
+  },
+  {
+    "description": "Update an issue attachment description or deprecation flag.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "description": {
+          "description": "New description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Attachment id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_attachment_update"
+  },
+  {
+    "description": "List attachments of an issue.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task, issue, ...).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_attachments_list"
+  },
+  {
+    "description": "Create several issues from a newline-separated subject list.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_issues": {
+          "description": "Issue subjects, one per line.",
+          "type": "string"
+        },
+        "priority_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "severity_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "type_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project_id",
+        "bulk_issues"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_bulk_create"
+  },
+  {
+    "description": "Create an issue in a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "blocked_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "is_blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "priority": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "severity": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "description": "Issue title.",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Issue type id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "watchers": {
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "subject"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_create"
+  },
+  {
+    "description": "Delete an issue. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_delete"
+  },
+  {
+    "description": "Remove your vote from an issue.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_downvote"
+  },
+  {
+    "description": "Get the filter options available for issues of a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_filters_data"
+  },
+  {
+    "description": "Get an issue by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_get"
+  },
+  {
+    "description": "Get an issue by project id and reference number.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "ref": {
+          "description": "Resource reference number inside the project.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_get_by_ref"
+  },
+  {
+    "description": "List issues of a project with filters and pagination.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_priority": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_severity": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "description": "Filter by open/closed state (`status__is_closed`).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "order_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "priority": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "role": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "severity": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "type": {
+          "description": "Issue type id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "watchers": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_list"
+  },
+  {
+    "description": "Stop watching an issue.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_unwatch"
+  },
+  {
+    "description": "Partially update an issue. `version` must be current.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "blocked_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Issue id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "priority": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "severity": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "type": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "Current version (optimistic concurrency control).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_update"
+  },
+  {
+    "description": "Vote an issue.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_upvote"
+  },
+  {
+    "description": "List issue voters.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_voters"
+  },
+  {
+    "description": "Watch an issue. notify_level: 1 = all, 2 = involved, 3 = none.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Resource id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "notify_level": {
+          "description": "Notification level: 1 = all, 2 = involved, 3 = none.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_watch"
+  },
+  {
+    "description": "List issue watchers.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_issues_watchers"
+  },
+  {
+    "description": "Invite several users to a project at once.",
+    "input_schema": {
+      "$defs": {
+        "BulkMembershipItem": {
+          "properties": {
+            "role_id": {
+              "description": "Role id.",
+              "format": "int64",
+              "type": "integer"
+            },
+            "username": {
+              "description": "Username or email.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "role_id",
+            "username"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_memberships": {
+          "description": "Invitations to send.",
+          "items": {
+            "$ref": "#/$defs/BulkMembershipItem"
+          },
+          "type": "array"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project_id",
+        "bulk_memberships"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_memberships_bulk_create"
+  },
+  {
+    "description": "Invite a user (username or email) to a project with a role.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "role": {
+          "description": "Role id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "username": {
+          "description": "Username or email to invite.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "role",
+        "username"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_memberships_create"
+  },
+  {
+    "description": "Remove a member from a project (reversible by inviting again).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_memberships_delete"
+  },
+  {
+    "description": "Get a membership by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_memberships_get"
+  },
+  {
+    "description": "List project memberships, optionally filtered by project or role.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "role": {
+          "description": "Role id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_memberships_list"
+  },
+  {
+    "description": "Change the role of a member.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Membership id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "role": {
+          "description": "New role id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "role"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_memberships_update"
+  },
+  {
+    "description": "Create a milestone (sprint) with start and finish dates.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "disponibility": {
+          "description": "Available story points.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "estimated_finish": {
+          "description": "End date (YYYY-MM-DD).",
+          "type": "string"
+        },
+        "estimated_start": {
+          "description": "Start date (YYYY-MM-DD).",
+          "type": "string"
+        },
+        "name": {
+          "description": "Sprint name.",
+          "type": "string"
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "watchers": {
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "name",
+        "estimated_start",
+        "estimated_finish"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_milestones_create"
+  },
+  {
+    "description": "Delete a milestone. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_milestones_delete"
+  },
+  {
+    "description": "Get a milestone by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_milestones_get"
+  },
+  {
+    "description": "List milestones (sprints) of a project, optionally only open or closed.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "closed": {
+          "description": "`true` for closed milestones, `false` for open ones.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "order_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_milestones_list"
+  },
+  {
+    "description": "Get milestone statistics.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_milestones_stats"
+  },
+  {
+    "description": "Stop watching a milestone.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_milestones_unwatch"
+  },
+  {
+    "description": "Partially update a milestone (name, dates, disponibility, closed).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "closed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "disponibility": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "estimated_finish": {
+          "description": "End date (YYYY-MM-DD).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estimated_start": {
+          "description": "Start date (YYYY-MM-DD).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Milestone id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_milestones_update"
+  },
+  {
+    "description": "Watch a milestone. notify_level: 1 = all, 2 = involved, 3 = none.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Resource id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "notify_level": {
+          "description": "Notification level: 1 = all, 2 = involved, 3 = none.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_milestones_watch"
+  },
+  {
+    "description": "List milestone watchers.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_milestones_watchers"
+  },
+  {
+    "description": "Export a project. Returns the dump (sync) or an accepted export job (async).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Project id to export.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_project_export"
+  },
+  {
+    "description": "Import a project from a dump produced by taiga_project_export.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "dump": {
+          "description": "Project dump, as returned by `taiga_project_export`."
+        }
+      },
+      "required": [
+        "dump"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_project_import"
+  },
+  {
+    "description": "Create a Taiga project. Requires at least a name.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "creation_template": {
+          "description": "Base project template id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Project description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "is_backlog_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_issues_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_kanban_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_private": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_wiki_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Project name.",
+          "type": "string"
+        },
+        "total_milestones": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "total_story_points": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "videoconferences": {
+          "description": "`whereby-com`, `jitsi`, `talky` or `custom`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "videoconferences_extra_data": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_create"
+  },
+  {
+    "description": "Create a tag in a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "color": {
+          "description": "Optional HEX color, e.g. `#AABBCC`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "tag": {
+          "description": "Tag name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tag"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_create_tag"
+  },
+  {
+    "description": "Delete a project permanently. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_delete"
+  },
+  {
+    "description": "Delete a project tag.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "tag": {
+          "description": "Tag name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tag"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_delete_tag"
+  },
+  {
+    "description": "Edit a project tag.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "color": {
+          "description": "New HEX color.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from_tag": {
+          "description": "Current tag name.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "to_tag": {
+          "description": "New tag name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "from_tag"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_edit_tag"
+  },
+  {
+    "description": "List project fans.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_fans"
+  },
+  {
+    "description": "Get a project by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_get"
+  },
+  {
+    "description": "Get a project by its slug.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "slug": {
+          "description": "Project slug (the URL-friendly name).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_get_by_slug"
+  },
+  {
+    "description": "Get issue statistics for a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_issues_stats"
+  },
+  {
+    "description": "Like a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_like"
+  },
+  {
+    "description": "List Taiga projects with optional filters and pagination.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "description": "Fetch every page up to TAIGA_MAX_PAGINATION_PAGES.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "description": "Extra raw filters, e.g. `{\"name__icontains\": \"demo\"}`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "is_backlog_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_featured": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_kanban_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_looking_for_people": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "member": {
+          "description": "Only projects where this user id is a member.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "order_by": {
+          "description": "Ordering field, e.g. `name` or `-created_date`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "description": "Page number, starting at 1.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "description": "Results per page (1-500).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_projects_list"
+  },
+  {
+    "description": "Get per-member statistics for a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_member_stats"
+  },
+  {
+    "description": "Get project statistics.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_stats"
+  },
+  {
+    "description": "Remove your like from a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_unlike"
+  },
+  {
+    "description": "Stop watching a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_unwatch"
+  },
+  {
+    "description": "Partially update a project. `version` must be the current project version.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_backlog_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_issues_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_kanban_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_private": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_wiki_activated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "Current project version (optimistic concurrency control).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "videoconferences": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "videoconferences_extra_data": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_update"
+  },
+  {
+    "description": "Watch a project. notify_level: 1 = all, 2 = involved, 3 = none.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Resource id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "notify_level": {
+          "description": "Notification level: 1 = all, 2 = involved, 3 = none.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_watch"
+  },
+  {
+    "description": "List project watchers.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_projects_watchers"
+  },
+  {
+    "description": "Resolve an epic reference number to its id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project slug.",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Reference number inside the project.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_resolver_epic"
+  },
+  {
+    "description": "Resolve an issue reference number to its id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project slug.",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Reference number inside the project.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_resolver_issue"
+  },
+  {
+    "description": "Resolve a milestone slug to its id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project slug.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug of the milestone or wiki page.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "slug"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_resolver_milestone"
+  },
+  {
+    "description": "Resolve a project slug to its id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project slug.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_resolver_project"
+  },
+  {
+    "description": "Resolve a task reference number to its id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project slug.",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Reference number inside the project.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_resolver_task"
+  },
+  {
+    "description": "Resolve a user story reference number to its id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project slug.",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Reference number inside the project.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_resolver_userstory"
+  },
+  {
+    "description": "Resolve a wiki page slug to its id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project slug.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug of the milestone or wiki page.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "slug"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_resolver_wiki"
+  },
+  {
+    "description": "Create a project role with permissions and order.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "computable": {
+          "description": "Whether the role computes story points.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Role name.",
+          "type": "string"
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "permissions": {
+          "description": "Permission codenames.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_roles_create"
+  },
+  {
+    "description": "Delete a role. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_roles_delete"
+  },
+  {
+    "description": "Get a role by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_roles_get"
+  },
+  {
+    "description": "List project roles, optionally filtered by project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_roles_list"
+  },
+  {
+    "description": "Partially update a role.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "computable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Role id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_roles_update"
+  },
+  {
+    "description": "Search across user stories, tasks, issues and wiki pages of a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Text to search for.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "text"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_search"
+  },
+  {
+    "description": "Reorder taxonomy entries using [id, order] pairs.",
+    "input_schema": {
+      "$defs": {
+        "TaxonomyResource": {
+          "description": "Status-like configuration lists (statuses, types, priorities, severities, points).",
+          "oneOf": [
+            {
+              "const": "user_story_status",
+              "description": "User story statuses (`/userstory-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "task_status",
+              "description": "Task statuses (`/task-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_status",
+              "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_type",
+              "description": "Issue types (`/issue-types`).",
+              "type": "string"
+            },
+            {
+              "const": "priority",
+              "description": "Issue priorities (`/priorities`).",
+              "type": "string"
+            },
+            {
+              "const": "severity",
+              "description": "Issue severities (`/severities`).",
+              "type": "string"
+            },
+            {
+              "const": "points",
+              "description": "Story point values (`/points`), which also require `value`.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_orders": {
+          "description": "List of `[id, order]` pairs.",
+          "items": {
+            "items": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "resource": {
+          "$ref": "#/$defs/TaxonomyResource",
+          "description": "Which taxonomy to reorder."
+        }
+      },
+      "required": [
+        "resource",
+        "project",
+        "bulk_orders"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_statuses_bulk_update_order"
+  },
+  {
+    "description": "Create an entry in a taxonomy (statuses, types, priorities, severities, points).",
+    "input_schema": {
+      "$defs": {
+        "TaxonomyResource": {
+          "description": "Status-like configuration lists (statuses, types, priorities, severities, points).",
+          "oneOf": [
+            {
+              "const": "user_story_status",
+              "description": "User story statuses (`/userstory-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "task_status",
+              "description": "Task statuses (`/task-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_status",
+              "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_type",
+              "description": "Issue types (`/issue-types`).",
+              "type": "string"
+            },
+            {
+              "const": "priority",
+              "description": "Issue priorities (`/priorities`).",
+              "type": "string"
+            },
+            {
+              "const": "severity",
+              "description": "Issue severities (`/severities`).",
+              "type": "string"
+            },
+            {
+              "const": "points",
+              "description": "Story point values (`/points`), which also require `value`.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "color": {
+          "description": "HEX color, e.g. `#AABBCC`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Display name.",
+          "type": "string"
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "resource": {
+          "$ref": "#/$defs/TaxonomyResource",
+          "description": "Which taxonomy to write."
+        },
+        "value": {
+          "description": "Numeric value (only for the `points` resource).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "resource",
+        "project",
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_statuses_create"
+  },
+  {
+    "description": "Delete an entry from a taxonomy. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$defs": {
+        "TaxonomyResource": {
+          "description": "Status-like configuration lists (statuses, types, priorities, severities, points).",
+          "oneOf": [
+            {
+              "const": "user_story_status",
+              "description": "User story statuses (`/userstory-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "task_status",
+              "description": "Task statuses (`/task-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_status",
+              "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_type",
+              "description": "Issue types (`/issue-types`).",
+              "type": "string"
+            },
+            {
+              "const": "priority",
+              "description": "Issue priorities (`/priorities`).",
+              "type": "string"
+            },
+            {
+              "const": "severity",
+              "description": "Issue severities (`/severities`).",
+              "type": "string"
+            },
+            {
+              "const": "points",
+              "description": "Story point values (`/points`), which also require `value`.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Item id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "resource": {
+          "$ref": "#/$defs/TaxonomyResource",
+          "description": "Which taxonomy to access."
+        }
+      },
+      "required": [
+        "resource",
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_statuses_delete"
+  },
+  {
+    "description": "Get an entry from a taxonomy by id.",
+    "input_schema": {
+      "$defs": {
+        "TaxonomyResource": {
+          "description": "Status-like configuration lists (statuses, types, priorities, severities, points).",
+          "oneOf": [
+            {
+              "const": "user_story_status",
+              "description": "User story statuses (`/userstory-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "task_status",
+              "description": "Task statuses (`/task-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_status",
+              "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_type",
+              "description": "Issue types (`/issue-types`).",
+              "type": "string"
+            },
+            {
+              "const": "priority",
+              "description": "Issue priorities (`/priorities`).",
+              "type": "string"
+            },
+            {
+              "const": "severity",
+              "description": "Issue severities (`/severities`).",
+              "type": "string"
+            },
+            {
+              "const": "points",
+              "description": "Story point values (`/points`), which also require `value`.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Item id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "resource": {
+          "$ref": "#/$defs/TaxonomyResource",
+          "description": "Which taxonomy to access."
+        }
+      },
+      "required": [
+        "resource",
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_statuses_get"
+  },
+  {
+    "description": "List a taxonomy: user_story_status, task_status, issue_status, issue_type, priority, severity or points.",
+    "input_schema": {
+      "$defs": {
+        "TaxonomyResource": {
+          "description": "Status-like configuration lists (statuses, types, priorities, severities, points).",
+          "oneOf": [
+            {
+              "const": "user_story_status",
+              "description": "User story statuses (`/userstory-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "task_status",
+              "description": "Task statuses (`/task-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_status",
+              "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_type",
+              "description": "Issue types (`/issue-types`).",
+              "type": "string"
+            },
+            {
+              "const": "priority",
+              "description": "Issue priorities (`/priorities`).",
+              "type": "string"
+            },
+            {
+              "const": "severity",
+              "description": "Issue severities (`/severities`).",
+              "type": "string"
+            },
+            {
+              "const": "points",
+              "description": "Story point values (`/points`), which also require `value`.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "resource": {
+          "$ref": "#/$defs/TaxonomyResource",
+          "description": "Which taxonomy to read."
+        }
+      },
+      "required": [
+        "resource"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_statuses_list"
+  },
+  {
+    "description": "Partially update an entry in a taxonomy.",
+    "input_schema": {
+      "$defs": {
+        "TaxonomyResource": {
+          "description": "Status-like configuration lists (statuses, types, priorities, severities, points).",
+          "oneOf": [
+            {
+              "const": "user_story_status",
+              "description": "User story statuses (`/userstory-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "task_status",
+              "description": "Task statuses (`/task-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_status",
+              "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "issue_type",
+              "description": "Issue types (`/issue-types`).",
+              "type": "string"
+            },
+            {
+              "const": "priority",
+              "description": "Issue priorities (`/priorities`).",
+              "type": "string"
+            },
+            {
+              "const": "severity",
+              "description": "Issue severities (`/severities`).",
+              "type": "string"
+            },
+            {
+              "const": "points",
+              "description": "Story point values (`/points`), which also require `value`.",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Item id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_closed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "resource": {
+          "$ref": "#/$defs/TaxonomyResource",
+          "description": "Which taxonomy to update."
+        },
+        "value": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "resource",
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_statuses_update"
+  },
+  {
+    "description": "Upload an attachment to a task (file_path or content_base64).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "content_base64": {
+          "description": "Base64-encoded content (alternative to `file_path`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_type": {
+          "description": "MIME type; inferred from the file extension when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Optional attachment description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_path": {
+          "description": "Path to a file inside TAIGA_ALLOWED_UPLOAD_DIRS.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "description": "File name sent to Taiga; inferred from `file_path` when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from_comment": {
+          "description": "Whether the upload originated from a comment.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task or issue id).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_attachment_create"
+  },
+  {
+    "description": "Delete a task attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_attachment_delete"
+  },
+  {
+    "description": "Get a task attachment by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_attachment_get"
+  },
+  {
+    "description": "Update a task attachment description or deprecation flag.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "description": {
+          "description": "New description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Attachment id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_attachment_update"
+  },
+  {
+    "description": "List attachments of a task.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task, issue, ...).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_attachments_list"
+  },
+  {
+    "description": "Create several tasks from a newline-separated subject list.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_tasks": {
+          "description": "Task subjects, one per line.",
+          "type": "string"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "status_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "user_story_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project_id",
+        "bulk_tasks"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_bulk_create"
+  },
+  {
+    "description": "Create a task in a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "blocked_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "external_reference": {
+          "description": "Tuple `[service, id]`.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "is_blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_iocaine": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "description": "Task title.",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "taskboard_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "us_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "user_story": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "watchers": {
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "subject"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_create"
+  },
+  {
+    "description": "Delete a task. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_delete"
+  },
+  {
+    "description": "Remove your vote from a task.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_downvote"
+  },
+  {
+    "description": "Get the filter options available for tasks of a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_filters_data"
+  },
+  {
+    "description": "Get a task by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_get"
+  },
+  {
+    "description": "Get a task by project id and reference number.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "ref": {
+          "description": "Resource reference number inside the project.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_get_by_ref"
+  },
+  {
+    "description": "List tasks of a project with filters and pagination.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_owner": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "description": "Filter by open/closed state (`status__is_closed`).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "order_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "role": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "user_story": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "watchers": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_list"
+  },
+  {
+    "description": "Stop watching a task.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_unwatch"
+  },
+  {
+    "description": "Partially update a task. `version` must be current.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "blocked_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "external_reference": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Task id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_iocaine": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "taskboard_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "us_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "user_story": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "Current version (optimistic concurrency control).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_update"
+  },
+  {
+    "description": "Vote a task.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_upvote"
+  },
+  {
+    "description": "List task voters.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_voters"
+  },
+  {
+    "description": "Watch a task. notify_level: 1 = all, 2 = involved, 3 = none.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Resource id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "notify_level": {
+          "description": "Notification level: 1 = all, 2 = involved, 3 = none.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_watch"
+  },
+  {
+    "description": "List task watchers.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_tasks_watchers"
+  },
+  {
+    "description": "Get the public profile timeline of a user.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "User or project id, depending on the timeline kind.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_timeline_profile"
+  },
+  {
+    "description": "Get the activity timeline of a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "User or project id, depending on the timeline kind.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_timeline_project"
+  },
+  {
+    "description": "Get the activity timeline of a user.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "User or project id, depending on the timeline kind.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_timeline_user"
+  },
+  {
+    "description": "List contacts of a user.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_users_contacts"
+  },
+  {
+    "description": "Get a user by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_users_get"
+  },
+  {
+    "description": "List projects liked by a user.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_users_liked"
+  },
+  {
+    "description": "List users, optionally filtered by project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_users_list"
+  },
+  {
+    "description": "Get the authenticated user profile.",
+    "input_schema": {
+      "properties": {},
+      "type": "object"
+    },
+    "name": "taiga_users_me"
+  },
+  {
+    "description": "Get statistics for a user.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_users_stats"
+  },
+  {
+    "description": "List items voted by a user.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_users_voted"
+  },
+  {
+    "description": "List items watched by a user.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_users_watched"
+  },
+  {
+    "description": "Upload an attachment to a user story (file_path or content_base64).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "content_base64": {
+          "description": "Base64-encoded content (alternative to `file_path`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_type": {
+          "description": "MIME type; inferred from the file extension when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Optional attachment description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_path": {
+          "description": "Path to a file inside TAIGA_ALLOWED_UPLOAD_DIRS.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "description": "File name sent to Taiga; inferred from `file_path` when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from_comment": {
+          "description": "Whether the upload originated from a comment.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task or issue id).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_attachment_create"
+  },
+  {
+    "description": "Delete a user story attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_attachment_delete"
+  },
+  {
+    "description": "Get a user story attachment by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_attachment_get"
+  },
+  {
+    "description": "Update a user story attachment description or deprecation flag.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "description": {
+          "description": "New description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Attachment id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_attachment_update"
+  },
+  {
+    "description": "List attachments of a user story.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task, issue, ...).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_attachments_list"
+  },
+  {
+    "description": "Create several user stories from a newline-separated subject list.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_stories": {
+          "description": "Story subjects, one per line.",
+          "type": "string"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "status_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project_id",
+        "bulk_stories"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_bulk_create"
+  },
+  {
+    "description": "Reorder several user stories in the backlog.",
+    "input_schema": {
+      "$defs": {
+        "BulkOrderItem": {
+          "properties": {
+            "order": {
+              "description": "New position.",
+              "format": "int64",
+              "type": "integer"
+            },
+            "us_id": {
+              "description": "User story id.",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "us_id",
+            "order"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_stories": {
+          "description": "New order for each story.",
+          "items": {
+            "$ref": "#/$defs/BulkOrderItem"
+          },
+          "type": "array"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project_id",
+        "bulk_stories"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_bulk_update_backlog_order"
+  },
+  {
+    "description": "Reorder several user stories on the kanban board.",
+    "input_schema": {
+      "$defs": {
+        "BulkOrderItem": {
+          "properties": {
+            "order": {
+              "description": "New position.",
+              "format": "int64",
+              "type": "integer"
+            },
+            "us_id": {
+              "description": "User story id.",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "us_id",
+            "order"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_stories": {
+          "description": "New order for each story.",
+          "items": {
+            "$ref": "#/$defs/BulkOrderItem"
+          },
+          "type": "array"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project_id",
+        "bulk_stories"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_bulk_update_kanban_order"
+  },
+  {
+    "description": "Move several user stories to a milestone (sprint).",
+    "input_schema": {
+      "$defs": {
+        "BulkOrderItem": {
+          "properties": {
+            "order": {
+              "description": "New position.",
+              "format": "int64",
+              "type": "integer"
+            },
+            "us_id": {
+              "description": "User story id.",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "us_id",
+            "order"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_stories": {
+          "description": "New order for each story.",
+          "items": {
+            "$ref": "#/$defs/BulkOrderItem"
+          },
+          "type": "array"
+        },
+        "milestone_id": {
+          "description": "Target milestone (sprint) id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project_id",
+        "milestone_id",
+        "bulk_stories"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_bulk_update_milestone"
+  },
+  {
+    "description": "Reorder several user stories inside a sprint.",
+    "input_schema": {
+      "$defs": {
+        "BulkOrderItem": {
+          "properties": {
+            "order": {
+              "description": "New position.",
+              "format": "int64",
+              "type": "integer"
+            },
+            "us_id": {
+              "description": "User story id.",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "us_id",
+            "order"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "bulk_stories": {
+          "description": "New order for each story.",
+          "items": {
+            "$ref": "#/$defs/BulkOrderItem"
+          },
+          "type": "array"
+        },
+        "project_id": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project_id",
+        "bulk_stories"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_bulk_update_sprint_order"
+  },
+  {
+    "description": "Create a user story in a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "backlog_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "blocked_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "client_requirement": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "external_reference": {
+          "description": "Tuple `[service, id]`.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "is_blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "kanban_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "points": {
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
+          },
+          "description": "Story points keyed by point id (as string), e.g. `{\"1\": 3}`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "sprint_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "description": "Story title.",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "team_requirement": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "watchers": {
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "subject"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_create"
+  },
+  {
+    "description": "Delete a user story. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_delete"
+  },
+  {
+    "description": "Remove your vote from a user story.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_downvote"
+  },
+  {
+    "description": "Get the filter options available for user stories of a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_filters_data"
+  },
+  {
+    "description": "Get a user story by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_get"
+  },
+  {
+    "description": "Get a user story by project id and reference number.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "ref": {
+          "description": "Resource reference number inside the project.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_get_by_ref"
+  },
+  {
+    "description": "List user stories of a project with filters and pagination.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "epic": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_epic": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exclude_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "is_closed": {
+          "description": "Filter by open/closed state (`status__is_closed`).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "order_by": {
+          "description": "Ordering field, e.g. `backlog_order`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "role": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tags": {
+          "description": "Tag names.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "watchers": {
+          "description": "User id watching the story.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_list"
+  },
+  {
+    "description": "Stop watching a user story.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_unwatch"
+  },
+  {
+    "description": "Partially update a user story. `version` must be current.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "assigned_to": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "backlog_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "blocked_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "client_requirement": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "external_reference": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "User story id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "kanban_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "milestone": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "points": {
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "sprint_order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "status": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "team_requirement": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "Current version (optimistic concurrency control).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_update"
+  },
+  {
+    "description": "Vote a user story.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_upvote"
+  },
+  {
+    "description": "List user story voters.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_voters"
+  },
+  {
+    "description": "Watch a user story. notify_level: 1 = all, 2 = involved, 3 = none.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Resource id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "notify_level": {
+          "description": "Notification level: 1 = all, 2 = involved, 3 = none.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_watch"
+  },
+  {
+    "description": "List user story watchers.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_userstories_watchers"
+  },
+  {
+    "description": "Get a webhook delivery log by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_webhooklogs_get"
+  },
+  {
+    "description": "List webhook delivery logs, optionally filtered by webhook.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "webhook": {
+          "description": "Webhook id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_webhooklogs_list"
+  },
+  {
+    "description": "Resend a failed webhook delivery.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_webhooklogs_resend"
+  },
+  {
+    "description": "Create a project webhook.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "key": {
+          "description": "Shared secret key.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Webhook name.",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "url": {
+          "description": "Destination URL.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "name",
+        "url",
+        "key"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_webhooks_create"
+  },
+  {
+    "description": "Delete a webhook. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_webhooks_delete"
+  },
+  {
+    "description": "Get a webhook by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_webhooks_get"
+  },
+  {
+    "description": "List webhooks, optionally filtered by project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_webhooks_list"
+  },
+  {
+    "description": "Send a test payload to a webhook.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_webhooks_test"
+  },
+  {
+    "description": "Partially update a webhook.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Webhook id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_webhooks_update"
+  },
+  {
+    "description": "Upload an attachment to a wiki page (file_path or content_base64).",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "content_base64": {
+          "description": "Base64-encoded content (alternative to `file_path`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_type": {
+          "description": "MIME type; inferred from the file extension when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Optional attachment description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_path": {
+          "description": "Path to a file inside TAIGA_ALLOWED_UPLOAD_DIRS.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "description": "File name sent to Taiga; inferred from `file_path` when omitted.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from_comment": {
+          "description": "Whether the upload originated from a comment.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task or issue id).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_attachment_create"
+  },
+  {
+    "description": "Delete a wiki attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_attachment_delete"
+  },
+  {
+    "description": "Update a wiki attachment description or deprecation flag.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "description": {
+          "description": "New description.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Attachment id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "is_deprecated": {
+          "description": "Mark the attachment as deprecated.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_attachment_update"
+  },
+  {
+    "description": "List attachments of a wiki page.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "object_id": {
+          "description": "Owning object id (user story, task, issue, ...).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project",
+        "object_id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_attachments_list"
+  },
+  {
+    "description": "Create a wiki page with markdown content.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "content": {
+          "description": "Page content (markdown).",
+          "type": "string"
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "slug": {
+          "description": "Page slug (also used in URLs).",
+          "type": "string"
+        },
+        "watchers": {
+          "items": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "project",
+        "slug",
+        "content"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_create"
+  },
+  {
+    "description": "Delete a wiki page. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_delete"
+  },
+  {
+    "description": "Get a wiki page by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_get"
+  },
+  {
+    "description": "Get a wiki page by slug inside a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "slug": {
+          "description": "Page slug.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "project"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_get_by_slug"
+  },
+  {
+    "description": "Create a wiki link.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "href": {
+          "description": "Slug of the target wiki page.",
+          "type": "string"
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "title": {
+          "description": "Link title.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "title",
+        "href"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_links_create"
+  },
+  {
+    "description": "Delete a wiki link. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_links_delete"
+  },
+  {
+    "description": "Get a wiki link by id.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_links_get"
+  },
+  {
+    "description": "List wiki navigation links of a project.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_wiki_links_list"
+  },
+  {
+    "description": "Partially update a wiki link.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "href": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Wiki link id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "order": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_links_update"
+  },
+  {
+    "description": "List wiki pages of a project with pagination.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filters": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "page_size": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "project": {
+          "description": "Project id.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "taiga_wiki_list"
+  },
+  {
+    "description": "Stop watching a wiki page.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_unwatch"
+  },
+  {
+    "description": "Partially update a wiki page. `version` must be current.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Wiki page id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "Current version (optimistic concurrency control).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_update"
+  },
+  {
+    "description": "Watch a wiki page. notify_level: 1 = all, 2 = involved, 3 = none.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Resource id.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "notify_level": {
+          "description": "Notification level: 1 = all, 2 = involved, 3 = none.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_watch"
+  },
+  {
+    "description": "List wiki page watchers.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "description": "Taiga resource id.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "taiga_wiki_watchers"
+  }
+]

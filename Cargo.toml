@@ -35,6 +35,8 @@ tokio = { version = "1.54", features = [
     "fs",
     "net",
     "signal",
+    "process",
+    "io-util",
 ] }
 base64 = "0.23"
 reqwest = { version = "0.13", default-features = false, features = [
