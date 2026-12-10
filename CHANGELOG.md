@@ -3,6 +3,24 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] - 2026-12-10
+
+### Adicionado
+
+- Upload, edição e exclusão de anexos para user stories, tasks e issues
+  (9 tools: `taiga_{userstories,tasks,issues}_attachment_{create,update,delete}`).
+- Upload por `file_path` restrito a `TAIGA_ALLOWED_UPLOAD_DIRS` (proteção contra
+  path traversal) ou por `content_base64`, inclusive com prefixo `data:` URI.
+- Limite de tamanho (`TAIGA_MAX_UPLOAD_BYTES`), inferência de MIME por extensão e
+  `filename` automático a partir do caminho.
+- Exclusão de anexo respeita `TAIGA_ENABLE_DESTRUCTIVE`; criação/edição respeitam
+  `TAIGA_READ_ONLY`.
+- 13 novos testes (10 de integração com `wiremock`, 3 unitários de MIME/base64).
+
+### Alterado
+
+- Conjunto exposto passa de 70 para 79 tools (`EXTRA_TOOLS` agora inclui os 9 de anexos).
+
 ## [0.1.0] - 2026-12-10
 
 ### Adicionado

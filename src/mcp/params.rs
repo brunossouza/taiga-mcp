@@ -266,6 +266,38 @@ pub struct AttachmentsListParams {
     pub all: Option<bool>,
 }
 
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct AttachmentCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Owning object id (user story, task or issue id).
+    pub object_id: i64,
+    /// Path to a file inside TAIGA_ALLOWED_UPLOAD_DIRS.
+    pub file_path: Option<String>,
+    /// Base64-encoded content (alternative to `file_path`).
+    pub content_base64: Option<String>,
+    /// File name sent to Taiga; inferred from `file_path` when omitted.
+    pub filename: Option<String>,
+    /// Optional attachment description.
+    pub description: Option<String>,
+    /// Mark the attachment as deprecated.
+    pub is_deprecated: Option<bool>,
+    /// Whether the upload originated from a comment.
+    pub from_comment: Option<bool>,
+    /// MIME type; inferred from the file extension when omitted.
+    pub content_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct AttachmentUpdateParams {
+    /// Attachment id.
+    pub id: i64,
+    /// New description.
+    pub description: Option<String>,
+    /// Mark the attachment as deprecated.
+    pub is_deprecated: Option<bool>,
+}
+
 // ------------------------------------------------------------------- tasks
 
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
