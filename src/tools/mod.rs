@@ -1,5 +1,6 @@
 //! Tool implementations, grouped by Taiga domain.
 
+pub mod attachments;
 pub mod issues;
 pub mod projects;
 pub mod tasks;
@@ -91,7 +92,18 @@ pub const CORE_TOOLS: &[&str] = &[
 ];
 
 /// Tools available on top of the core parity set.
-pub const EXTRA_TOOLS: &[&str] = &["taiga_userstories_bulk_update_milestone"];
+pub const EXTRA_TOOLS: &[&str] = &[
+    "taiga_userstories_bulk_update_milestone",
+    "taiga_userstories_attachment_create",
+    "taiga_userstories_attachment_update",
+    "taiga_userstories_attachment_delete",
+    "taiga_tasks_attachment_create",
+    "taiga_tasks_attachment_update",
+    "taiga_tasks_attachment_delete",
+    "taiga_issues_attachment_create",
+    "taiga_issues_attachment_update",
+    "taiga_issues_attachment_delete",
+];
 
 /// Serializes tool parameters into a JSON request body.
 pub(crate) fn body<T: Serialize>(value: &T) -> Value {
