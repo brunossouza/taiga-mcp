@@ -369,6 +369,172 @@ pub struct EpicRelatedBulkParams {
     pub bulk_userstories: String,
 }
 
+// ------------------------------------------------------------- wiki pages
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct WikiListParams {
+    /// Project id.
+    pub project: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct WikiCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Page slug (also used in URLs).
+    pub slug: String,
+    /// Page content (markdown).
+    pub content: String,
+    pub watchers: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct WikiUpdateParams {
+    /// Wiki page id.
+    pub id: i64,
+    /// Current version (optimistic concurrency control).
+    pub version: u32,
+    pub content: Option<String>,
+    pub slug: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct WikiSlugParams {
+    /// Page slug.
+    pub slug: String,
+    /// Project id.
+    pub project: i64,
+}
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct WikiLinkListParams {
+    /// Project id.
+    pub project: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct WikiLinkCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Link title.
+    pub title: String,
+    /// Slug of the target wiki page.
+    pub href: String,
+    pub order: Option<i64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct WikiLinkUpdateParams {
+    /// Wiki link id.
+    pub id: i64,
+    pub title: Option<String>,
+    pub href: Option<String>,
+    pub order: Option<i64>,
+}
+
+// ------------------------------------------------------------- memberships
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct MembershipListParams {
+    /// Project id.
+    pub project: Option<i64>,
+    /// Role id.
+    pub role: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct MembershipCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Role id.
+    pub role: i64,
+    /// Username or email to invite.
+    pub username: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct MembershipUpdateParams {
+    /// Membership id.
+    pub id: i64,
+    /// New role id.
+    pub role: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct BulkMembershipItem {
+    /// Role id.
+    pub role_id: i64,
+    /// Username or email.
+    pub username: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct MembershipBulkCreateParams {
+    /// Project id.
+    pub project_id: i64,
+    /// Invitations to send.
+    pub bulk_memberships: Vec<BulkMembershipItem>,
+}
+
+// ------------------------------------------------------------------- roles
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct RoleListParams {
+    /// Project id.
+    pub project: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct RoleCreateParams {
+    /// Project id.
+    pub project: i64,
+    /// Role name.
+    pub name: String,
+    /// Permission codenames.
+    pub permissions: Option<Vec<String>>,
+    pub order: Option<i64>,
+    /// Whether the role computes story points.
+    pub computable: Option<bool>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct RoleUpdateParams {
+    /// Role id.
+    pub id: i64,
+    pub name: Option<String>,
+    pub permissions: Option<Vec<String>>,
+    pub order: Option<i64>,
+    pub computable: Option<bool>,
+}
+
+// ------------------------------------------------------------------- users
+
+#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+pub struct UserListParams {
+    /// Project id.
+    pub project: Option<i64>,
+    pub page: Option<u32>,
+    pub page_size: Option<u32>,
+    pub all: Option<bool>,
+    pub filters: Option<Filters>,
+}
+
 // -------------------------------------------------------------- milestones
 
 #[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]

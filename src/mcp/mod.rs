@@ -56,6 +56,10 @@ impl TaigaServer {
         router.merge(Self::issues_router());
         router.merge(Self::epics_router());
         router.merge(Self::milestones_router());
+        router.merge(Self::wiki_router());
+        router.merge(Self::memberships_router());
+        router.merge(Self::roles_router());
+        router.merge(Self::users_router());
         router.merge(Self::attachments_router());
 
         if self.config.toolset == Toolset::Core {
