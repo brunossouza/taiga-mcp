@@ -1,0 +1,120 @@
+# taiga-mcp (Rust)
+
+Servidor [MCP](https://modelcontextprotocol.io) para o [Taiga](https://taiga.io), escrito em Rust.
+Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stories, tasks e issues.
+
+Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
+com paridade de nomes de tools no conjunto principal.
+
+## Estado atual — v0.1.0
+
+- **70 tools**: 69 do conjunto de paridade (projects, user stories, tasks, issues) + 1 extra.
+- Cliente HTTP com login/refresh de token, `Retry-After`, backoff, controle de concorrência e limite de resposta.
+- Concorrência otimista (OCC): updates exigem `version`; conflitos retornam mensagem acionável.
+- Paginação com `page`/`page_size`/`all` e envelope com metadados `x-pagination-*`.
+- Política de segurança: `TAIGA_READ_ONLY` e `TAIGA_ENABLE_DESTRUCTIVE`.
+- Transporte stdio.
+
+## Instalação
+
+```bash
+cargo install --path .
+# ou
+cargo build --release   # binário em target/release/taiga-mcp
+```
+
+Requisito de compilação: Rust 1.88+ (edition 2024).
+
+## Configuração
+
+Três variáveis são obrigatórias:
+
+| Variável | Descrição |
+| --- | --- |
+| `TAIGA_URL` | URL da instância, ex.: `https://taiga.example.com` |
+| `TAIGA_USERNAME` | Usuário |
+| `TAIGA_PASSWORD` | Senha |
+
+Opcionais:
+
+| Variável | Default | Descrição |
+| --- | --- | --- |
+| `TAIGA_API_TOKEN` | — | Token pré-emitido; tem prioridade sobre usuário/senha |
+| `TAIGA_TOKEN_TYPE` | `bearer` | `bearer` ou `application` |
+| `TAIGA_LANGUAGE` | — | `Accept-Language` (ex.: `pt`) |
+| `TAIGA_TIMEOUT` | `60` | Timeout por requisição (s) |
+| `TAIGA_PAGE_SIZE` | `50` | Itens por página |
+| `TAIGA_MAX_RETRIES` | `2` | Tentativas em 429/5xx |
+| `TAIGA_CONCURRENCY` | `8` | Requisições simultâneas |
+| `TAIGA_MAX_RESPONSE_BYTES` | `8388608` | Limite de corpo (8 MiB) |
+| `TAIGA_MAX_PAGINATION_PAGES` | `20` | Cap de páginas ao usar `all=true` |
+| `TAIGA_TOOLSET` | `full` | `core` (69) ou `full` |
+| `TAIGA_READ_ONLY` | `false` | Bloqueia qualquer escrita |
+| `TAIGA_ENABLE_DESTRUCTIVE` | `false` | Habilita deletes |
+| `TAIGA_DISABLED_TOOLS` | — | Lista separada por vírgula |
+| `TAIGA_LOG_LEVEL` | `info` | Filtro de log (stderr) |
+
+## Uso com clientes MCP
+
+```json
+{
+  "mcpServers": {
+    "taiga": {
+      "command": "taiga-mcp",
+      "env": {
+        "TAIGA_URL": "https://taiga.example.com",
+        "TAIGA_USERNAME": "your-user",
+        "TAIGA_PASSWORD": "your-pass"
+      }
+    }
+  }
+}
+```
+
+O servidor fala JSON-RPC por stdin/stdout; logs vão para stderr.
+
+## Tools
+
+| Domínio | Tools | Exemplos |
+| --- | --- | --- |
+| Projects | 18 | `taiga_projects_list`, `taiga_projects_create`, `taiga_projects_stats`, `taiga_projects_create_tag` |
+| User stories | 19 (+1) | `taiga_userstories_list`, `taiga_userstories_bulk_update_backlog_order`, `taiga_userstories_update` |
+| Tasks | 16 | `taiga_tasks_create`, `taiga_tasks_filters_data`, `taiga_tasks_watch` |
+| Issues | 16 | `taiga_issues_create`, `taiga_issues_bulk_create`, `taiga_issues_voters` |
+
+Convenções:
+
+- **Updates exigem `version`.** Chame `taiga_*_get`, envie o `version` retornado; em
+  conflito (409) recarregue e repita.
+- **Paginação:** `page`, `page_size`, `all`. Respostas paginadas vêm como
+  `{"data": [...], "pagination": {...}}`.
+- **Filtros:** campos tipados + `filters` para qualquer filtro do Taiga
+  (`{"status__is_closed": false, "assigned_to": 12}`).
+- **Escrita:** bloqueada com `TAIGA_READ_ONLY=true`; deletes exigem
+  `TAIGA_ENABLE_DESTRUCTIVE=true`.
+
+## Desenvolvimento
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+Testes de integração usam `wiremock` e não precisam de instância Taiga real.
+
+## Roadmap
+
+| Versão | Escopo |
+| --- | --- |
+| 0.1.0 | fundação, cliente HTTP, núcleo MCP, 70 tools |
+| 0.2.0–0.5.0 | evolução por domínio (projects → user stories → tasks → issues) |
+| 0.6.0 | anexos (upload/download), epics/milestones |
+| 0.7.0 | Docker, CI completa, release de binários, docs |
+| 1.0.0 | paridade total com a referência (170 tools) e congelamento de assinaturas |
+
+Detalhes em [`.opencode/plan/`](.opencode/plan).
+
+## Licença
+
+MIT — veja [LICENSE](LICENSE).
