@@ -13,7 +13,8 @@
 - [x] **v0.2.0** (`v0.2.0`, 2026-12-10) — T3.5 concluído: upload/edição/exclusão de
       anexos nos três domínios do núcleo (9 tools), sandbox de upload, base64,
       limite de tamanho e 13 testes novos.
-- [ ] Anexos para epics (quando M2)
+- [x] **v0.3.0** (`v0.3.0`, 2026-12-10) — T3.10/T3.11/T3.12 concluídos: 23 tools de
+      epics (CRUD, relacionamento com user stories, anexos) e 9 de milestones.
 - [ ] T4.2–T4.5 (E2E com Taiga em Docker, snapshot de schema dedicado,
       conformidade no CI)
 - [ ] T5.1–T5.2 (Dockerfile, compose) e T5.4 (release de binários)

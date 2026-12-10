@@ -3,6 +3,23 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.3.0] - 2026-12-10
+
+### Adicionado
+
+- Epics (23 tools): CRUD, `get_by_ref`, bulk create, `filters_data`, votos,
+  watch/unwatch/watchers, anexos (list/get/create/update/delete).
+- Relacionamento epic ↔ user story: `related_userstories_{list,add,remove,bulk_create}`.
+- Milestones/sprints (9 tools): list (com filtro `closed`), create, get, update,
+  delete, stats, watch/unwatch/watchers.
+- Filtro por `project__slug` em epics.
+- 8 novos testes de integração com `wiremock` (criação, conflito OCC, relação de
+  user story, milestones, gate destrutivo).
+
+### Alterado
+
+- Conjunto exposto passa de 79 para 111 tools.
+
 ## [0.2.0] - 2026-12-10
 
 ### Adicionado

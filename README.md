@@ -6,10 +6,10 @@ Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stor
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v0.2.0
+## Estado atual — v0.3.0
 
-- **79 tools**: 69 do conjunto de paridade (projects, user stories, tasks, issues) + 10 extras
-  (incluindo upload/edição/exclusão de anexos).
+- **111 tools**: 69 do conjunto de paridade principal (projects, user stories, tasks, issues)
+  + 42 extras (epics, milestones e escrita de anexos).
 - Cliente HTTP com login/refresh de token, `Retry-After`, backoff, controle de concorrência e limite de resposta.
 - Concorrência otimista (OCC): updates exigem `version`; conflitos retornam mensagem acionável.
 - Paginação com `page`/`page_size`/`all` e envelope com metadados `x-pagination-*`.
@@ -82,7 +82,9 @@ O servidor fala JSON-RPC por stdin/stdout; logs vão para stderr.
 | User stories | 19 (+1) | `taiga_userstories_list`, `taiga_userstories_bulk_update_backlog_order`, `taiga_userstories_update` |
 | Tasks | 16 | `taiga_tasks_create`, `taiga_tasks_filters_data`, `taiga_tasks_watch` |
 | Issues | 16 | `taiga_issues_create`, `taiga_issues_bulk_create`, `taiga_issues_voters` |
-| Anexos | 9 extras | `taiga_userstories_attachment_create`, `taiga_tasks_attachment_update`, `taiga_issues_attachment_delete` |
+| Epics | 23 | `taiga_epics_create`, `taiga_epics_related_userstories_add`, `taiga_epics_filters_data` |
+| Milestones | 9 | `taiga_milestones_create`, `taiga_milestones_stats`, `taiga_milestones_watch` |
+| Anexos | 12 extras | `taiga_userstories_attachment_create`, `taiga_epics_attachment_update`, `taiga_issues_attachment_delete` |
 
 Convenções:
 
@@ -114,7 +116,7 @@ Testes de integração usam `wiremock` e não precisam de instância Taiga real.
 | --- | --- |
 | 0.1.0 | fundação, cliente HTTP, núcleo MCP, 69 tools de paridade |
 | 0.2.0 | anexos: upload (arquivo sandbox/base64), edição e exclusão |
-| 0.3.0 | epics e milestones |
+| 0.3.0 | epics (CRUD, relacionamento com user stories, anexos) e milestones |
 | 0.4.0 | wiki, memberships, roles e users |
 | 0.5.0 | statuses, custom attributes, resolver, search e timeline |
 | 0.6.0 | webhooks, export/import e history |
