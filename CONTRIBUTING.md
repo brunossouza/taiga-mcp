@@ -17,6 +17,15 @@ Regras:
 - Nunca commitar direto em `master`/`develop`; abra PR.
 - Branch de feature nunca altera a versão do crate.
 
+## Proteção de branches
+
+`master` e `develop` estão protegidos: exigem pull request e os status checks
+`quality` e `msrv` verdes, sem force push e sem deleção.
+
+- PR de `feature/*` entra por **squash**.
+- Merge de `release/*` e `hotfix/*` é feito pelo mantenedor com `--no-ff`
+  (admin bypass), seguido da tag anotada.
+
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org/):
