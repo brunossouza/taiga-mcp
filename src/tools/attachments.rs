@@ -21,6 +21,7 @@ pub enum Domain {
     Task,
     Issue,
     Epic,
+    Wiki,
 }
 
 impl Domain {
@@ -30,6 +31,7 @@ impl Domain {
             Self::Task => "/tasks/attachments",
             Self::Issue => "/issues/attachments",
             Self::Epic => "/epics/attachments",
+            Self::Wiki => "/wiki/attachments",
         }
     }
 
@@ -39,6 +41,7 @@ impl Domain {
             Self::Task => "Task attachment",
             Self::Issue => "Issue attachment",
             Self::Epic => "Epic attachment",
+            Self::Wiki => "Wiki attachment",
         }
     }
 }
@@ -417,6 +420,39 @@ impl TaigaServer {
         Parameters(params): Parameters<IdParams>,
     ) -> CallToolResult {
         delete(self, Domain::Epic, params).await
+    }
+
+    #[tool(
+        name = "taiga_wiki_attachment_create",
+        description = "Upload an attachment to a wiki page (file_path or content_base64)."
+    )]
+    pub async fn wiki_attachment_create(
+        &self,
+        Parameters(params): Parameters<AttachmentCreateParams>,
+    ) -> CallToolResult {
+        create(self, Domain::Wiki, params).await
+    }
+
+    #[tool(
+        name = "taiga_wiki_attachment_update",
+        description = "Update a wiki attachment description or deprecation flag."
+    )]
+    pub async fn wiki_attachment_update(
+        &self,
+        Parameters(params): Parameters<AttachmentUpdateParams>,
+    ) -> CallToolResult {
+        update(self, Domain::Wiki, params).await
+    }
+
+    #[tool(
+        name = "taiga_wiki_attachment_delete",
+        description = "Delete a wiki attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+    )]
+    pub async fn wiki_attachment_delete(
+        &self,
+        Parameters(params): Parameters<IdParams>,
+    ) -> CallToolResult {
+        delete(self, Domain::Wiki, params).await
     }
 }
 

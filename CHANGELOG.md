@@ -3,6 +3,25 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.4.0] - 2026-12-10
+
+### Adicionado
+
+- Wiki (18 tools): páginas (CRUD, `by_slug`, watch/unwatch/watchers), navegação
+  (`wiki-links` CRUD) e anexos (list + create/update/delete).
+- Memberships (6 tools): list, invite, get, troca de papel, remoção e convite em lote.
+- Roles (5 tools): CRUD com permissões, ordem e flag `computable`.
+- Users (8 tools): list, get, `me`, stats, liked, voted, watched e contatos.
+- 8 novos testes de integração cobrindo wiki, roles, memberships e users.
+
+### Alterado
+
+- Conjunto exposto passa de 111 para 148 tools.
+- `taiga_wiki_update` exige `version` (OCC).
+- `taiga_memberships_delete` é tratado como operação reversível (exige apenas
+  `TAIGA_READ_ONLY` desligado); `roles_delete`, `wiki_delete` e `wiki_links_delete`
+  exigem `TAIGA_ENABLE_DESTRUCTIVE`.
+
 ## [0.3.0] - 2026-12-10
 
 ### Adicionado

@@ -6,10 +6,10 @@ Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stor
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v0.3.0
+## Estado atual — v0.4.0
 
-- **111 tools**: 69 do conjunto de paridade principal (projects, user stories, tasks, issues)
-  + 42 extras (epics, milestones e escrita de anexos).
+- **148 tools**: 69 do conjunto de paridade principal (projects, user stories, tasks, issues)
+  + 79 em epics, milestones, wiki, memberships, roles, users e escrita de anexos.
 - Cliente HTTP com login/refresh de token, `Retry-After`, backoff, controle de concorrência e limite de resposta.
 - Concorrência otimista (OCC): updates exigem `version`; conflitos retornam mensagem acionável.
 - Paginação com `page`/`page_size`/`all` e envelope com metadados `x-pagination-*`.
@@ -84,7 +84,11 @@ O servidor fala JSON-RPC por stdin/stdout; logs vão para stderr.
 | Issues | 16 | `taiga_issues_create`, `taiga_issues_bulk_create`, `taiga_issues_voters` |
 | Epics | 23 | `taiga_epics_create`, `taiga_epics_related_userstories_add`, `taiga_epics_filters_data` |
 | Milestones | 9 | `taiga_milestones_create`, `taiga_milestones_stats`, `taiga_milestones_watch` |
-| Anexos | 12 extras | `taiga_userstories_attachment_create`, `taiga_epics_attachment_update`, `taiga_issues_attachment_delete` |
+| Wiki | 18 | `taiga_wiki_create`, `taiga_wiki_get_by_slug`, `taiga_wiki_links_create` |
+| Memberships | 6 | `taiga_memberships_create`, `taiga_memberships_bulk_create`, `taiga_memberships_update` |
+| Roles | 5 | `taiga_roles_create`, `taiga_roles_update`, `taiga_roles_delete` |
+| Users | 8 | `taiga_users_me`, `taiga_users_stats`, `taiga_users_contacts` |
+| Anexos | 15 extras | `taiga_userstories_attachment_create`, `taiga_epics_attachment_update`, `taiga_wiki_attachment_delete` |
 
 Convenções:
 
@@ -117,11 +121,11 @@ Testes de integração usam `wiremock` e não precisam de instância Taiga real.
 | 0.1.0 | fundação, cliente HTTP, núcleo MCP, 69 tools de paridade |
 | 0.2.0 | anexos: upload (arquivo sandbox/base64), edição e exclusão |
 | 0.3.0 | epics (CRUD, relacionamento com user stories, anexos) e milestones |
-| 0.4.0 | wiki, memberships, roles e users |
+| 0.4.0 | wiki (páginas, links, anexos), memberships, roles e users |
 | 0.5.0 | statuses, custom attributes, resolver, search e timeline |
 | 0.6.0 | webhooks, export/import e history |
 | 0.7.0 | Docker, release de binários, transporte HTTP e hardening |
-| 1.0.0 | paridade total com a referência (170 tools) e congelamento de assinaturas |
+| 1.0.0 | cobertura completa da API, congelamento de assinaturas e paridade total |
 
 Detalhes em [`.opencode/plan/`](.opencode/plan).
 
