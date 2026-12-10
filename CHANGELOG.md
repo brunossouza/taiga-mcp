@@ -3,6 +3,17 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.3] - 2026-12-10
+
+### CI
+
+- Workflow de release dividido em `build` (matriz de 5 alvos, publica artefatos) e
+  `publish` (job único que cria/atualiza a release, envia os 10 arquivos e decide o
+  "Latest"). Elimina a criação concorrente da mesma release por 5 jobs.
+- Publicação passou a usar `gh release` (CLI, sem action de terceiros), com
+  `--clobber` para reruns idempotentes.
+- `--verify-tag` garante que a release só é criada para a tag que disparou o run.
+
 ## [1.0.2] - 2026-12-10
 
 ### CI
