@@ -266,10 +266,13 @@ pub(crate) fn object(pairs: Vec<(&str, Value)>) -> Value {
     Value::Object(map)
 }
 
-/// Removes the `id` field from an update body (it lives in the URL).
-pub(crate) fn without_id(mut value: Value) -> Value {
+/// Builds a PATCH body: removes `id` (it lives in the URL) and fields that were
+/// not provided. Taiga treats PATCH as a partial update and fails when it
+/// receives `null` for untouched fields.
+pub(crate) fn update_body(mut value: Value) -> Value {
     if let Value::Object(map) = &mut value {
         map.remove("id");
+        map.retain(|_, field| !field.is_null());
     }
     value
 }
@@ -305,4 +308,34 @@ pub(crate) async fn fetch_list(
     query.insert_opt("page", page);
     query.insert_opt("page_size", page_size);
     response::finish_list(server.client().get(path, &query).await)
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
+
+    use super::update_body;
+
+    #[test]
+    fn update_body_drops_id_and_top_level_nulls() {
+        let body = update_body(json!({
+            "id": 7,
+            "version": 2,
+            "subject": "x",
+            "tags": null,
+            "is_blocked": false,
+            "points": {"1": 3.0},
+            "attributes_values": {"1": null}
+        }));
+        assert_eq!(
+            body,
+            json!({
+                "version": 2,
+                "subject": "x",
+                "is_blocked": false,
+                "points": {"1": 3.0},
+                "attributes_values": {"1": null}
+            })
+        );
+    }
 }

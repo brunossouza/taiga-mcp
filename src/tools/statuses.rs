@@ -11,7 +11,7 @@ use crate::mcp::params::{
     TaxonomyUpdateParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, object, opt_value, with_filters, without_id};
+use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filters};
 
 #[tool_router(router = statuses_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -103,7 +103,7 @@ impl TaigaServer {
             self.client()
                 .patch(
                     &format!("{}/{}", params.resource.endpoint(), params.id),
-                    &without_id(body(&payload)),
+                    &update_body(body(&payload)),
                 )
                 .await,
         )
