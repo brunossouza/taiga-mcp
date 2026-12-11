@@ -10,7 +10,7 @@ use crate::mcp::params::{
     IdParams, WebhookCreateParams, WebhookListParams, WebhookLogListParams, WebhookUpdateParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, with_filters, without_id};
+use crate::tools::{body, fetch_list, update_body, with_filters};
 
 #[tool_router(router = webhooks_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -74,7 +74,7 @@ impl TaigaServer {
             self.client()
                 .patch(
                     &format!("/webhooks/{}", params.id),
-                    &without_id(body(&params)),
+                    &update_body(body(&params)),
                 )
                 .await,
         )

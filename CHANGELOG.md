@@ -3,6 +3,21 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.4] - 2026-12-11
+
+### Corrigido
+
+- Atualizações parciais (`taiga_*_update`) passam a enviar somente os campos
+  informados no `PATCH`. O Taiga trata `PATCH` como atualização parcial e retorna
+  erro quando recebe `null` nos campos não alterados; antes, o MCP enviava `null`
+  em todos os campos `Option` não preenchidos nas 13 chamadas de atualização.
+- Testes de regressão validando o corpo exato dos `PATCH` de user story, task e wiki.
+
+### Documentação
+
+- Skill `taiga` descrevendo os fluxos `criar`, `puxar` e `concluir` sobre as tools
+  `taiga_*`, com prévia e confirmação explícita antes de qualquer escrita.
+
 ## [1.0.3] - 2026-12-10
 
 ### CI

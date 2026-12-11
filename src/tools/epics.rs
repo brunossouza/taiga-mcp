@@ -12,7 +12,7 @@ use crate::mcp::params::{
     RefParams, WatchParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, object, opt_value, with_filters, without_id};
+use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filters};
 
 #[tool_router(router = epics_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -97,7 +97,10 @@ impl TaigaServer {
         }
         response::finish(
             self.client()
-                .patch(&format!("/epics/{}", params.id), &without_id(body(&params)))
+                .patch(
+                    &format!("/epics/{}", params.id),
+                    &update_body(body(&params)),
+                )
                 .await,
         )
     }

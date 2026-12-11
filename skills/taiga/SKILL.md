@@ -1,0 +1,110 @@
+---
+name: taiga
+description: Trabalha com projetos Taiga — cria user stories e tasks a partir de um plano, inicia uma US por referência e atualiza o trabalho ao concluir. Use quando o usuário mencionar Taiga, uma US/task por referência, sprint ou pedir para registrar/concluir trabalho.
+argument-hint: "criar <plano|arquivo> [projeto] | puxar <#ref> [projeto] | concluir <#ref> [projeto]"
+---
+
+# /taiga — fluxo de trabalho com Taiga
+
+Argumentos recebidos: `$ARGUMENTS`
+
+Subcomandos:
+- `criar [texto | caminho de arquivo] [projeto]` — transforma um plano/spec em user story e tasks; associa a uma sprint quando isso fizer parte do pedido ou do fluxo do projeto.
+- `puxar <#ref> [projeto]` — lê uma user story e inicia sua implementação.
+- `concluir <#ref> [projeto]` — prepara a atualização de status, comentário e campos de conclusão aplicáveis.
+
+Sem subcomando, pergunte qual fluxo o usuário quer.
+
+## 1. Resolver o projeto e os dados atuais
+
+1. Use o projeto explicitamente indicado no pedido ou estabelecido com clareza no contexto atual.
+2. Se houver apenas um candidato inequívoco, resolva-o com `taiga_resolver_project(project=<slug>)` ou consulte-o por `taiga_projects_list` / `taiga_projects_get_by_slug`. Se houver mais de um candidato ou nenhum, pergunte qual projeto usar antes de ler ou alterar itens.
+3. Use o `id` e o `slug` retornados pelo MCP; nunca presuma IDs, URLs, sprint, statuses, pontos, papéis, tags ou campos personalizados.
+4. Obtenha a identidade do usuário autenticado com `taiga_users_me` quando precisar atribuir trabalho.
+5. Descubra as opções específicas do projeto conforme necessário:
+   - sprints: `taiga_milestones_list(project=<project_id>, closed=false)`;
+   - statuses de user story e task: `taiga_statuses_list(resource="user_story_status"|"task_status", project=<project_id>)`;
+   - pontos: `taiga_statuses_list(resource="points", project=<project_id>)`;
+   - papéis: `taiga_roles_list(project=<project_id>)`;
+   - atributos personalizados: `taiga_custom_attributes_list(entity="userstory", project=<project_id>)`.
+
+Para listagens, use `all=true` apenas quando precisar de todos os resultados; caso contrário, siga a paginação (`page`, `page_size`) e filtre pelo projeto/entidade. Não suponha suporte a shell ou a `jq` para processar respostas de tools.
+
+## 2. Sprint e convenções do projeto
+
+- Se o pedido ou o fluxo do projeto exigir a sprint atual, selecione a única sprint aberta que contenha a data atual. Se houver várias candidatas ou nenhuma seleção clara, pergunte; não crie nem escolha uma sprint arbitrariamente.
+- Reutilize tags e convenções de título que já sejam evidentes no projeto ou tenham sido informadas pelo usuário. Não imponha formato de título, tag de sprint ou tag nova sem essa evidência.
+- Use os status e IDs retornados pelas taxonomias do projeto, identificando o status pelo nome e pelas propriedades (por exemplo, se é fechado). Não reutilize IDs vistos em outro projeto.
+- Ao informar links, prefira as URLs devolvidas pelo MCP. Não monte URLs com domínio ou caminho presumidos.
+
+## 3. Conteúdo
+
+Escreva títulos curtos e específicos na linguagem e convenção do projeto.
+
+Quando uma user story pedir uma descrição estruturada, use linguagem de negócio e adapte este formato ao contexto:
+
+```
+**COMO** <ator>
+**QUERO** <capacidade>
+**PARA** <benefício>
+
+## Objetivo
+<resultado pretendido>
+
+## Expectativa
+- <resultado esperado>
+
+## Critérios de aceite
+- [ ] <condição verificável>
+```
+
+Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha tasks objetivas e diretamente ligadas à user story.
+
+## 4. Fluxo `criar`
+
+1. Leia o plano do argumento, arquivo indicado ou conversa atual.
+2. Resolva o projeto (§1), o usuário autenticado e, se aplicável, a sprint e um épico aberto relacionado (`taiga_epics_list(project=<project_id>)`). Só associe um épico após o usuário confirmar.
+3. Consulte os statuses do projeto e prepare uma user story em estado inicial adequado; não presuma que um status chamado `New` ou um ID específico exista.
+4. Mostre a prévia completa: projeto, título, descrição, sprint, tags, épico candidato, responsável, status e tasks.
+5. Peça confirmação explícita antes de gravar qualquer dado.
+6. Depois do OK:
+   - crie a user story com `taiga_userstories_create` (project, subject e os campos escolhidos, como description, status, milestone, assigned_to e tags);
+   - associe o épico confirmado com `taiga_epics_related_userstories_add`;
+   - crie cada task com `taiga_tasks_create` (project, subject, user_story e os campos escolhidos, como milestone, status e assigned_to).
+7. Informe refs, links devolvidos e qualquer falha parcial. Não repita uma criação bem-sucedida só porque uma etapa posterior falhou.
+
+## 5. Fluxo `puxar <#ref>`
+
+1. Resolva o projeto antes de usar a referência. Converta `#ref` para o número esperado pela tool.
+2. Leia a user story com `taiga_userstories_get_by_ref(project=<project_id>, ref=<ref>)` e as tasks com `taiga_tasks_list(project=<project_id>, user_story=<user_story_id>)`.
+3. Se precisar dos comentários/histórico, use `taiga_history_get(entity="userstory", id=<user_story_id>)`.
+4. Resuma objetivo, expectativa, critérios de aceite, tasks e seus statuses, épico e responsável.
+5. Consulte os statuses de user story/task do projeto. Mostre uma prévia das mudanças para iniciar (por exemplo, status equivalente a “In progress”) e atribua ao usuário autenticado apenas os itens sem responsável, se isso fizer parte do pedido. Inclua mudanças necessárias de sprint/tags sem apagar valores existentes.
+6. Peça confirmação antes de atualizar. Depois do OK, atualize cada item necessário com `taiga_userstories_update` / `taiga_tasks_update`, sempre com ID e `version` atuais.
+7. Use os critérios de aceite como checklist de implementação. Entre em plan mode se a mudança de código não for trivial.
+
+## 6. Fluxo `concluir <#ref>`
+
+1. Leia a user story e suas tasks usando as tools de consulta do fluxo `puxar`.
+2. Levante apenas o que foi realmente feito: arquivos/componentes alterados, testes executados e resultados. Não declare testes não executados nem invente informações de merge/commit.
+3. Determine, pelas taxonomias do projeto, um status adequado para handoff a teste/revisão. Se não houver um status inequívoco ou se o pedido implicar fechar definitivamente o item, confirme a escolha com o usuário; não escolha um status terminal por suposição.
+4. Prepare uma prévia que identifique:
+   - o status proposto para a user story e cada task em aberto;
+   - tags que serão adicionadas, preservando as existentes;
+   - pontos, se aplicáveis: consulte as opções com `taiga_statuses_list(resource="points", project=<project_id>)` e papéis com `taiga_roles_list(project=<project_id>)`; sugira valores compatíveis com esses resultados e com o escopo real, sem IDs fixos;
+   - comentário com resumo, critérios atendidos, mudanças, como testar e pendências;
+   - campos personalizados relevantes: descubra nomes/IDs com `taiga_custom_attributes_list(entity="userstory", project=<project_id>)`; só proponha valores disponíveis e conhecidos. Não presuma campos de Git, linhas de código ou horas.
+5. Peça confirmação explícita para todas as alterações antes de gravar, inclusive status, pontos, tags, comentário e atributos.
+6. Depois do OK, atualize com tools e dados atuais:
+   - `taiga_userstories_update` com o ID, `version` atual e o mapa completo de `points`/lista completa de `tags` sempre que esses campos forem alterados;
+   - `taiga_tasks_update` para cada task que realmente deve mudar, cada uma com seu ID e `version` atual;
+   - `taiga_history_comment_create(entity="userstory", id=<id>, comment=<texto>, version=<version_atual>)`;
+   - se atributos personalizados forem confirmados, obtenha os valores com `taiga_custom_attributes_values_get(entity="userstory", id=<id>)` e atualize com `taiga_custom_attributes_values_update`, usando a versão atual retornada e `attributes_values` com os IDs de atributo como chaves string.
+7. Se houver conflito de versão, releia o item, reaplique apenas as alterações confirmadas e peça nova confirmação se a prévia mudar.
+
+## 7. Regras gerais
+
+- Nenhuma escrita no Taiga sem prévia e confirmação explícita, inclusive comentários, associação de épico e alterações de status.
+- Use os nomes exatos das tools MCP `taiga_*` e os schemas anunciados pelo servidor. Statuses e atributos são APIs unificadas: use `taiga_statuses_*` com `resource` e `taiga_custom_attributes_*` com `entity`; histórico/comentários usam `taiga_history_*`.
+- Updates exigem o `version` atual. Releia imediatamente antes de atualizar; não reutilize versões antigas nem invente valores de status, papel, ponto ou atributo.
+- Preserve campos existentes que não foram pedidos para alteração. Nunca inclua dados pessoais desnecessários, tokens ou segredos em descrições e comentários.
