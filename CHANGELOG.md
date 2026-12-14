@@ -3,6 +3,23 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-12-14
+
+### Adicionado
+
+- Anotações MCP explícitas (`readOnlyHint`, `destructiveHint`, `idempotentHint` e
+  `openWorldHint`) nas 189 tools, permitindo que hosts avisem sobre efeitos
+  colaterais antes da execução.
+- Teste de conformidade que invoca as 189 tools via stdio e valida método, path,
+  query e corpo esperados no Taiga (`tests/tool_calls.rs`).
+- `AGENTS.md` com instruções para sessões de agentes no repositório.
+
+### Alterado
+
+- `docs/STABILITY.md` passa a incluir as anotações MCP no contrato público.
+- Snapshot de assinaturas e teste de conformidade stdio passam a exigir as quatro
+  anotações em todas as tools.
+
 ## [1.0.4] - 2026-12-11
 
 ### Corrigido
