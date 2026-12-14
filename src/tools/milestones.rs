@@ -16,7 +16,13 @@ use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filter
 impl TaigaServer {
     #[tool(
         name = "taiga_milestones_list",
-        description = "List milestones (sprints) of a project, optionally only open or closed."
+        description = "List milestones (sprints) of a project, optionally only open or closed.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn milestones_list(
         &self,
@@ -41,7 +47,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_milestones_create",
-        description = "Create a milestone (sprint) with start and finish dates."
+        description = "Create a milestone (sprint) with start and finish dates.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn milestones_create(
         &self,
@@ -53,7 +65,16 @@ impl TaigaServer {
         response::finish(self.client().post("/milestones", &body(&params)).await)
     }
 
-    #[tool(name = "taiga_milestones_get", description = "Get a milestone by id.")]
+    #[tool(
+        name = "taiga_milestones_get",
+        description = "Get a milestone by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn milestones_get(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -64,7 +85,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_milestones_update",
-        description = "Partially update a milestone (name, dates, disponibility, closed)."
+        description = "Partially update a milestone (name, dates, disponibility, closed).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn milestones_update(
         &self,
@@ -85,7 +112,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_milestones_delete",
-        description = "Delete a milestone. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a milestone. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn milestones_delete(
         &self,
@@ -104,7 +137,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_milestones_stats",
-        description = "Get milestone statistics."
+        description = "Get milestone statistics.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn milestones_stats(
         &self,
@@ -119,7 +158,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_milestones_watch",
-        description = "Watch a milestone. notify_level: 1 = all, 2 = involved, 3 = none."
+        description = "Watch a milestone. notify_level: 1 = all, 2 = involved, 3 = none.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn milestones_watch(
         &self,
@@ -139,7 +184,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_milestones_unwatch",
-        description = "Stop watching a milestone."
+        description = "Stop watching a milestone.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn milestones_unwatch(
         &self,
@@ -158,7 +209,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_milestones_watchers",
-        description = "List milestone watchers."
+        description = "List milestone watchers.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn milestones_watchers(
         &self,

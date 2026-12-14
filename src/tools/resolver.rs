@@ -14,7 +14,13 @@ use crate::mcp::{TaigaServer, response};
 impl TaigaServer {
     #[tool(
         name = "taiga_resolver_project",
-        description = "Resolve a project slug to its id."
+        description = "Resolve a project slug to its id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn resolver_project(
         &self,
@@ -27,7 +33,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_resolver_userstory",
-        description = "Resolve a user story reference number to its id."
+        description = "Resolve a user story reference number to its id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn resolver_userstory(
         &self,
@@ -42,7 +54,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_resolver_issue",
-        description = "Resolve an issue reference number to its id."
+        description = "Resolve an issue reference number to its id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn resolver_issue(
         &self,
@@ -57,7 +75,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_resolver_task",
-        description = "Resolve a task reference number to its id."
+        description = "Resolve a task reference number to its id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn resolver_task(
         &self,
@@ -72,7 +96,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_resolver_epic",
-        description = "Resolve an epic reference number to its id."
+        description = "Resolve an epic reference number to its id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn resolver_epic(
         &self,
@@ -87,7 +117,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_resolver_milestone",
-        description = "Resolve a milestone slug to its id."
+        description = "Resolve a milestone slug to its id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn resolver_milestone(
         &self,
@@ -102,7 +138,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_resolver_wiki",
-        description = "Resolve a wiki page slug to its id."
+        description = "Resolve a wiki page slug to its id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn resolver_wiki(
         &self,

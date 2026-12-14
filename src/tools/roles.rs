@@ -13,7 +13,13 @@ use crate::tools::{body, fetch_list, update_body, with_filters};
 impl TaigaServer {
     #[tool(
         name = "taiga_roles_list",
-        description = "List project roles, optionally filtered by project."
+        description = "List project roles, optionally filtered by project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn roles_list(
         &self,
@@ -35,7 +41,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_roles_create",
-        description = "Create a project role with permissions and order."
+        description = "Create a project role with permissions and order.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn roles_create(
         &self,
@@ -47,7 +59,16 @@ impl TaigaServer {
         response::finish(self.client().post("/roles", &body(&params)).await)
     }
 
-    #[tool(name = "taiga_roles_get", description = "Get a role by id.")]
+    #[tool(
+        name = "taiga_roles_get",
+        description = "Get a role by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn roles_get(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -56,7 +77,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_roles_update", description = "Partially update a role.")]
+    #[tool(
+        name = "taiga_roles_update",
+        description = "Partially update a role.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn roles_update(
         &self,
         Parameters(params): Parameters<RoleUpdateParams>,
@@ -76,7 +106,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_roles_delete",
-        description = "Delete a role. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a role. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn roles_delete(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_destructive() {

@@ -16,7 +16,13 @@ use crate::tools::object;
 impl TaigaServer {
     #[tool(
         name = "taiga_history_get",
-        description = "Get the change history of a user story, task, issue or wiki page."
+        description = "Get the change history of a user story, task, issue or wiki page.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn history_get(
         &self,
@@ -34,7 +40,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_history_comment_create",
-        description = "Add a comment to an entity (posted through a PATCH with the current version)."
+        description = "Add a comment to an entity (posted through a PATCH with the current version).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn history_comment_create(
         &self,
@@ -59,7 +71,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_history_comment_versions",
-        description = "List the versions of a history comment."
+        description = "List the versions of a history comment.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn history_comment_versions(
         &self,
@@ -83,7 +101,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_history_comment_edit",
-        description = "Edit a history comment."
+        description = "Edit a history comment.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn history_comment_edit(
         &self,
@@ -113,7 +137,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_history_comment_delete",
-        description = "Delete a history comment (reversible with undelete)."
+        description = "Delete a history comment (reversible with undelete).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn history_comment_delete(
         &self,
@@ -142,7 +172,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_history_comment_undelete",
-        description = "Restore a deleted comment."
+        description = "Restore a deleted comment.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn history_comment_undelete(
         &self,
