@@ -17,7 +17,13 @@ use crate::tools::{fetch_list, object, opt_value, with_filters};
 impl TaigaServer {
     #[tool(
         name = "taiga_custom_attributes_list",
-        description = "List custom attribute definitions for epic, userstory, task or issue."
+        description = "List custom attribute definitions for epic, userstory, task or issue.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn custom_attributes_list(
         &self,
@@ -39,7 +45,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_custom_attributes_create",
-        description = "Create a custom attribute definition for an entity."
+        description = "Create a custom attribute definition for an entity.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn custom_attributes_create(
         &self,
@@ -64,7 +76,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_custom_attributes_get",
-        description = "Get a custom attribute definition by id."
+        description = "Get a custom attribute definition by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn custom_attributes_get(
         &self,
@@ -82,7 +100,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_custom_attributes_update",
-        description = "Partially update a custom attribute definition."
+        description = "Partially update a custom attribute definition.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn custom_attributes_update(
         &self,
@@ -109,7 +133,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_custom_attributes_delete",
-        description = "Delete a custom attribute definition. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a custom attribute definition. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn custom_attributes_delete(
         &self,
@@ -128,7 +158,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_custom_attributes_values_get",
-        description = "Get the custom attribute values of a specific epic, user story, task or issue."
+        description = "Get the custom attribute values of a specific epic, user story, task or issue.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn custom_attributes_values_get(
         &self,
@@ -146,7 +182,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_custom_attributes_values_update",
-        description = "Update custom attribute values. `version` must be current."
+        description = "Update custom attribute values. `version` must be current.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn custom_attributes_values_update(
         &self,

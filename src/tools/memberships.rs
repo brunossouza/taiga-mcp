@@ -16,7 +16,13 @@ use crate::tools::{body, fetch_list, update_body, with_filters};
 impl TaigaServer {
     #[tool(
         name = "taiga_memberships_list",
-        description = "List project memberships, optionally filtered by project or role."
+        description = "List project memberships, optionally filtered by project or role.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn memberships_list(
         &self,
@@ -40,7 +46,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_memberships_create",
-        description = "Invite a user (username or email) to a project with a role."
+        description = "Invite a user (username or email) to a project with a role.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn memberships_create(
         &self,
@@ -54,7 +66,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_memberships_get",
-        description = "Get a membership by id."
+        description = "Get a membership by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn memberships_get(
         &self,
@@ -69,7 +87,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_memberships_update",
-        description = "Change the role of a member."
+        description = "Change the role of a member.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn memberships_update(
         &self,
@@ -90,7 +114,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_memberships_delete",
-        description = "Remove a member from a project (reversible by inviting again)."
+        description = "Remove a member from a project (reversible by inviting again).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn memberships_delete(
         &self,
@@ -109,7 +139,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_memberships_bulk_create",
-        description = "Invite several users to a project at once."
+        description = "Invite several users to a project at once.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn memberships_bulk_create(
         &self,

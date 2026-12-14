@@ -292,7 +292,13 @@ fn guess_mime(filename: &str) -> String {
 impl TaigaServer {
     #[tool(
         name = "taiga_userstories_attachment_create",
-        description = "Upload an attachment to a user story (file_path or content_base64)."
+        description = "Upload an attachment to a user story (file_path or content_base64).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_attachment_create(
         &self,
@@ -303,7 +309,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_attachment_update",
-        description = "Update a user story attachment description or deprecation flag."
+        description = "Update a user story attachment description or deprecation flag.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_attachment_update(
         &self,
@@ -314,7 +326,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_attachment_delete",
-        description = "Delete a user story attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a user story attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_attachment_delete(
         &self,
@@ -325,7 +343,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_tasks_attachment_create",
-        description = "Upload an attachment to a task (file_path or content_base64)."
+        description = "Upload an attachment to a task (file_path or content_base64).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn tasks_attachment_create(
         &self,
@@ -336,7 +360,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_tasks_attachment_update",
-        description = "Update a task attachment description or deprecation flag."
+        description = "Update a task attachment description or deprecation flag.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn tasks_attachment_update(
         &self,
@@ -347,7 +377,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_tasks_attachment_delete",
-        description = "Delete a task attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a task attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn tasks_attachment_delete(
         &self,
@@ -358,7 +394,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_attachment_create",
-        description = "Upload an attachment to an issue (file_path or content_base64)."
+        description = "Upload an attachment to an issue (file_path or content_base64).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_attachment_create(
         &self,
@@ -369,7 +411,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_attachment_update",
-        description = "Update an issue attachment description or deprecation flag."
+        description = "Update an issue attachment description or deprecation flag.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_attachment_update(
         &self,
@@ -380,7 +428,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_attachment_delete",
-        description = "Delete an issue attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete an issue attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_attachment_delete(
         &self,
@@ -391,7 +445,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_attachment_create",
-        description = "Upload an attachment to an epic (file_path or content_base64)."
+        description = "Upload an attachment to an epic (file_path or content_base64).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_attachment_create(
         &self,
@@ -402,7 +462,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_attachment_update",
-        description = "Update an epic attachment description or deprecation flag."
+        description = "Update an epic attachment description or deprecation flag.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_attachment_update(
         &self,
@@ -413,7 +479,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_attachment_delete",
-        description = "Delete an epic attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete an epic attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_attachment_delete(
         &self,
@@ -424,7 +496,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_attachment_create",
-        description = "Upload an attachment to a wiki page (file_path or content_base64)."
+        description = "Upload an attachment to a wiki page (file_path or content_base64).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_attachment_create(
         &self,
@@ -435,7 +513,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_attachment_update",
-        description = "Update a wiki attachment description or deprecation flag."
+        description = "Update a wiki attachment description or deprecation flag.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_attachment_update(
         &self,
@@ -446,7 +530,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_attachment_delete",
-        description = "Delete a wiki attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a wiki attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_attachment_delete(
         &self,

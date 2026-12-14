@@ -18,7 +18,13 @@ use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filter
 impl TaigaServer {
     #[tool(
         name = "taiga_userstories_list",
-        description = "List user stories of a project with filters and pagination."
+        description = "List user stories of a project with filters and pagination.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_list(
         &self,
@@ -61,7 +67,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_create",
-        description = "Create a user story in a project."
+        description = "Create a user story in a project.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_create(
         &self,
@@ -75,7 +87,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_get",
-        description = "Get a user story by id."
+        description = "Get a user story by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_get(
         &self,
@@ -90,7 +108,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_get_by_ref",
-        description = "Get a user story by project id and reference number."
+        description = "Get a user story by project id and reference number.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_get_by_ref(
         &self,
@@ -105,7 +129,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_update",
-        description = "Partially update a user story. `version` must be current."
+        description = "Partially update a user story. `version` must be current.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_update(
         &self,
@@ -126,7 +156,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_delete",
-        description = "Delete a user story. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a user story. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_delete(
         &self,
@@ -145,7 +181,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_bulk_create",
-        description = "Create several user stories from a newline-separated subject list."
+        description = "Create several user stories from a newline-separated subject list.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_bulk_create(
         &self,
@@ -163,7 +205,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_bulk_update_backlog_order",
-        description = "Reorder several user stories in the backlog."
+        description = "Reorder several user stories in the backlog.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_bulk_update_backlog_order(
         &self,
@@ -181,7 +229,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_bulk_update_sprint_order",
-        description = "Reorder several user stories inside a sprint."
+        description = "Reorder several user stories inside a sprint.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_bulk_update_sprint_order(
         &self,
@@ -199,7 +253,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_bulk_update_kanban_order",
-        description = "Reorder several user stories on the kanban board."
+        description = "Reorder several user stories on the kanban board.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_bulk_update_kanban_order(
         &self,
@@ -217,7 +277,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_bulk_update_milestone",
-        description = "Move several user stories to a milestone (sprint)."
+        description = "Move several user stories to a milestone (sprint).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_bulk_update_milestone(
         &self,
@@ -236,7 +302,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_filters_data",
-        description = "Get the filter options available for user stories of a project."
+        description = "Get the filter options available for user stories of a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_filters_data(
         &self,
@@ -247,7 +319,16 @@ impl TaigaServer {
         response::finish(self.client().get("/userstories/filters_data", &query).await)
     }
 
-    #[tool(name = "taiga_userstories_upvote", description = "Vote a user story.")]
+    #[tool(
+        name = "taiga_userstories_upvote",
+        description = "Vote a user story.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn userstories_upvote(
         &self,
         Parameters(params): Parameters<IdParams>,
@@ -265,7 +346,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_downvote",
-        description = "Remove your vote from a user story."
+        description = "Remove your vote from a user story.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_downvote(
         &self,
@@ -287,7 +374,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_voters",
-        description = "List user story voters."
+        description = "List user story voters.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_voters(
         &self,
@@ -302,7 +395,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_watch",
-        description = "Watch a user story. notify_level: 1 = all, 2 = involved, 3 = none."
+        description = "Watch a user story. notify_level: 1 = all, 2 = involved, 3 = none.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_watch(
         &self,
@@ -322,7 +421,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_unwatch",
-        description = "Stop watching a user story."
+        description = "Stop watching a user story.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_unwatch(
         &self,
@@ -341,7 +446,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_watchers",
-        description = "List user story watchers."
+        description = "List user story watchers.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_watchers(
         &self,
@@ -359,7 +470,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_attachments_list",
-        description = "List attachments of a user story."
+        description = "List attachments of a user story.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_attachments_list(
         &self,
@@ -382,7 +499,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_attachment_get",
-        description = "Get a user story attachment by id."
+        description = "Get a user story attachment by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn userstories_attachment_get(
         &self,

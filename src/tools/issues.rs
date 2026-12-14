@@ -17,7 +17,13 @@ use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filter
 impl TaigaServer {
     #[tool(
         name = "taiga_issues_list",
-        description = "List issues of a project with filters and pagination."
+        description = "List issues of a project with filters and pagination.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_list(
         &self,
@@ -60,7 +66,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_create",
-        description = "Create an issue in a project."
+        description = "Create an issue in a project.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_create(
         &self,
@@ -72,7 +84,16 @@ impl TaigaServer {
         response::finish(self.client().post("/issues", &body(&params)).await)
     }
 
-    #[tool(name = "taiga_issues_get", description = "Get an issue by id.")]
+    #[tool(
+        name = "taiga_issues_get",
+        description = "Get an issue by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn issues_get(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -83,7 +104,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_get_by_ref",
-        description = "Get an issue by project id and reference number."
+        description = "Get an issue by project id and reference number.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_get_by_ref(
         &self,
@@ -98,7 +125,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_update",
-        description = "Partially update an issue. `version` must be current."
+        description = "Partially update an issue. `version` must be current.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_update(
         &self,
@@ -119,7 +152,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_delete",
-        description = "Delete an issue. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete an issue. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_delete(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_destructive() {
@@ -135,7 +174,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_bulk_create",
-        description = "Create several issues from a newline-separated subject list."
+        description = "Create several issues from a newline-separated subject list.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_bulk_create(
         &self,
@@ -153,7 +198,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_filters_data",
-        description = "Get the filter options available for issues of a project."
+        description = "Get the filter options available for issues of a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_filters_data(
         &self,
@@ -164,7 +215,16 @@ impl TaigaServer {
         response::finish(self.client().get("/issues/filters_data", &query).await)
     }
 
-    #[tool(name = "taiga_issues_upvote", description = "Vote an issue.")]
+    #[tool(
+        name = "taiga_issues_upvote",
+        description = "Vote an issue.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn issues_upvote(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
@@ -179,7 +239,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_downvote",
-        description = "Remove your vote from an issue."
+        description = "Remove your vote from an issue.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_downvote(
         &self,
@@ -196,7 +262,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_issues_voters", description = "List issue voters.")]
+    #[tool(
+        name = "taiga_issues_voters",
+        description = "List issue voters.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn issues_voters(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -207,7 +282,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_watch",
-        description = "Watch an issue. notify_level: 1 = all, 2 = involved, 3 = none."
+        description = "Watch an issue. notify_level: 1 = all, 2 = involved, 3 = none.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_watch(
         &self,
@@ -225,7 +306,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_issues_unwatch", description = "Stop watching an issue.")]
+    #[tool(
+        name = "taiga_issues_unwatch",
+        description = "Stop watching an issue.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn issues_unwatch(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
@@ -238,7 +328,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_issues_watchers", description = "List issue watchers.")]
+    #[tool(
+        name = "taiga_issues_watchers",
+        description = "List issue watchers.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn issues_watchers(
         &self,
         Parameters(params): Parameters<IdParams>,
@@ -252,7 +351,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_attachments_list",
-        description = "List attachments of an issue."
+        description = "List attachments of an issue.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_attachments_list(
         &self,
@@ -275,7 +380,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_attachment_get",
-        description = "Get an issue attachment by id."
+        description = "Get an issue attachment by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn issues_attachment_get(
         &self,

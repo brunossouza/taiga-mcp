@@ -96,6 +96,20 @@ async fn stdio_handshake_and_tools_list() {
             .any(|tool| tool["name"] == "taiga_projects_list")
     );
     assert!(tools.iter().any(|tool| tool["name"] == "taiga_search"));
+    for tool in &tools {
+        for hint in [
+            "readOnlyHint",
+            "destructiveHint",
+            "idempotentHint",
+            "openWorldHint",
+        ] {
+            assert!(
+                tool["annotations"][hint].is_boolean(),
+                "{} is missing boolean {hint}",
+                tool["name"]
+            );
+        }
+    }
 
     write_line(
         &mut stdin,

@@ -17,7 +17,13 @@ use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filter
 impl TaigaServer {
     #[tool(
         name = "taiga_wiki_list",
-        description = "List wiki pages of a project with pagination."
+        description = "List wiki pages of a project with pagination.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_list(
         &self,
@@ -39,7 +45,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_create",
-        description = "Create a wiki page with markdown content."
+        description = "Create a wiki page with markdown content.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_create(
         &self,
@@ -51,7 +63,16 @@ impl TaigaServer {
         response::finish(self.client().post("/wiki", &body(&params)).await)
     }
 
-    #[tool(name = "taiga_wiki_get", description = "Get a wiki page by id.")]
+    #[tool(
+        name = "taiga_wiki_get",
+        description = "Get a wiki page by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn wiki_get(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -62,7 +83,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_get_by_slug",
-        description = "Get a wiki page by slug inside a project."
+        description = "Get a wiki page by slug inside a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_get_by_slug(
         &self,
@@ -77,7 +104,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_update",
-        description = "Partially update a wiki page. `version` must be current."
+        description = "Partially update a wiki page. `version` must be current.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_update(
         &self,
@@ -95,7 +128,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_delete",
-        description = "Delete a wiki page. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a wiki page. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_delete(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_destructive() {
@@ -109,7 +148,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_watch",
-        description = "Watch a wiki page. notify_level: 1 = all, 2 = involved, 3 = none."
+        description = "Watch a wiki page. notify_level: 1 = all, 2 = involved, 3 = none.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_watch(&self, Parameters(params): Parameters<WatchParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
@@ -126,7 +171,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_unwatch",
-        description = "Stop watching a wiki page."
+        description = "Stop watching a wiki page.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_unwatch(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
@@ -140,7 +191,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_wiki_watchers", description = "List wiki page watchers.")]
+    #[tool(
+        name = "taiga_wiki_watchers",
+        description = "List wiki page watchers.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn wiki_watchers(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -151,7 +211,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_attachments_list",
-        description = "List attachments of a wiki page."
+        description = "List attachments of a wiki page.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_attachments_list(
         &self,
@@ -174,7 +240,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_links_list",
-        description = "List wiki navigation links of a project."
+        description = "List wiki navigation links of a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_links_list(
         &self,
@@ -194,7 +266,16 @@ impl TaigaServer {
         .await
     }
 
-    #[tool(name = "taiga_wiki_links_create", description = "Create a wiki link.")]
+    #[tool(
+        name = "taiga_wiki_links_create",
+        description = "Create a wiki link.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn wiki_links_create(
         &self,
         Parameters(params): Parameters<WikiLinkCreateParams>,
@@ -205,7 +286,16 @@ impl TaigaServer {
         response::finish(self.client().post("/wiki-links", &body(&params)).await)
     }
 
-    #[tool(name = "taiga_wiki_links_get", description = "Get a wiki link by id.")]
+    #[tool(
+        name = "taiga_wiki_links_get",
+        description = "Get a wiki link by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn wiki_links_get(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -216,7 +306,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_links_update",
-        description = "Partially update a wiki link."
+        description = "Partially update a wiki link.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_links_update(
         &self,
@@ -237,7 +333,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_wiki_links_delete",
-        description = "Delete a wiki link. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a wiki link. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn wiki_links_delete(
         &self,

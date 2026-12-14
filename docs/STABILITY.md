@@ -15,6 +15,19 @@ A partir da **1.0.0**, a superfície pública do `taiga-mcp` é estável e segue
 6. **Formato de resposta**: JSON puro em sucesso; envelope
    `{"data": [...], "pagination": {...}}` quando a listagem é paginada; erro de tool
    com `isError: true` e mensagem textual.
+7. **Anotações MCP** de cada tool: `readOnlyHint`, `destructiveHint`,
+   `idempotentHint` e `openWorldHint`, todos explícitos no catálogo.
+
+As anotações descrevem os possíveis efeitos das tools, não garantias de
+autorização. Uma atualização ou remoção pode ser marcada como destrutiva mesmo
+quando não exige `TAIGA_ENABLE_DESTRUCTIVE`. Chamadas que podem criar trabalhos
+ou notificações são classificadas de forma conservadora; `openWorldHint` é
+verdadeiro porque as tools interagem com o Taiga ou outros serviços externos.
+O teste e o reenvio de webhooks são potencialmente destrutivos porque seus
+destinatários externos podem executar ações arbitrárias. Escritas não são
+declaradas idempotentes sem garantia sobre os efeitos da API e seus eventos.
+As políticas `TAIGA_READ_ONLY` e `TAIGA_ENABLE_DESTRUCTIVE` continuam independentes
+dos hints.
 
 ## Como as mudanças são classificadas
 
@@ -44,7 +57,7 @@ A partir da **1.0.0**, a superfície pública do `taiga-mcp` é estável e segue
 
 | Mecanismo | Arquivo |
 | --- | --- |
-| Snapshot dourado dos nomes, descrições e schemas das 189 tools | `tests/snapshots/tools.json` + `tests/schema.rs` |
+| Snapshot dourado dos nomes, descrições, schemas e anotações das 189 tools | `tests/snapshots/tools.json` + `tests/schema.rs` |
 | Referência legível gerada do catálogo | `docs/tools.md` + `tests/docs.rs` |
 | Conformidade do binário via stdio (`initialize`, `tools/list`, erro de tool) | `tests/stdio.rs` |
 | Conformidade do transporte HTTP (`initialize`, sessão, `Host` inválido) | `tests/http.rs` |

@@ -18,7 +18,13 @@ use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filter
 impl TaigaServer {
     #[tool(
         name = "taiga_projects_list",
-        description = "List Taiga projects with optional filters and pagination."
+        description = "List Taiga projects with optional filters and pagination.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_list(
         &self,
@@ -46,7 +52,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_create",
-        description = "Create a Taiga project. Requires at least a name."
+        description = "Create a Taiga project. Requires at least a name.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_create(
         &self,
@@ -58,7 +70,16 @@ impl TaigaServer {
         response::finish(self.client().post("/projects", &body(&params)).await)
     }
 
-    #[tool(name = "taiga_projects_get", description = "Get a project by id.")]
+    #[tool(
+        name = "taiga_projects_get",
+        description = "Get a project by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn projects_get(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -69,7 +90,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_get_by_slug",
-        description = "Get a project by its slug."
+        description = "Get a project by its slug.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_get_by_slug(
         &self,
@@ -82,7 +109,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_update",
-        description = "Partially update a project. `version` must be the current project version."
+        description = "Partially update a project. `version` must be the current project version.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_update(
         &self,
@@ -103,7 +136,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_delete",
-        description = "Delete a project permanently. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a project permanently. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_delete(
         &self,
@@ -120,7 +159,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_projects_stats", description = "Get project statistics.")]
+    #[tool(
+        name = "taiga_projects_stats",
+        description = "Get project statistics.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn projects_stats(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -131,7 +179,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_member_stats",
-        description = "Get per-member statistics for a project."
+        description = "Get per-member statistics for a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_member_stats(
         &self,
@@ -149,7 +203,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_issues_stats",
-        description = "Get issue statistics for a project."
+        description = "Get issue statistics for a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_issues_stats(
         &self,
@@ -167,7 +227,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_create_tag",
-        description = "Create a tag in a project."
+        description = "Create a tag in a project.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_create_tag(
         &self,
@@ -187,7 +253,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_projects_edit_tag", description = "Edit a project tag.")]
+    #[tool(
+        name = "taiga_projects_edit_tag",
+        description = "Edit a project tag.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn projects_edit_tag(
         &self,
         Parameters(params): Parameters<ProjectTagEditParams>,
@@ -209,7 +284,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_delete_tag",
-        description = "Delete a project tag."
+        description = "Delete a project tag.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_delete_tag(
         &self,
@@ -226,7 +307,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_projects_like", description = "Like a project.")]
+    #[tool(
+        name = "taiga_projects_like",
+        description = "Like a project.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn projects_like(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
@@ -241,7 +331,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_unlike",
-        description = "Remove your like from a project."
+        description = "Remove your like from a project.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_unlike(
         &self,
@@ -258,7 +354,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_projects_fans", description = "List project fans.")]
+    #[tool(
+        name = "taiga_projects_fans",
+        description = "List project fans.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn projects_fans(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -269,7 +374,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_watch",
-        description = "Watch a project. notify_level: 1 = all, 2 = involved, 3 = none."
+        description = "Watch a project. notify_level: 1 = all, 2 = involved, 3 = none.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_watch(
         &self,
@@ -289,7 +400,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_unwatch",
-        description = "Stop watching a project."
+        description = "Stop watching a project.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_unwatch(
         &self,
@@ -308,7 +425,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_projects_watchers",
-        description = "List project watchers."
+        description = "List project watchers.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn projects_watchers(
         &self,
