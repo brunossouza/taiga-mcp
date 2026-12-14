@@ -662,7 +662,7 @@ Parâmetros obrigatórios: resource, project, name
 
 ### `taiga_statuses_delete`
 
-Delete an entry from a taxonomy. Requires TAIGA_ENABLE_DESTRUCTIVE=true.
+Delete an entry from a taxonomy. Requires TAIGA_ENABLE_DESTRUCTIVE=true and `move_to` (Taiga's `moveTo`) to relocate items.
 
 Parâmetros obrigatórios: resource, id
 
@@ -912,13 +912,13 @@ Parâmetros obrigatórios: project_id, bulk_stories
 
 Reorder several user stories in the backlog.
 
-Parâmetros obrigatórios: project_id, bulk_stories
+Parâmetros obrigatórios: project_id, bulk_userstories
 
 ### `taiga_userstories_bulk_update_kanban_order`
 
 Reorder several user stories on the kanban board.
 
-Parâmetros obrigatórios: project_id, bulk_stories
+Parâmetros obrigatórios: project_id, status_id, bulk_userstories
 
 ### `taiga_userstories_bulk_update_milestone`
 
@@ -930,7 +930,7 @@ Parâmetros obrigatórios: project_id, milestone_id, bulk_stories
 
 Reorder several user stories inside a sprint.
 
-Parâmetros obrigatórios: project_id, bulk_stories
+Parâmetros obrigatórios: project_id, milestone_id, bulk_userstories
 
 ### `taiga_userstories_create`
 

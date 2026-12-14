@@ -8,8 +8,9 @@ use serde_json::Value;
 use crate::client::Query;
 use crate::mcp::params::{
     AttachmentsListParams, IdParams, RefParams, UserStoryBulkCreateParams,
-    UserStoryBulkMilestoneParams, UserStoryBulkOrderParams, UserStoryCreateParams,
-    UserStoryListParams, UserStoryUpdateParams, WatchParams,
+    UserStoryBulkKanbanOrderParams, UserStoryBulkMilestoneParams, UserStoryBulkOrderParams,
+    UserStoryBulkSprintOrderParams, UserStoryCreateParams, UserStoryListParams,
+    UserStoryUpdateParams, WatchParams,
 };
 use crate::mcp::{TaigaServer, response};
 use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body, with_filters};
@@ -246,7 +247,7 @@ impl TaigaServer {
     )]
     pub async fn userstories_bulk_update_sprint_order(
         &self,
-        Parameters(params): Parameters<UserStoryBulkOrderParams>,
+        Parameters(params): Parameters<UserStoryBulkSprintOrderParams>,
     ) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
@@ -254,7 +255,7 @@ impl TaigaServer {
         response::finish(
             self.client()
                 .post(
-                    "/userstories/bulk_update_sprint_order",
+                    "/userstories/bulk_update_backlog_order",
                     &create_body(body(&params)),
                 )
                 .await,
@@ -273,7 +274,7 @@ impl TaigaServer {
     )]
     pub async fn userstories_bulk_update_kanban_order(
         &self,
-        Parameters(params): Parameters<UserStoryBulkOrderParams>,
+        Parameters(params): Parameters<UserStoryBulkKanbanOrderParams>,
     ) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);

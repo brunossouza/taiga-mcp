@@ -208,7 +208,12 @@ impl TaigaClient {
     }
 
     pub async fn delete(&self, path: &str) -> Result<ApiResponse, TaigaError> {
-        self.request(Verb::Delete, path, &Query::new(), None).await
+        self.delete_query(path, &Query::new()).await
+    }
+
+    /// DELETE with query parameters.
+    pub async fn delete_query(&self, path: &str, query: &Query) -> Result<ApiResponse, TaigaError> {
+        self.request(Verb::Delete, path, query, None).await
     }
 
     /// Fetches every page of a list endpoint, up to `max_pages`.

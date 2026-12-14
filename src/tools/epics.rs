@@ -246,7 +246,10 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        let payload = object(vec![("user_story", Value::from(params.user_story))]);
+        let payload = object(vec![
+            ("epic", Value::from(params.epic_id)),
+            ("user_story", Value::from(params.user_story)),
+        ]);
         response::finish(
             self.client()
                 .post(

@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::CallToolResult;
 use serde_json::json;
-use wiremock::matchers::{body_partial_json, method, path, query_param};
+use wiremock::matchers::{body_partial_json, body_string_contains, method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
 use taiga_mcp::TaigaServer;
@@ -185,7 +185,9 @@ async fn imports_project_dump() {
     let (mock, server) = fixture().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/importer/load_dump"))
-        .and(body_partial_json(json!({"project": {"name": "Demo"}})))
+        .and(body_string_contains("name=\"dump\""))
+        .and(body_string_contains("filename=\"dump.json\""))
+        .and(body_string_contains("{\"project\":{\"name\":\"Demo\"}}"))
         .respond_with(ResponseTemplate::new(202).set_body_json(json!({"task_id": "t1"})))
         .mount(&mock)
         .await;
