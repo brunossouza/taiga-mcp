@@ -120,7 +120,7 @@ Parâmetros obrigatórios: id
 
 ### `taiga_epics_get_by_ref`
 
-Get an epic by reference number, scoped by project id or slug.
+Get an epic by project id and reference number. Prefer this over `taiga_resolver_epic` plus `taiga_epics_get`.
 
 Parâmetros obrigatórios: project, ref
 
@@ -298,7 +298,7 @@ Parâmetros obrigatórios: id
 
 ### `taiga_issues_get_by_ref`
 
-Get an issue by project id and reference number.
+Get an issue by project id and reference number. Prefer this over `taiga_resolver_issue` plus `taiga_issues_get`.
 
 Parâmetros obrigatórios: project, ref
 
@@ -566,43 +566,43 @@ Parâmetros obrigatórios: id
 
 ### `taiga_resolver_epic`
 
-Resolve an epic reference number to its id.
+Resolve an epic reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the epic id is the `epic` field. Prefer `taiga_epics_get_by_ref` when you need the epic itself.
 
 Parâmetros obrigatórios: project, ref
 
 ### `taiga_resolver_issue`
 
-Resolve an issue reference number to its id.
+Resolve an issue reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the issue id is the `issue` field. Prefer `taiga_issues_get_by_ref` when you need the issue itself.
 
 Parâmetros obrigatórios: project, ref
 
 ### `taiga_resolver_milestone`
 
-Resolve a milestone slug to its id.
+Resolve a milestone slug to its id using the project slug. Returns Taiga's resolver object containing the resolved milestone id.
 
 Parâmetros obrigatórios: project, slug
 
 ### `taiga_resolver_project`
 
-Resolve a project slug to its id.
+Resolve a project slug to its numeric id. `project` must be the slug, not the numeric id.
 
 Parâmetros obrigatórios: project
 
 ### `taiga_resolver_task`
 
-Resolve a task reference number to its id.
+Resolve a task reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the task id is the `task` field. Prefer `taiga_tasks_get_by_ref` when you need the task itself. User story references use `taiga_resolver_userstory` or `taiga_userstories_get_by_ref`.
 
 Parâmetros obrigatórios: project, ref
 
 ### `taiga_resolver_userstory`
 
-Resolve a user story reference number to its id.
+Resolve a user story reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the user story id is the `us` field. Prefer `taiga_userstories_get_by_ref` when you need the story itself. Task references use `taiga_resolver_task` or `taiga_tasks_get_by_ref`.
 
 Parâmetros obrigatórios: project, ref
 
 ### `taiga_resolver_wiki`
 
-Resolve a wiki page slug to its id.
+Resolve a wiki page slug to its id using the project slug. Returns Taiga's resolver object containing the resolved wiki page id.
 
 Parâmetros obrigatórios: project, slug
 
@@ -642,7 +642,7 @@ Parâmetros obrigatórios: id
 
 ### `taiga_search`
 
-Search across user stories, tasks, issues and wiki pages of a project.
+Search across user stories, tasks, issues and wiki pages of a project. `project` is the numeric project id and the search term goes in `text`.
 
 Parâmetros obrigatórios: project, text
 
@@ -754,7 +754,7 @@ Parâmetros obrigatórios: id
 
 ### `taiga_tasks_get_by_ref`
 
-Get a task by project id and reference number.
+Get a task by project id and reference number. Prefer this over `taiga_resolver_task` plus `taiga_tasks_get`.
 
 Parâmetros obrigatórios: project, ref
 
@@ -964,7 +964,7 @@ Parâmetros obrigatórios: id
 
 ### `taiga_userstories_get_by_ref`
 
-Get a user story by project id and reference number.
+Get a user story by project id and reference number. Prefer this over `taiga_resolver_userstory` plus `taiga_userstories_get`.
 
 Parâmetros obrigatórios: project, ref
 

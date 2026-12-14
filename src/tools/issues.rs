@@ -108,7 +108,7 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_issues_get_by_ref",
-        description = "Get an issue by project id and reference number.",
+        description = "Get an issue by project id and reference number. Prefer this over `taiga_resolver_issue` plus `taiga_issues_get`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,

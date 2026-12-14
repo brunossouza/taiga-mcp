@@ -108,3 +108,12 @@ Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha ta
 - Use os nomes exatos das tools MCP `taiga_*` e os schemas anunciados pelo servidor. Statuses e atributos são APIs unificadas: use `taiga_statuses_*` com `resource` e `taiga_custom_attributes_*` com `entity`; histórico/comentários usam `taiga_history_*`.
 - Updates exigem o `version` atual. Releia imediatamente antes de atualizar; não reutilize versões antigas nem invente valores de status, papel, ponto ou atributo.
 - Preserve campos existentes que não foram pedidos para alteração. Nunca inclua dados pessoais desnecessários, tokens ou segredos em descrições e comentários.
+
+### Contratos das tools e erros comuns
+
+- **Listagens:** respostas paginadas vêm como `{"data": [...], "pagination": {...}}`; com `all=true` ou sem metadados de paginação a resposta é um array puro. Em scripts, normalize com `const items = Array.isArray(r) ? r : r.data`.
+- **`project`:** nas tools normais (`*_list`, `*_get`, `taiga_search`) use o id numérico; nos `taiga_resolver_*` use o slug do projeto (string). Nunca presuma o slug: obtenha-o em `taiga_projects_list` ou `taiga_projects_get_by_slug`.
+- **Referências:** prefira `taiga_userstories_get_by_ref`, `taiga_tasks_get_by_ref`, `taiga_issues_get_by_ref` e `taiga_epics_get_by_ref` com `project=<id>` e `ref=<ref>` em vez de resolver + get.
+- **`taiga_resolver_*`:** retornam um objeto (`project` + campo da entidade, ex.: `us`), não o id solto; use o campo correspondente como `id`.
+- **Refs por entidade:** refs de task não são refs de user story. Use `taiga_resolver_task` ou `taiga_tasks_get_by_ref` para tasks; `taiga_resolver_userstory` retorna 404 para refs de task.
+- **Busca:** `taiga_search` recebe `{project: <id>, text: "<termo>"}`; não existe parâmetro `query`.

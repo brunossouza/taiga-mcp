@@ -13,8 +13,9 @@ A partir da **1.0.0**, a superfície pública do `taiga-mcp` é estável e segue
 4. **Variáveis de ambiente** documentadas no `README` e `.env.example`.
 5. **Flags de CLI** documentadas.
 6. **Formato de resposta**: JSON puro em sucesso; envelope
-   `{"data": [...], "pagination": {...}}` quando a listagem é paginada; erro de tool
-   com `isError: true` e mensagem textual.
+   `{"data": [...], "pagination": {...}}` quando a listagem é paginada; listagens
+   com `all=true` ou sem metadados de paginação retornam um array JSON puro; erro de
+   tool com `isError: true` e mensagem textual.
 7. **Anotações MCP** de cada tool: `readOnlyHint`, `destructiveHint`,
    `idempotentHint` e `openWorldHint`, todos explícitos no catálogo.
 
