@@ -5017,13 +5017,21 @@
       "openWorldHint": true,
       "readOnlyHint": false
     },
-    "description": "Create several tasks from a newline-separated subject list.",
+    "description": "Create several tasks from a newline-separated subject list. Taiga requires `milestone_id`; `user_story_id` is sent as `us_id`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "bulk_tasks": {
           "description": "Task subjects, one per line.",
           "type": "string"
+        },
+        "milestone_id": {
+          "description": "Milestone (sprint) id. Taiga currently requires it on bulk creation.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "project_id": {
           "description": "Project id.",
@@ -5038,6 +5046,7 @@
           ]
         },
         "user_story_id": {
+          "description": "User story id. Sent to Taiga as `us_id`; the story must belong to the same milestone.",
           "format": "int64",
           "type": [
             "integer",

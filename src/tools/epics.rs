@@ -12,7 +12,7 @@ use crate::mcp::params::{
     RefParams, WatchParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filters};
+use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body, with_filters};
 
 #[tool_router(router = epics_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -69,7 +69,11 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(self.client().post("/epics", &body(&params)).await)
+        response::finish(
+            self.client()
+                .post("/epics", &create_body(body(&params)))
+                .await,
+        )
     }
 
     #[tool(
@@ -177,7 +181,7 @@ impl TaigaServer {
         }
         response::finish(
             self.client()
-                .post("/epics/bulk_create", &body(&params))
+                .post("/epics/bulk_create", &create_body(body(&params)))
                 .await,
         )
     }

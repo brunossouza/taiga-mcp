@@ -7,7 +7,7 @@ use rmcp::{tool, tool_router};
 use crate::client::Query;
 use crate::mcp::params::{IdParams, RoleCreateParams, RoleListParams, RoleUpdateParams};
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, update_body, with_filters};
+use crate::tools::{body, create_body, fetch_list, update_body, with_filters};
 
 #[tool_router(router = roles_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -56,7 +56,11 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(self.client().post("/roles", &body(&params)).await)
+        response::finish(
+            self.client()
+                .post("/roles", &create_body(body(&params)))
+                .await,
+        )
     }
 
     #[tool(

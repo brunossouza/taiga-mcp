@@ -718,7 +718,7 @@ Parâmetros obrigatórios: project, object_id
 
 ### `taiga_tasks_bulk_create`
 
-Create several tasks from a newline-separated subject list.
+Create several tasks from a newline-separated subject list. Taiga requires `milestone_id`; `user_story_id` is sent as `us_id`.
 
 Parâmetros obrigatórios: project_id, bulk_tasks
 

@@ -113,7 +113,7 @@ pub const CASES: &str = r#"[
   {"name":"taiga_tasks_attachment_get","method":"GET","path":"/api/v1/tasks/attachments/1","arguments":{"id":1}},
   {"name":"taiga_tasks_attachment_update","method":"PATCH","path":"/api/v1/tasks/attachments/1","arguments":{"id":1,"description":"updated"},"body":{"description":"updated"}},
   {"name":"taiga_tasks_attachments_list","method":"GET","path":"/api/v1/tasks/attachments","arguments":{"project":1,"object_id":1},"query":{"project":"1","object_id":"1"}},
-  {"name":"taiga_tasks_bulk_create","method":"POST","path":"/api/v1/tasks/bulk_create","arguments":{"project_id":1,"bulk_tasks":"example"},"body":{"project_id":1,"bulk_tasks":"example"}},
+  {"name":"taiga_tasks_bulk_create","method":"POST","path":"/api/v1/tasks/bulk_create","arguments":{"project_id":1,"bulk_tasks":"example","status_id":2,"milestone_id":3,"user_story_id":4},"body":{"project_id":1,"bulk_tasks":"example","status_id":2,"milestone_id":3,"us_id":4}},
   {"name":"taiga_tasks_create","method":"POST","path":"/api/v1/tasks","arguments":{"project":1,"subject":"example"},"body":{"project":1,"subject":"example"}},
   {"name":"taiga_tasks_delete","method":"DELETE","path":"/api/v1/tasks/1","arguments":{"id":1}},
   {"name":"taiga_tasks_downvote","method":"POST","path":"/api/v1/tasks/1/downvote","arguments":{"id":1}},

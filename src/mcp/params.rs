@@ -1078,6 +1078,9 @@ pub struct TaskBulkCreateParams {
     /// Task subjects, one per line.
     pub bulk_tasks: String,
     pub status_id: Option<i64>,
+    /// Milestone (sprint) id. Taiga currently requires it on bulk creation.
+    pub milestone_id: Option<i64>,
+    /// User story id. Sent to Taiga as `us_id`; the story must belong to the same milestone.
     pub user_story_id: Option<i64>,
 }
 

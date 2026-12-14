@@ -10,7 +10,7 @@ use crate::mcp::params::{
     MembershipUpdateParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, update_body, with_filters};
+use crate::tools::{body, create_body, fetch_list, update_body, with_filters};
 
 #[tool_router(router = memberships_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -61,7 +61,11 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(self.client().post("/memberships", &body(&params)).await)
+        response::finish(
+            self.client()
+                .post("/memberships", &create_body(body(&params)))
+                .await,
+        )
     }
 
     #[tool(
@@ -156,7 +160,7 @@ impl TaigaServer {
         }
         response::finish(
             self.client()
-                .post("/memberships/bulk_create", &body(&params))
+                .post("/memberships/bulk_create", &create_body(body(&params)))
                 .await,
         )
     }

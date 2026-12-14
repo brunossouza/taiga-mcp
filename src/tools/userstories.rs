@@ -12,7 +12,7 @@ use crate::mcp::params::{
     UserStoryListParams, UserStoryUpdateParams, WatchParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filters};
+use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body, with_filters};
 
 #[tool_router(router = userstories_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -82,7 +82,11 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(self.client().post("/userstories", &body(&params)).await)
+        response::finish(
+            self.client()
+                .post("/userstories", &create_body(body(&params)))
+                .await,
+        )
     }
 
     #[tool(
@@ -198,7 +202,7 @@ impl TaigaServer {
         }
         response::finish(
             self.client()
-                .post("/userstories/bulk_create", &body(&params))
+                .post("/userstories/bulk_create", &create_body(body(&params)))
                 .await,
         )
     }
@@ -222,7 +226,10 @@ impl TaigaServer {
         }
         response::finish(
             self.client()
-                .post("/userstories/bulk_update_backlog_order", &body(&params))
+                .post(
+                    "/userstories/bulk_update_backlog_order",
+                    &create_body(body(&params)),
+                )
                 .await,
         )
     }
@@ -246,7 +253,10 @@ impl TaigaServer {
         }
         response::finish(
             self.client()
-                .post("/userstories/bulk_update_sprint_order", &body(&params))
+                .post(
+                    "/userstories/bulk_update_sprint_order",
+                    &create_body(body(&params)),
+                )
                 .await,
         )
     }
@@ -270,7 +280,10 @@ impl TaigaServer {
         }
         response::finish(
             self.client()
-                .post("/userstories/bulk_update_kanban_order", &body(&params))
+                .post(
+                    "/userstories/bulk_update_kanban_order",
+                    &create_body(body(&params)),
+                )
                 .await,
         )
     }
@@ -294,7 +307,10 @@ impl TaigaServer {
         }
         response::finish_action(
             self.client()
-                .post("/userstories/bulk_update_milestone", &body(&params))
+                .post(
+                    "/userstories/bulk_update_milestone",
+                    &create_body(body(&params)),
+                )
                 .await,
             "User stories moved to milestone.",
         )
