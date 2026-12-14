@@ -3,6 +3,27 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.0] - 2026-12-14
+
+### Alterado
+
+- Descrições das tools e skill `taiga` esclarecem os contratos: envelope de
+  listagens paginadas versus array puro (`all=true` ou sem metadados de paginação),
+  `project` como id numérico nas tools normais e slug nos resolvers, uso de
+  `taiga_*_get_by_ref` em vez de resolver + get, formato dos objetos retornados por
+  `taiga_resolver_*`, refs de task separadas das de user story e parâmetro `text` de
+  `taiga_search`.
+- `docs/tools.md` e snapshot de assinaturas atualizados para as novas descrições.
+- `README.md` e `docs/STABILITY.md` documentam explicitamente o formato das
+  listagens não paginadas.
+
+### Corrigido
+
+- Erros 404 do endpoint `/resolver` passam a incluir orientação sobre o slug do
+  projeto e a entidade/tool correta, em vez de devolver apenas o corpo vazio do Taiga.
+- Testes de regressão para os formatos de resposta de listagem (paginada, sem
+  metadados de paginação e `all=true`) e para a mensagem de 404 do resolver.
+
 ## [2.0.0] - 2026-12-14
 
 ### Adicionado
