@@ -11,7 +11,7 @@ use crate::mcp::params::{
     WikiLinkListParams, WikiLinkUpdateParams, WikiListParams, WikiSlugParams, WikiUpdateParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filters};
+use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body, with_filters};
 
 #[tool_router(router = wiki_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -60,7 +60,11 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(self.client().post("/wiki", &body(&params)).await)
+        response::finish(
+            self.client()
+                .post("/wiki", &create_body(body(&params)))
+                .await,
+        )
     }
 
     #[tool(
@@ -283,7 +287,11 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(self.client().post("/wiki-links", &body(&params)).await)
+        response::finish(
+            self.client()
+                .post("/wiki-links", &create_body(body(&params)))
+                .await,
+        )
     }
 
     #[tool(

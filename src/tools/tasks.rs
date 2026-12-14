@@ -11,7 +11,7 @@ use crate::mcp::params::{
     TaskListParams, TaskUpdateParams, WatchParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filters};
+use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body, with_filters};
 
 #[tool_router(router = tasks_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -81,7 +81,11 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(self.client().post("/tasks", &body(&params)).await)
+        response::finish(
+            self.client()
+                .post("/tasks", &create_body(body(&params)))
+                .await,
+        )
     }
 
     #[tool(
@@ -172,7 +176,7 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_tasks_bulk_create",
-        description = "Create several tasks from a newline-separated subject list.",
+        description = "Create several tasks from a newline-separated subject list. Taiga requires `milestone_id`; `user_story_id` is sent as `us_id`.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -187,11 +191,14 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(
-            self.client()
-                .post("/tasks/bulk_create", &body(&params))
-                .await,
-        )
+        let payload = object(vec![
+            ("project_id", Value::from(params.project_id)),
+            ("status_id", opt_value(&params.status_id)),
+            ("milestone_id", opt_value(&params.milestone_id)),
+            ("us_id", opt_value(&params.user_story_id)),
+            ("bulk_tasks", Value::String(params.bulk_tasks)),
+        ]);
+        response::finish(self.client().post("/tasks/bulk_create", &payload).await)
     }
 
     #[tool(

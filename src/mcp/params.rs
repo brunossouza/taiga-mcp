@@ -171,8 +171,8 @@ pub struct UserStoryCreateParams {
     pub assigned_to: Option<i64>,
     pub milestone: Option<i64>,
     pub tags: Option<Vec<String>>,
-    /// Story points keyed by point id (as string), e.g. `{"1": 3}`.
-    pub points: Option<BTreeMap<String, f64>>,
+    /// Story points keyed by role id (as string) to point id, e.g. `{"1": 4}`.
+    pub points: Option<BTreeMap<String, i64>>,
     pub is_blocked: Option<bool>,
     pub blocked_note: Option<String>,
     pub client_requirement: Option<bool>,
@@ -197,7 +197,8 @@ pub struct UserStoryUpdateParams {
     pub assigned_to: Option<i64>,
     pub milestone: Option<i64>,
     pub tags: Option<Vec<String>>,
-    pub points: Option<BTreeMap<String, f64>>,
+    /// Story points keyed by role id (as string) to point id, e.g. `{"1": 4}`.
+    pub points: Option<BTreeMap<String, i64>>,
     pub is_blocked: Option<bool>,
     pub blocked_note: Option<String>,
     pub client_requirement: Option<bool>,
@@ -239,8 +240,44 @@ pub struct BulkOrderItem {
 pub struct UserStoryBulkOrderParams {
     /// Project id.
     pub project_id: i64,
-    /// New order for each story.
-    pub bulk_stories: Vec<BulkOrderItem>,
+    /// User story ids in the new order (Taiga `bulk_userstories`).
+    pub bulk_userstories: Vec<i64>,
+    /// Optional milestone (sprint) id.
+    pub milestone_id: Option<i64>,
+    /// Place the stories after this user story id.
+    pub after_userstory_id: Option<i64>,
+    /// Place the stories before this user story id.
+    pub before_userstory_id: Option<i64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct UserStoryBulkSprintOrderParams {
+    /// Project id.
+    pub project_id: i64,
+    /// Milestone (sprint) id.
+    pub milestone_id: i64,
+    /// User story ids in the new order (Taiga `bulk_userstories`).
+    pub bulk_userstories: Vec<i64>,
+    /// Place the stories after this user story id.
+    pub after_userstory_id: Option<i64>,
+    /// Place the stories before this user story id.
+    pub before_userstory_id: Option<i64>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct UserStoryBulkKanbanOrderParams {
+    /// Project id.
+    pub project_id: i64,
+    /// Target user story status id.
+    pub status_id: i64,
+    /// User story ids in the new order (Taiga `bulk_userstories`).
+    pub bulk_userstories: Vec<i64>,
+    /// Optional swimlane id.
+    pub swimlane_id: Option<i64>,
+    /// Place the stories after this user story id.
+    pub after_userstory_id: Option<i64>,
+    /// Place the stories before this user story id.
+    pub before_userstory_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
@@ -630,6 +667,16 @@ pub struct TaxonomyByIdParams {
     pub resource: TaxonomyResource,
     /// Item id.
     pub id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
+pub struct TaxonomyDeleteParams {
+    /// Which taxonomy to delete from.
+    pub resource: TaxonomyResource,
+    /// Item id.
+    pub id: i64,
+    /// Replacement item id, sent as Taiga's required `moveTo` query parameter.
+    pub move_to: Option<i64>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
@@ -1078,6 +1125,9 @@ pub struct TaskBulkCreateParams {
     /// Task subjects, one per line.
     pub bulk_tasks: String,
     pub status_id: Option<i64>,
+    /// Milestone (sprint) id. Taiga currently requires it on bulk creation.
+    pub milestone_id: Option<i64>,
+    /// User story id. Sent to Taiga as `us_id`; the story must belong to the same milestone.
     pub user_story_id: Option<i64>,
 }
 

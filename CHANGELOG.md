@@ -3,6 +3,45 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.0.0] - 2026-12-14
+
+### Adicionado
+
+- Campo opcional `milestone_id` em `taiga_tasks_bulk_create` (exigido pelo
+  endpoint de bulk atual do Taiga) e `move_to` em `taiga_statuses_delete`,
+  enviado como query `moveTo`.
+- Campos opcionais de ordenação (`milestone_id`, `after_userstory_id`,
+  `before_userstory_id`) no reorder de backlog e `status_id`, `swimlane_id`,
+  `after_userstory_id` e `before_userstory_id` no reorder de kanban.
+
+### Alterado
+
+- **Breaking:** `taiga_userstories_bulk_update_backlog_order`,
+  `taiga_userstories_bulk_update_sprint_order` e
+  `taiga_userstories_bulk_update_kanban_order` passam a receber
+  `bulk_userstories` como lista de IDs (substituindo `bulk_stories` com
+  `{us_id, order}`), alinhados à API do Taiga. Kanban exige `status_id` e sprint
+  exige `milestone_id`; o reorder de sprint usa
+  `/userstories/bulk_update_backlog_order`.
+- **Breaking:** o campo `points` de `taiga_userstories_create` e
+  `taiga_userstories_update` passa a mapear `role_id -> points_id` (inteiros),
+  conforme o `RolePointsField` do Taiga.
+- `taiga_project_import` envia o dump como arquivo multipart `dump.json` no
+  campo `dump`, formato exigido pelo backend.
+- Snapshot de assinaturas e `docs/tools.md` atualizados.
+
+### Corrigido
+
+- Criações e bulk creates (`taiga_*_create` e `taiga_*_bulk_create`) omitem
+  campos opcionais não informados em vez de serializá-los como `null`, evitando
+  erro HTTP 500 (`watchers`) e HTTP 400 (`us_order`, `taskboard_order`) no Taiga.
+- `taiga_tasks_bulk_create` mapeia `user_story_id` para `us_id`.
+- `taiga_epics_related_userstories_add` inclui o `epic` id no corpo.
+- `taiga_statuses_delete` envia o parâmetro `moveTo`, obrigatório para remover
+  itens de taxonomias.
+- Testes de regressão para corpos exatos de criação, bulk, ordenação,
+  taxonomias, épicos, importação e pontos de user story.
+
 ## [1.1.0] - 2026-12-14
 
 ### Adicionado

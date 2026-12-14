@@ -7,8 +7,8 @@ use serde_json::Value;
 
 use crate::client::Query;
 use crate::mcp::params::{
-    TaxonomyBulkOrderParams, TaxonomyByIdParams, TaxonomyCreateParams, TaxonomyListParams,
-    TaxonomyUpdateParams,
+    TaxonomyBulkOrderParams, TaxonomyByIdParams, TaxonomyCreateParams, TaxonomyDeleteParams,
+    TaxonomyListParams, TaxonomyUpdateParams,
 };
 use crate::mcp::{TaigaServer, response};
 use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filters};
@@ -135,7 +135,7 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_statuses_delete",
-        description = "Delete an entry from a taxonomy. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        description = "Delete an entry from a taxonomy. Requires TAIGA_ENABLE_DESTRUCTIVE=true and `move_to` (Taiga's `moveTo`) to relocate items.",
         annotations(
             read_only_hint = false,
             destructive_hint = true,
@@ -145,14 +145,19 @@ impl TaigaServer {
     )]
     pub async fn statuses_delete(
         &self,
-        Parameters(params): Parameters<TaxonomyByIdParams>,
+        Parameters(params): Parameters<TaxonomyDeleteParams>,
     ) -> CallToolResult {
         if let Err(error) = self.policy().ensure_destructive() {
             return response::error(&error);
         }
+        let mut query = Query::new();
+        query.insert_opt("moveTo", params.move_to);
         response::finish_delete(
             self.client()
-                .delete(&format!("{}/{}", params.resource.endpoint(), params.id))
+                .delete_query(
+                    &format!("{}/{}", params.resource.endpoint(), params.id),
+                    &query,
+                )
                 .await,
             "Taxonomy entry",
         )
