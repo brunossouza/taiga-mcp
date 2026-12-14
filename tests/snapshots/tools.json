@@ -1,5 +1,11 @@
 [
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a custom attribute definition for an entity.",
     "input_schema": {
       "$defs": {
@@ -60,6 +66,12 @@
     "name": "taiga_custom_attributes_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a custom attribute definition. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$defs": {
@@ -95,6 +107,12 @@
     "name": "taiga_custom_attributes_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a custom attribute definition by id.",
     "input_schema": {
       "$defs": {
@@ -130,6 +148,12 @@
     "name": "taiga_custom_attributes_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List custom attribute definitions for epic, userstory, task or issue.",
     "input_schema": {
       "$defs": {
@@ -196,6 +220,12 @@
     "name": "taiga_custom_attributes_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a custom attribute definition.",
     "input_schema": {
       "$defs": {
@@ -256,6 +286,12 @@
     "name": "taiga_custom_attributes_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the custom attribute values of a specific epic, user story, task or issue.",
     "input_schema": {
       "$defs": {
@@ -291,6 +327,12 @@
     "name": "taiga_custom_attributes_values_get"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Update custom attribute values. `version` must be current.",
     "input_schema": {
       "$defs": {
@@ -346,6 +388,12 @@
     "name": "taiga_custom_attributes_values_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Upload an attachment to an epic (file_path or content_base64).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -419,6 +467,12 @@
     "name": "taiga_epics_attachment_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete an epic attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -437,6 +491,12 @@
     "name": "taiga_epics_attachment_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get an epic attachment by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -455,6 +515,12 @@
     "name": "taiga_epics_attachment_get"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Update an epic attachment description or deprecation flag.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -487,6 +553,12 @@
     "name": "taiga_epics_attachment_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List attachments of an epic.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -533,6 +605,12 @@
     "name": "taiga_epics_attachments_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create several epics from a newline-separated subject list.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -563,6 +641,12 @@
     "name": "taiga_epics_bulk_create"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create an epic in a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -669,6 +753,12 @@
     "name": "taiga_epics_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete an epic. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -687,6 +777,12 @@
     "name": "taiga_epics_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Remove your vote from an epic.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -705,6 +801,12 @@
     "name": "taiga_epics_downvote"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the filter options available for epics of a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -723,6 +825,12 @@
     "name": "taiga_epics_filters_data"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get an epic by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -741,6 +849,12 @@
     "name": "taiga_epics_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get an epic by reference number, scoped by project id or slug.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -765,6 +879,12 @@
     "name": "taiga_epics_get_by_ref"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List epics by project (id or slug) with filters and pagination.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -846,6 +966,12 @@
     "name": "taiga_epics_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Relate an existing user story to an epic.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -870,6 +996,12 @@
     "name": "taiga_epics_related_userstories_add"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create user stories from a newline-separated list and relate them to an epic.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -899,6 +1031,12 @@
     "name": "taiga_epics_related_userstories_bulk_create"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List the user stories related to an epic.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -917,6 +1055,12 @@
     "name": "taiga_epics_related_userstories_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Unlink a user story from an epic (reversible).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -941,6 +1085,12 @@
     "name": "taiga_epics_related_userstories_remove"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Stop watching an epic.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -959,6 +1109,12 @@
     "name": "taiga_epics_unwatch"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update an epic. `version` must be current.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1062,6 +1218,12 @@
     "name": "taiga_epics_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Vote an epic.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1080,6 +1242,12 @@
     "name": "taiga_epics_upvote"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List epic voters.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1098,6 +1266,12 @@
     "name": "taiga_epics_voters"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Watch an epic. notify_level: 1 = all, 2 = involved, 3 = none.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1124,6 +1298,12 @@
     "name": "taiga_epics_watch"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List epic watchers.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1142,6 +1322,12 @@
     "name": "taiga_epics_watchers"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Add a comment to an entity (posted through a PATCH with the current version).",
     "input_schema": {
       "$defs": {
@@ -1189,6 +1375,12 @@
     "name": "taiga_history_comment_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a history comment (reversible with undelete).",
     "input_schema": {
       "$defs": {
@@ -1229,6 +1421,12 @@
     "name": "taiga_history_comment_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Edit a history comment.",
     "input_schema": {
       "$defs": {
@@ -1274,6 +1472,12 @@
     "name": "taiga_history_comment_edit"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Restore a deleted comment.",
     "input_schema": {
       "$defs": {
@@ -1314,6 +1518,12 @@
     "name": "taiga_history_comment_undelete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List the versions of a history comment.",
     "input_schema": {
       "$defs": {
@@ -1354,6 +1564,12 @@
     "name": "taiga_history_comment_versions"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the change history of a user story, task, issue or wiki page.",
     "input_schema": {
       "$defs": {
@@ -1389,6 +1605,12 @@
     "name": "taiga_history_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Upload an attachment to an issue (file_path or content_base64).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1462,6 +1684,12 @@
     "name": "taiga_issues_attachment_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete an issue attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1480,6 +1708,12 @@
     "name": "taiga_issues_attachment_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get an issue attachment by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1498,6 +1732,12 @@
     "name": "taiga_issues_attachment_get"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Update an issue attachment description or deprecation flag.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1530,6 +1770,12 @@
     "name": "taiga_issues_attachment_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List attachments of an issue.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1576,6 +1822,12 @@
     "name": "taiga_issues_attachments_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create several issues from a newline-separated subject list.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1627,6 +1879,12 @@
     "name": "taiga_issues_bulk_create"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create an issue in a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1736,6 +1994,12 @@
     "name": "taiga_issues_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete an issue. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1754,6 +2018,12 @@
     "name": "taiga_issues_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Remove your vote from an issue.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1772,6 +2042,12 @@
     "name": "taiga_issues_downvote"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the filter options available for issues of a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1790,6 +2066,12 @@
     "name": "taiga_issues_filters_data"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get an issue by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1808,6 +2090,12 @@
     "name": "taiga_issues_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get an issue by project id and reference number.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1832,6 +2120,12 @@
     "name": "taiga_issues_get_by_ref"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List issues of a project with filters and pagination.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1993,6 +2287,12 @@
     "name": "taiga_issues_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Stop watching an issue.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2011,6 +2311,12 @@
     "name": "taiga_issues_unwatch"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update an issue. `version` must be current.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2117,6 +2423,12 @@
     "name": "taiga_issues_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Vote an issue.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2135,6 +2447,12 @@
     "name": "taiga_issues_upvote"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List issue voters.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2153,6 +2471,12 @@
     "name": "taiga_issues_voters"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Watch an issue. notify_level: 1 = all, 2 = involved, 3 = none.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2179,6 +2503,12 @@
     "name": "taiga_issues_watch"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List issue watchers.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2197,6 +2527,12 @@
     "name": "taiga_issues_watchers"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Invite several users to a project at once.",
     "input_schema": {
       "$defs": {
@@ -2243,6 +2579,12 @@
     "name": "taiga_memberships_bulk_create"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Invite a user (username or email) to a project with a role.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2272,6 +2614,12 @@
     "name": "taiga_memberships_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Remove a member from a project (reversible by inviting again).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2290,6 +2638,12 @@
     "name": "taiga_memberships_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a membership by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2308,6 +2662,12 @@
     "name": "taiga_memberships_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List project memberships, optionally filtered by project or role.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2363,6 +2723,12 @@
     "name": "taiga_memberships_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Change the role of a member.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2387,6 +2753,12 @@
     "name": "taiga_memberships_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a milestone (sprint) with start and finish dates.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2451,6 +2823,12 @@
     "name": "taiga_milestones_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a milestone. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2469,6 +2847,12 @@
     "name": "taiga_milestones_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a milestone by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2487,6 +2871,12 @@
     "name": "taiga_milestones_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List milestones (sprints) of a project, optionally only open or closed.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2547,6 +2937,12 @@
     "name": "taiga_milestones_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get milestone statistics.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2565,6 +2961,12 @@
     "name": "taiga_milestones_stats"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Stop watching a milestone.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2583,6 +2985,12 @@
     "name": "taiga_milestones_unwatch"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a milestone (name, dates, disponibility, closed).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2647,6 +3055,12 @@
     "name": "taiga_milestones_update"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Watch a milestone. notify_level: 1 = all, 2 = involved, 3 = none.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2673,6 +3087,12 @@
     "name": "taiga_milestones_watch"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List milestone watchers.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2691,6 +3111,12 @@
     "name": "taiga_milestones_watchers"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Export a project. Returns the dump (sync) or an accepted export job (async).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2709,6 +3135,12 @@
     "name": "taiga_project_export"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Import a project from a dump produced by taiga_project_export.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2725,6 +3157,12 @@
     "name": "taiga_project_import"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a Taiga project. Requires at least a name.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2814,6 +3252,12 @@
     "name": "taiga_projects_create"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a tag in a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2844,6 +3288,12 @@
     "name": "taiga_projects_create_tag"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a project permanently. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2862,6 +3312,12 @@
     "name": "taiga_projects_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a project tag.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2885,6 +3341,12 @@
     "name": "taiga_projects_delete_tag"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Edit a project tag.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2922,6 +3384,12 @@
     "name": "taiga_projects_edit_tag"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List project fans.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2940,6 +3408,12 @@
     "name": "taiga_projects_fans"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a project by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2958,6 +3432,12 @@
     "name": "taiga_projects_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a project by its slug.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2975,6 +3455,12 @@
     "name": "taiga_projects_get_by_slug"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get issue statistics for a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2993,6 +3479,12 @@
     "name": "taiga_projects_issues_stats"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Like a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3011,6 +3503,12 @@
     "name": "taiga_projects_like"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List Taiga projects with optional filters and pagination.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3093,6 +3591,12 @@
     "name": "taiga_projects_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get per-member statistics for a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3111,6 +3615,12 @@
     "name": "taiga_projects_member_stats"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get project statistics.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3129,6 +3639,12 @@
     "name": "taiga_projects_stats"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Remove your like from a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3147,6 +3663,12 @@
     "name": "taiga_projects_unlike"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Stop watching a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3165,6 +3687,12 @@
     "name": "taiga_projects_unwatch"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a project. `version` must be the current project version.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3244,6 +3772,12 @@
     "name": "taiga_projects_update"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Watch a project. notify_level: 1 = all, 2 = involved, 3 = none.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3270,6 +3804,12 @@
     "name": "taiga_projects_watch"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List project watchers.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3288,6 +3828,12 @@
     "name": "taiga_projects_watchers"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Resolve an epic reference number to its id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3311,6 +3857,12 @@
     "name": "taiga_resolver_epic"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Resolve an issue reference number to its id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3334,6 +3886,12 @@
     "name": "taiga_resolver_issue"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Resolve a milestone slug to its id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3356,6 +3914,12 @@
     "name": "taiga_resolver_milestone"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Resolve a project slug to its id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3373,6 +3937,12 @@
     "name": "taiga_resolver_project"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Resolve a task reference number to its id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3396,6 +3966,12 @@
     "name": "taiga_resolver_task"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Resolve a user story reference number to its id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3419,6 +3995,12 @@
     "name": "taiga_resolver_userstory"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Resolve a wiki page slug to its id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3441,6 +4023,12 @@
     "name": "taiga_resolver_wiki"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a project role with permissions and order.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3488,6 +4076,12 @@
     "name": "taiga_roles_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a role. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3506,6 +4100,12 @@
     "name": "taiga_roles_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a role by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3524,6 +4124,12 @@
     "name": "taiga_roles_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List project roles, optionally filtered by project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3571,6 +4177,12 @@
     "name": "taiga_roles_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a role.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3617,6 +4229,12 @@
     "name": "taiga_roles_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Search across user stories, tasks, issues and wiki pages of a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3640,6 +4258,12 @@
     "name": "taiga_search"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Reorder taxonomy entries using [id, order] pairs.",
     "input_schema": {
       "$defs": {
@@ -3719,6 +4343,12 @@
     "name": "taiga_statuses_bulk_update_order"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create an entry in a taxonomy (statuses, types, priorities, severities, points).",
     "input_schema": {
       "$defs": {
@@ -3817,6 +4447,12 @@
     "name": "taiga_statuses_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete an entry from a taxonomy. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$defs": {
@@ -3882,6 +4518,12 @@
     "name": "taiga_statuses_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get an entry from a taxonomy by id.",
     "input_schema": {
       "$defs": {
@@ -3947,6 +4589,12 @@
     "name": "taiga_statuses_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List a taxonomy: user_story_status, task_status, issue_status, issue_type, priority, severity or points.",
     "input_schema": {
       "$defs": {
@@ -4043,6 +4691,12 @@
     "name": "taiga_statuses_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update an entry in a taxonomy.",
     "input_schema": {
       "$defs": {
@@ -4140,6 +4794,12 @@
     "name": "taiga_statuses_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Upload an attachment to a task (file_path or content_base64).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4213,6 +4873,12 @@
     "name": "taiga_tasks_attachment_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a task attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4231,6 +4897,12 @@
     "name": "taiga_tasks_attachment_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a task attachment by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4249,6 +4921,12 @@
     "name": "taiga_tasks_attachment_get"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Update a task attachment description or deprecation flag.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4281,6 +4959,12 @@
     "name": "taiga_tasks_attachment_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List attachments of a task.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4327,6 +5011,12 @@
     "name": "taiga_tasks_attachments_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create several tasks from a newline-separated subject list.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4364,6 +5054,12 @@
     "name": "taiga_tasks_bulk_create"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a task in a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4482,6 +5178,12 @@
     "name": "taiga_tasks_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a task. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4500,6 +5202,12 @@
     "name": "taiga_tasks_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Remove your vote from a task.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4518,6 +5226,12 @@
     "name": "taiga_tasks_downvote"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the filter options available for tasks of a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4536,6 +5250,12 @@
     "name": "taiga_tasks_filters_data"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a task by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4554,6 +5274,12 @@
     "name": "taiga_tasks_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a task by project id and reference number.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4578,6 +5304,12 @@
     "name": "taiga_tasks_get_by_ref"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List tasks of a project with filters and pagination.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4726,6 +5458,12 @@
     "name": "taiga_tasks_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Stop watching a task.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4744,6 +5482,12 @@
     "name": "taiga_tasks_unwatch"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a task. `version` must be current.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4859,6 +5603,12 @@
     "name": "taiga_tasks_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Vote a task.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4877,6 +5627,12 @@
     "name": "taiga_tasks_upvote"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List task voters.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4895,6 +5651,12 @@
     "name": "taiga_tasks_voters"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Watch a task. notify_level: 1 = all, 2 = involved, 3 = none.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4921,6 +5683,12 @@
     "name": "taiga_tasks_watch"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List task watchers.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4939,6 +5707,12 @@
     "name": "taiga_tasks_watchers"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the public profile timeline of a user.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4979,6 +5753,12 @@
     "name": "taiga_timeline_profile"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the activity timeline of a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5019,6 +5799,12 @@
     "name": "taiga_timeline_project"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the activity timeline of a user.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5059,6 +5845,12 @@
     "name": "taiga_timeline_user"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List contacts of a user.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5077,6 +5869,12 @@
     "name": "taiga_users_contacts"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a user by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5095,6 +5893,12 @@
     "name": "taiga_users_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List projects liked by a user.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5113,6 +5917,12 @@
     "name": "taiga_users_liked"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List users, optionally filtered by project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5160,6 +5970,12 @@
     "name": "taiga_users_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the authenticated user profile.",
     "input_schema": {
       "properties": {},
@@ -5168,6 +5984,12 @@
     "name": "taiga_users_me"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get statistics for a user.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5186,6 +6008,12 @@
     "name": "taiga_users_stats"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List items voted by a user.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5204,6 +6032,12 @@
     "name": "taiga_users_voted"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List items watched by a user.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5222,6 +6056,12 @@
     "name": "taiga_users_watched"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Upload an attachment to a user story (file_path or content_base64).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5295,6 +6135,12 @@
     "name": "taiga_userstories_attachment_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a user story attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5313,6 +6159,12 @@
     "name": "taiga_userstories_attachment_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a user story attachment by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5331,6 +6183,12 @@
     "name": "taiga_userstories_attachment_get"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Update a user story attachment description or deprecation flag.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5363,6 +6221,12 @@
     "name": "taiga_userstories_attachment_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List attachments of a user story.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5409,6 +6273,12 @@
     "name": "taiga_userstories_attachments_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create several user stories from a newline-separated subject list.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5439,6 +6309,12 @@
     "name": "taiga_userstories_bulk_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Reorder several user stories in the backlog.",
     "input_schema": {
       "$defs": {
@@ -5486,6 +6362,12 @@
     "name": "taiga_userstories_bulk_update_backlog_order"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Reorder several user stories on the kanban board.",
     "input_schema": {
       "$defs": {
@@ -5533,6 +6415,12 @@
     "name": "taiga_userstories_bulk_update_kanban_order"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Move several user stories to a milestone (sprint).",
     "input_schema": {
       "$defs": {
@@ -5586,6 +6474,12 @@
     "name": "taiga_userstories_bulk_update_milestone"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Reorder several user stories inside a sprint.",
     "input_schema": {
       "$defs": {
@@ -5633,6 +6527,12 @@
     "name": "taiga_userstories_bulk_update_sprint_order"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a user story in a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5768,6 +6668,12 @@
     "name": "taiga_userstories_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a user story. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5786,6 +6692,12 @@
     "name": "taiga_userstories_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Remove your vote from a user story.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5804,6 +6716,12 @@
     "name": "taiga_userstories_downvote"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get the filter options available for user stories of a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5822,6 +6740,12 @@
     "name": "taiga_userstories_filters_data"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a user story by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5840,6 +6764,12 @@
     "name": "taiga_userstories_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a user story by project id and reference number.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5864,6 +6794,12 @@
     "name": "taiga_userstories_get_by_ref"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List user stories of a project with filters and pagination.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6015,6 +6951,12 @@
     "name": "taiga_userstories_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Stop watching a user story.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6033,6 +6975,12 @@
     "name": "taiga_userstories_unwatch"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a user story. `version` must be current.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6164,6 +7112,12 @@
     "name": "taiga_userstories_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Vote a user story.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6182,6 +7136,12 @@
     "name": "taiga_userstories_upvote"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List user story voters.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6200,6 +7160,12 @@
     "name": "taiga_userstories_voters"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Watch a user story. notify_level: 1 = all, 2 = involved, 3 = none.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6226,6 +7192,12 @@
     "name": "taiga_userstories_watch"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List user story watchers.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6244,6 +7216,12 @@
     "name": "taiga_userstories_watchers"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a webhook delivery log by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6262,6 +7240,12 @@
     "name": "taiga_webhooklogs_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List webhook delivery logs, optionally filtered by webhook.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6309,6 +7293,12 @@
     "name": "taiga_webhooklogs_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Resend a failed webhook delivery.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6327,6 +7317,12 @@
     "name": "taiga_webhooklogs_resend"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a project webhook.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6360,6 +7356,12 @@
     "name": "taiga_webhooks_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a webhook. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6378,6 +7380,12 @@
     "name": "taiga_webhooks_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a webhook by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6396,6 +7404,12 @@
     "name": "taiga_webhooks_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List webhooks, optionally filtered by project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6443,6 +7457,12 @@
     "name": "taiga_webhooks_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Send a test payload to a webhook.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6461,6 +7481,12 @@
     "name": "taiga_webhooks_test"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a webhook.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6503,6 +7529,12 @@
     "name": "taiga_webhooks_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Upload an attachment to a wiki page (file_path or content_base64).",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6576,6 +7608,12 @@
     "name": "taiga_wiki_attachment_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a wiki attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6594,6 +7632,12 @@
     "name": "taiga_wiki_attachment_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Update a wiki attachment description or deprecation flag.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6626,6 +7670,12 @@
     "name": "taiga_wiki_attachment_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List attachments of a wiki page.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6672,6 +7722,12 @@
     "name": "taiga_wiki_attachments_list"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a wiki page with markdown content.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6710,6 +7766,12 @@
     "name": "taiga_wiki_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a wiki page. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6728,6 +7790,12 @@
     "name": "taiga_wiki_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a wiki page by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6746,6 +7814,12 @@
     "name": "taiga_wiki_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a wiki page by slug inside a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6769,6 +7843,12 @@
     "name": "taiga_wiki_get_by_slug"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Create a wiki link.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6804,6 +7884,12 @@
     "name": "taiga_wiki_links_create"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Delete a wiki link. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6822,6 +7908,12 @@
     "name": "taiga_wiki_links_delete"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "Get a wiki link by id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6840,6 +7932,12 @@
     "name": "taiga_wiki_links_get"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List wiki navigation links of a project.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6887,6 +7985,12 @@
     "name": "taiga_wiki_links_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a wiki link.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6924,6 +8028,12 @@
     "name": "taiga_wiki_links_update"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List wiki pages of a project with pagination.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6971,6 +8081,12 @@
     "name": "taiga_wiki_list"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Stop watching a wiki page.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6989,6 +8105,12 @@
     "name": "taiga_wiki_unwatch"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Partially update a wiki page. `version` must be current.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7026,6 +8148,12 @@
     "name": "taiga_wiki_update"
   },
   {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
     "description": "Watch a wiki page. notify_level: 1 = all, 2 = involved, 3 = none.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7052,6 +8180,12 @@
     "name": "taiga_wiki_watch"
   },
   {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
     "description": "List wiki page watchers.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",

@@ -18,7 +18,13 @@ use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filter
 impl TaigaServer {
     #[tool(
         name = "taiga_epics_list",
-        description = "List epics by project (id or slug) with filters and pagination."
+        description = "List epics by project (id or slug) with filters and pagination.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_list(
         &self,
@@ -48,7 +54,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_create",
-        description = "Create an epic in a project."
+        description = "Create an epic in a project.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_create(
         &self,
@@ -60,7 +72,16 @@ impl TaigaServer {
         response::finish(self.client().post("/epics", &body(&params)).await)
     }
 
-    #[tool(name = "taiga_epics_get", description = "Get an epic by id.")]
+    #[tool(
+        name = "taiga_epics_get",
+        description = "Get an epic by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn epics_get(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -71,7 +92,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_get_by_ref",
-        description = "Get an epic by reference number, scoped by project id or slug."
+        description = "Get an epic by reference number, scoped by project id or slug.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_get_by_ref(
         &self,
@@ -86,7 +113,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_update",
-        description = "Partially update an epic. `version` must be current."
+        description = "Partially update an epic. `version` must be current.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_update(
         &self,
@@ -107,7 +140,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_delete",
-        description = "Delete an epic. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete an epic. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_delete(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_destructive() {
@@ -121,7 +160,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_bulk_create",
-        description = "Create several epics from a newline-separated subject list."
+        description = "Create several epics from a newline-separated subject list.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_bulk_create(
         &self,
@@ -139,7 +184,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_filters_data",
-        description = "Get the filter options available for epics of a project."
+        description = "Get the filter options available for epics of a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_filters_data(
         &self,
@@ -152,7 +203,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_related_userstories_list",
-        description = "List the user stories related to an epic."
+        description = "List the user stories related to an epic.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_related_userstories_list(
         &self,
@@ -170,7 +227,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_related_userstories_add",
-        description = "Relate an existing user story to an epic."
+        description = "Relate an existing user story to an epic.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_related_userstories_add(
         &self,
@@ -192,7 +255,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_related_userstories_remove",
-        description = "Unlink a user story from an epic (reversible)."
+        description = "Unlink a user story from an epic (reversible).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_related_userstories_remove(
         &self,
@@ -214,7 +283,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_related_userstories_bulk_create",
-        description = "Create user stories from a newline-separated list and relate them to an epic."
+        description = "Create user stories from a newline-separated list and relate them to an epic.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_related_userstories_bulk_create(
         &self,
@@ -237,7 +312,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_epics_upvote", description = "Vote an epic.")]
+    #[tool(
+        name = "taiga_epics_upvote",
+        description = "Vote an epic.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn epics_upvote(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
@@ -252,7 +336,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_downvote",
-        description = "Remove your vote from an epic."
+        description = "Remove your vote from an epic.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_downvote(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
@@ -266,7 +356,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_epics_voters", description = "List epic voters.")]
+    #[tool(
+        name = "taiga_epics_voters",
+        description = "List epic voters.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn epics_voters(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -277,7 +376,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_watch",
-        description = "Watch an epic. notify_level: 1 = all, 2 = involved, 3 = none."
+        description = "Watch an epic. notify_level: 1 = all, 2 = involved, 3 = none.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_watch(&self, Parameters(params): Parameters<WatchParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
@@ -292,7 +397,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_epics_unwatch", description = "Stop watching an epic.")]
+    #[tool(
+        name = "taiga_epics_unwatch",
+        description = "Stop watching an epic.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
     pub async fn epics_unwatch(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
@@ -305,7 +419,16 @@ impl TaigaServer {
         )
     }
 
-    #[tool(name = "taiga_epics_watchers", description = "List epic watchers.")]
+    #[tool(
+        name = "taiga_epics_watchers",
+        description = "List epic watchers.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn epics_watchers(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -316,7 +439,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_attachments_list",
-        description = "List attachments of an epic."
+        description = "List attachments of an epic.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_attachments_list(
         &self,
@@ -339,7 +468,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_attachment_get",
-        description = "Get an epic attachment by id."
+        description = "Get an epic attachment by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn epics_attachment_get(
         &self,

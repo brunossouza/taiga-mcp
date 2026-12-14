@@ -16,7 +16,13 @@ use crate::tools::{body, fetch_list, update_body, with_filters};
 impl TaigaServer {
     #[tool(
         name = "taiga_webhooks_list",
-        description = "List webhooks, optionally filtered by project."
+        description = "List webhooks, optionally filtered by project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn webhooks_list(
         &self,
@@ -38,7 +44,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_webhooks_create",
-        description = "Create a project webhook."
+        description = "Create a project webhook.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn webhooks_create(
         &self,
@@ -50,7 +62,16 @@ impl TaigaServer {
         response::finish(self.client().post("/webhooks", &body(&params)).await)
     }
 
-    #[tool(name = "taiga_webhooks_get", description = "Get a webhook by id.")]
+    #[tool(
+        name = "taiga_webhooks_get",
+        description = "Get a webhook by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
+    )]
     pub async fn webhooks_get(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         response::finish(
             self.client()
@@ -61,7 +82,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_webhooks_update",
-        description = "Partially update a webhook."
+        description = "Partially update a webhook.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn webhooks_update(
         &self,
@@ -82,7 +109,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_webhooks_delete",
-        description = "Delete a webhook. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete a webhook. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn webhooks_delete(
         &self,
@@ -101,7 +134,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_webhooks_test",
-        description = "Send a test payload to a webhook."
+        description = "Send a test payload to a webhook.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn webhooks_test(&self, Parameters(params): Parameters<IdParams>) -> CallToolResult {
         if let Err(error) = self.policy().ensure_write() {
@@ -117,7 +156,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_webhooklogs_list",
-        description = "List webhook delivery logs, optionally filtered by webhook."
+        description = "List webhook delivery logs, optionally filtered by webhook.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn webhooklogs_list(
         &self,
@@ -139,7 +184,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_webhooklogs_get",
-        description = "Get a webhook delivery log by id."
+        description = "Get a webhook delivery log by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn webhooklogs_get(
         &self,
@@ -154,7 +205,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_webhooklogs_resend",
-        description = "Resend a failed webhook delivery."
+        description = "Resend a failed webhook delivery.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn webhooklogs_resend(
         &self,

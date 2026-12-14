@@ -1,7 +1,7 @@
 //! Golden snapshot of every tool signature.
 //!
 //! This is the contract that must stay stable: renaming a tool, changing a
-//! parameter or its description breaks the snapshot. Re-run with
+//! parameter, description or annotation breaks the snapshot. Re-run with
 //! `UPDATE_SNAPSHOTS=1 cargo test --test schema` to accept a deliberate change.
 
 use std::collections::BTreeMap;
@@ -36,6 +36,7 @@ fn tool_signatures_match_golden_snapshot() {
                 "name": tool.name,
                 "description": tool.description,
                 "input_schema": tool.input_schema,
+                "annotations": tool.annotations,
             })
         })
         .collect();

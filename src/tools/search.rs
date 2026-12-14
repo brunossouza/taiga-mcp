@@ -13,7 +13,13 @@ use crate::mcp::response;
 impl TaigaServer {
     #[tool(
         name = "taiga_search",
-        description = "Search across user stories, tasks, issues and wiki pages of a project."
+        description = "Search across user stories, tasks, issues and wiki pages of a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn search(&self, Parameters(params): Parameters<SearchParams>) -> CallToolResult {
         let mut query = Query::new();

@@ -88,6 +88,31 @@ fn every_tool_has_a_description_and_object_schema() {
 }
 
 #[test]
+fn representative_annotations_describe_effects_not_policy_guards() {
+    let server = TaigaServer::new(config(&[])).unwrap();
+    let router = server.tool_router();
+    for (name, read_only, destructive, idempotent) in [
+        ("taiga_projects_list", true, false, true),
+        ("taiga_projects_create", false, false, false),
+        ("taiga_projects_update", false, true, false),
+        ("taiga_history_comment_create", false, false, false),
+        ("taiga_history_comment_delete", false, true, false),
+        ("taiga_webhooks_test", false, true, false),
+        ("taiga_webhooklogs_resend", false, true, false),
+        ("taiga_project_export", false, false, false),
+        ("taiga_userstories_attachment_create", false, false, false),
+        ("taiga_userstories_attachment_delete", false, true, false),
+    ] {
+        let tool = router.get(name).expect("tool exists");
+        let hints = tool.annotations.as_ref().expect("tool annotations");
+        assert_eq!(hints.read_only_hint, Some(read_only), "{name}");
+        assert_eq!(hints.destructive_hint, Some(destructive), "{name}");
+        assert_eq!(hints.idempotent_hint, Some(idempotent), "{name}");
+        assert_eq!(hints.open_world_hint, Some(true), "{name}");
+    }
+}
+
+#[test]
 fn tool_names_are_unique() {
     let server = TaigaServer::new(config(&[])).unwrap();
     let tools = server.tool_router().list_all();

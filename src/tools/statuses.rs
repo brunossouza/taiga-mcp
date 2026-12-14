@@ -17,7 +17,13 @@ use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filter
 impl TaigaServer {
     #[tool(
         name = "taiga_statuses_list",
-        description = "List a taxonomy: user_story_status, task_status, issue_status, issue_type, priority, severity or points."
+        description = "List a taxonomy: user_story_status, task_status, issue_status, issue_type, priority, severity or points.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn statuses_list(
         &self,
@@ -39,7 +45,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_statuses_create",
-        description = "Create an entry in a taxonomy (statuses, types, priorities, severities, points)."
+        description = "Create an entry in a taxonomy (statuses, types, priorities, severities, points).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn statuses_create(
         &self,
@@ -65,7 +77,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_statuses_get",
-        description = "Get an entry from a taxonomy by id."
+        description = "Get an entry from a taxonomy by id.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn statuses_get(
         &self,
@@ -83,7 +101,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_statuses_update",
-        description = "Partially update an entry in a taxonomy."
+        description = "Partially update an entry in a taxonomy.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn statuses_update(
         &self,
@@ -111,7 +135,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_statuses_delete",
-        description = "Delete an entry from a taxonomy. Requires TAIGA_ENABLE_DESTRUCTIVE=true."
+        description = "Delete an entry from a taxonomy. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn statuses_delete(
         &self,
@@ -130,7 +160,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_statuses_bulk_update_order",
-        description = "Reorder taxonomy entries using [id, order] pairs."
+        description = "Reorder taxonomy entries using [id, order] pairs.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn statuses_bulk_update_order(
         &self,

@@ -13,7 +13,13 @@ use crate::tools::fetch_list;
 impl TaigaServer {
     #[tool(
         name = "taiga_timeline_user",
-        description = "Get the activity timeline of a user."
+        description = "Get the activity timeline of a user.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn timeline_user(
         &self,
@@ -33,7 +39,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_timeline_profile",
-        description = "Get the public profile timeline of a user."
+        description = "Get the public profile timeline of a user.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn timeline_profile(
         &self,
@@ -53,7 +65,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_timeline_project",
-        description = "Get the activity timeline of a project."
+        description = "Get the activity timeline of a project.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = true
+        )
     )]
     pub async fn timeline_project(
         &self,

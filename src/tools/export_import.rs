@@ -13,7 +13,13 @@ use crate::mcp::response;
 impl TaigaServer {
     #[tool(
         name = "taiga_project_export",
-        description = "Export a project. Returns the dump (sync) or an accepted export job (async)."
+        description = "Export a project. Returns the dump (sync) or an accepted export job (async).",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn project_export(
         &self,
@@ -28,7 +34,13 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_project_import",
-        description = "Import a project from a dump produced by taiga_project_export."
+        description = "Import a project from a dump produced by taiga_project_export.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
     )]
     pub async fn project_import(
         &self,
