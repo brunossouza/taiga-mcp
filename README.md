@@ -204,7 +204,9 @@ Convenções:
 - **Updates exigem `version`.** Chame `taiga_*_get`, envie o `version` retornado; em
   conflito (409) recarregue e repita.
 - **Paginação:** `page`, `page_size`, `all`. Respostas paginadas vêm como
-  `{"data": [...], "pagination": {...}}`.
+  `{"data": [...], "pagination": {...}}`; com `all=true` (ou quando o Taiga não
+  envia metadados de paginação) a resposta é um array JSON puro — normalize com
+  `Array.isArray(r) ? r : r.data` em scripts de Code Mode.
 - **Filtros:** campos tipados + `filters` para qualquer filtro do Taiga
   (`{"status__is_closed": false, "assigned_to": 12}`).
 - **Escrita:** bloqueada com `TAIGA_READ_ONLY=true`; deletes exigem

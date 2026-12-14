@@ -165,6 +165,30 @@ async fn resolves_user_story_ref() {
 }
 
 #[tokio::test]
+async fn resolver_404_explains_entity_mismatch() {
+    let (mock, server) = fixture().await;
+    Mock::given(method("GET"))
+        .and(path("/api/v1/resolver"))
+        .and(query_param("project", "demo"))
+        .and(query_param("us", "3215"))
+        .respond_with(ResponseTemplate::new(404).set_body_json(json!({"_error_message": ""})))
+        .mount(&mock)
+        .await;
+
+    let result = server
+        .resolver_userstory(Parameters(ResolverProjectRefParams {
+            project: "demo".to_string(),
+            r#ref: 3215,
+        }))
+        .await;
+    assert_eq!(result.is_error, Some(true));
+    let message = text(&result);
+    assert!(message.contains("user story"), "{message}");
+    assert!(message.contains("taiga_resolver_task"), "{message}");
+    assert!(message.contains("taiga_tasks_get_by_ref"), "{message}");
+}
+
+#[tokio::test]
 async fn searches_project() {
     let (mock, server) = fixture().await;
     Mock::given(method("GET"))

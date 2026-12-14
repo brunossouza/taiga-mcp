@@ -20,9 +20,14 @@ pub fn message(text: impl Into<String>) -> CallToolResult {
     CallToolResult::success(vec![ContentBlock::text(text.into())])
 }
 
+/// Tool-level error with a custom message, rendered by the MCP client.
+pub fn error_message(text: impl Into<String>) -> CallToolResult {
+    CallToolResult::error(vec![ContentBlock::text(text.into())])
+}
+
 /// Tool-level error, rendered by the MCP client.
 pub fn error(error: &TaigaError) -> CallToolResult {
-    CallToolResult::error(vec![ContentBlock::text(error.to_string())])
+    error_message(error.to_string())
 }
 
 /// Converts a single-object API response into a tool result.

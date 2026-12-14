@@ -797,21 +797,21 @@ pub struct CustomAttributeValuesUpdateParams {
 
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
 pub struct ResolverProjectParams {
-    /// Project slug.
+    /// Project slug (not the numeric project id).
     pub project: String,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
 pub struct ResolverProjectRefParams {
-    /// Project slug.
+    /// Project slug (not the numeric project id).
     pub project: String,
-    /// Reference number inside the project.
+    /// Reference number inside the project for the entity type handled by this resolver.
     pub r#ref: i64,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
 pub struct ResolverProjectSlugParams {
-    /// Project slug.
+    /// Project slug (not the numeric project id).
     pub project: String,
     /// Slug of the milestone or wiki page.
     pub slug: String,
@@ -821,9 +821,9 @@ pub struct ResolverProjectSlugParams {
 
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
 pub struct SearchParams {
-    /// Project id.
+    /// Project id (numeric).
     pub project: i64,
-    /// Text to search for.
+    /// Search term; this parameter is named `text`.
     pub text: String,
 }
 
