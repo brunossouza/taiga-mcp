@@ -80,6 +80,40 @@ async fn userstories_update_sends_only_provided_fields() {
 }
 
 #[tokio::test]
+async fn userstories_update_sends_points_by_role() {
+    let (mock, server) = fixture().await;
+    Mock::given(method("PATCH"))
+        .and(path("/api/v1/userstories/9"))
+        .and(body_json(json!({"version": 1, "points": {"1": 4}})))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({"id": 9, "version": 2})))
+        .mount(&mock)
+        .await;
+
+    let result = server
+        .userstories_update(Parameters(UserStoryUpdateParams {
+            id: 9,
+            version: 1,
+            subject: None,
+            description: None,
+            status: None,
+            assigned_to: None,
+            milestone: None,
+            tags: None,
+            points: Some(BTreeMap::from([("1".to_string(), 4)])),
+            is_blocked: None,
+            blocked_note: None,
+            client_requirement: None,
+            team_requirement: None,
+            external_reference: None,
+            sprint_order: None,
+            backlog_order: None,
+            kanban_order: None,
+        }))
+        .await;
+    assert_ne!(result.is_error, Some(true), "{}", text(&result));
+}
+
+#[tokio::test]
 async fn tasks_update_preserves_explicit_values() {
     let (mock, server) = fixture().await;
     Mock::given(method("PATCH"))

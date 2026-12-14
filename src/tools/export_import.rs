@@ -1,10 +1,12 @@
 //! Project export and import.
 
+use reqwest::multipart::{Form, Part};
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::CallToolResult;
 use rmcp::{tool, tool_router};
 
 use crate::client::Query;
+use crate::error::TaigaError;
 use crate::mcp::TaigaServer;
 use crate::mcp::params::{ExportParams, ImportParams};
 use crate::mcp::response;
@@ -49,9 +51,29 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
+        let bytes = match serde_json::to_vec(&params.dump) {
+            Ok(bytes) => bytes,
+            Err(error) => {
+                return response::error(&TaigaError::Upload(format!(
+                    "invalid project dump: {error}"
+                )));
+            }
+        };
+        let part = match Part::bytes(bytes)
+            .file_name("dump.json")
+            .mime_str("application/json")
+        {
+            Ok(part) => part,
+            Err(error) => {
+                return response::error(&TaigaError::Upload(format!(
+                    "invalid dump upload: {error}"
+                )));
+            }
+        };
+        let form = Form::new().part("dump", part);
         response::finish(
             self.client()
-                .post("/importer/load_dump", &params.dump)
+                .post_multipart("/importer/load_dump", form)
                 .await,
         )
     }

@@ -277,6 +277,17 @@ pub(crate) fn update_body(mut value: Value) -> Value {
     value
 }
 
+/// Builds a POST body, dropping fields that were not provided. Taiga rejects
+/// explicit `null` for several creation fields (for example `watchers` raises
+/// a server error and `us_order`/`taskboard_order` fail validation), so
+/// optional parameters must be omitted instead of serialized as `null`.
+pub(crate) fn create_body(mut value: Value) -> Value {
+    if let Value::Object(map) = &mut value {
+        map.retain(|_, field| !field.is_null());
+    }
+    value
+}
+
 pub(crate) fn with_filters(query: Query, filters: &Option<Filters>) -> Query {
     let mut query = query;
     if let Some(filters) = filters {
@@ -314,7 +325,31 @@ pub(crate) async fn fetch_list(
 mod tests {
     use serde_json::json;
 
-    use super::update_body;
+    use super::{create_body, update_body};
+
+    #[test]
+    fn create_body_drops_only_top_level_nulls() {
+        let body = create_body(json!({
+            "id": 7,
+            "project": 1,
+            "subject": "x",
+            "watchers": null,
+            "is_blocked": false,
+            "points": {"1": null, "2": 3.0},
+            "tags": []
+        }));
+        assert_eq!(
+            body,
+            json!({
+                "id": 7,
+                "project": 1,
+                "subject": "x",
+                "is_blocked": false,
+                "points": {"1": null, "2": 3.0},
+                "tags": []
+            })
+        );
+    }
 
     #[test]
     fn update_body_drops_id_and_top_level_nulls() {

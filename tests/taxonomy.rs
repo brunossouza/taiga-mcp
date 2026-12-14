@@ -10,8 +10,8 @@ use taiga_mcp::TaigaServer;
 use taiga_mcp::config::Config;
 use taiga_mcp::mcp::params::{
     CustomAttributeEntity, CustomAttributeValuesUpdateParams, ResolverProjectRefParams,
-    SearchParams, TaxonomyBulkOrderParams, TaxonomyCreateParams, TaxonomyListParams,
-    TaxonomyResource, TimelineParams,
+    SearchParams, TaxonomyBulkOrderParams, TaxonomyCreateParams, TaxonomyDeleteParams,
+    TaxonomyListParams, TaxonomyResource, TimelineParams,
 };
 
 fn config(base_url: &str) -> Config {
@@ -208,11 +208,49 @@ async fn reads_project_timeline() {
 async fn taxonomy_delete_requires_destructive_opt_in() {
     let (_mock, server) = fixture().await;
     let result = server
-        .statuses_delete(Parameters(taiga_mcp::mcp::params::TaxonomyByIdParams {
+        .statuses_delete(Parameters(TaxonomyDeleteParams {
             resource: TaxonomyResource::Priority,
             id: 2,
+            move_to: Some(1),
         }))
         .await;
     assert_eq!(result.is_error, Some(true));
     assert!(text(&result).contains("TAIGA_ENABLE_DESTRUCTIVE"));
+}
+
+#[tokio::test]
+async fn taxonomy_delete_sends_move_to_query() {
+    let mock = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/api/v1/auth"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
+            "auth_token": "token",
+            "refresh": "refresh"
+        })))
+        .mount(&mock)
+        .await;
+    let map = BTreeMap::from([
+        ("TAIGA_URL".to_string(), mock.uri()),
+        ("TAIGA_USERNAME".to_string(), "user".to_string()),
+        ("TAIGA_PASSWORD".to_string(), "secret".to_string()),
+        ("TAIGA_ENABLE_DESTRUCTIVE".to_string(), "true".to_string()),
+    ]);
+    let server = TaigaServer::new(Config::from_map(&map).expect("valid config")).expect("server");
+
+    Mock::given(method("DELETE"))
+        .and(path("/api/v1/priorities/2"))
+        .and(query_param("moveTo", "1"))
+        .respond_with(ResponseTemplate::new(204))
+        .mount(&mock)
+        .await;
+
+    let result = server
+        .statuses_delete(Parameters(TaxonomyDeleteParams {
+            resource: TaxonomyResource::Priority,
+            id: 2,
+            move_to: Some(1),
+        }))
+        .await;
+    assert_ne!(result.is_error, Some(true), "{}", text(&result));
+    assert!(text(&result).contains("deleted"));
 }

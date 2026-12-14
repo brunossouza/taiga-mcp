@@ -12,7 +12,7 @@ use crate::mcp::params::{
     WatchParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filters};
+use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body, with_filters};
 
 #[tool_router(router = projects_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -67,7 +67,11 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(self.client().post("/projects", &body(&params)).await)
+        response::finish(
+            self.client()
+                .post("/projects", &create_body(body(&params)))
+                .await,
+        )
     }
 
     #[tool(

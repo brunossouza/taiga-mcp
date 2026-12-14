@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::CallToolResult;
 use serde_json::json;
-use wiremock::matchers::{method, path, query_param};
+use wiremock::matchers::{body_json, method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
 use taiga_mcp::TaigaServer;
@@ -133,6 +133,7 @@ async fn relates_user_story_to_epic() {
     let (mock, server) = fixture().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/epics/15/related_userstories"))
+        .and(body_json(json!({"epic": 15, "user_story": 2})))
         .respond_with(ResponseTemplate::new(201).set_body_json(json!({"id": 3, "user_story": 2})))
         .mount(&mock)
         .await;
