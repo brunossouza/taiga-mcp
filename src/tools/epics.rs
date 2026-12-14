@@ -96,7 +96,7 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_epics_get_by_ref",
-        description = "Get an epic by reference number, scoped by project id or slug.",
+        description = "Get an epic by project id and reference number. Prefer this over `taiga_resolver_epic` plus `taiga_epics_get`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,

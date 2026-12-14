@@ -855,7 +855,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Get an epic by reference number, scoped by project id or slug.",
+    "description": "Get an epic by project id and reference number. Prefer this over `taiga_resolver_epic` plus `taiga_epics_get`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -2096,7 +2096,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Get an issue by project id and reference number.",
+    "description": "Get an issue by project id and reference number. Prefer this over `taiga_resolver_issue` plus `taiga_issues_get`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -3834,16 +3834,16 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve an epic reference number to its id.",
+    "description": "Resolve an epic reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the epic id is the `epic` field. Prefer `taiga_epics_get_by_ref` when you need the epic itself.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "project": {
-          "description": "Project slug.",
+          "description": "Project slug (not the numeric project id).",
           "type": "string"
         },
         "ref": {
-          "description": "Reference number inside the project.",
+          "description": "Reference number inside the project for the entity type handled by this resolver.",
           "format": "int64",
           "type": "integer"
         }
@@ -3863,16 +3863,16 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve an issue reference number to its id.",
+    "description": "Resolve an issue reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the issue id is the `issue` field. Prefer `taiga_issues_get_by_ref` when you need the issue itself.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "project": {
-          "description": "Project slug.",
+          "description": "Project slug (not the numeric project id).",
           "type": "string"
         },
         "ref": {
-          "description": "Reference number inside the project.",
+          "description": "Reference number inside the project for the entity type handled by this resolver.",
           "format": "int64",
           "type": "integer"
         }
@@ -3892,12 +3892,12 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve a milestone slug to its id.",
+    "description": "Resolve a milestone slug to its id using the project slug. Returns Taiga's resolver object containing the resolved milestone id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "project": {
-          "description": "Project slug.",
+          "description": "Project slug (not the numeric project id).",
           "type": "string"
         },
         "slug": {
@@ -3920,12 +3920,12 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve a project slug to its id.",
+    "description": "Resolve a project slug to its numeric id. `project` must be the slug, not the numeric id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "project": {
-          "description": "Project slug.",
+          "description": "Project slug (not the numeric project id).",
           "type": "string"
         }
       },
@@ -3943,16 +3943,16 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve a task reference number to its id.",
+    "description": "Resolve a task reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the task id is the `task` field. Prefer `taiga_tasks_get_by_ref` when you need the task itself. User story references use `taiga_resolver_userstory` or `taiga_userstories_get_by_ref`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "project": {
-          "description": "Project slug.",
+          "description": "Project slug (not the numeric project id).",
           "type": "string"
         },
         "ref": {
-          "description": "Reference number inside the project.",
+          "description": "Reference number inside the project for the entity type handled by this resolver.",
           "format": "int64",
           "type": "integer"
         }
@@ -3972,16 +3972,16 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve a user story reference number to its id.",
+    "description": "Resolve a user story reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the user story id is the `us` field. Prefer `taiga_userstories_get_by_ref` when you need the story itself. Task references use `taiga_resolver_task` or `taiga_tasks_get_by_ref`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "project": {
-          "description": "Project slug.",
+          "description": "Project slug (not the numeric project id).",
           "type": "string"
         },
         "ref": {
-          "description": "Reference number inside the project.",
+          "description": "Reference number inside the project for the entity type handled by this resolver.",
           "format": "int64",
           "type": "integer"
         }
@@ -4001,12 +4001,12 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve a wiki page slug to its id.",
+    "description": "Resolve a wiki page slug to its id using the project slug. Returns Taiga's resolver object containing the resolved wiki page id.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "project": {
-          "description": "Project slug.",
+          "description": "Project slug (not the numeric project id).",
           "type": "string"
         },
         "slug": {
@@ -4235,17 +4235,17 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Search across user stories, tasks, issues and wiki pages of a project.",
+    "description": "Search across user stories, tasks, issues and wiki pages of a project. `project` is the numeric project id and the search term goes in `text`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "project": {
-          "description": "Project id.",
+          "description": "Project id (numeric).",
           "format": "int64",
           "type": "integer"
         },
         "text": {
-          "description": "Text to search for.",
+          "description": "Search term; this parameter is named `text`.",
           "type": "string"
         }
       },
@@ -5297,7 +5297,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Get a task by project id and reference number.",
+    "description": "Get a task by project id and reference number. Prefer this over `taiga_resolver_task` plus `taiga_tasks_get`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -6803,7 +6803,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Get a user story by project id and reference number.",
+    "description": "Get a user story by project id and reference number. Prefer this over `taiga_resolver_userstory` plus `taiga_userstories_get`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {

@@ -113,7 +113,7 @@ impl TaigaServer {
 
     #[tool(
         name = "taiga_userstories_get_by_ref",
-        description = "Get a user story by project id and reference number.",
+        description = "Get a user story by project id and reference number. Prefer this over `taiga_resolver_userstory` plus `taiga_userstories_get`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
