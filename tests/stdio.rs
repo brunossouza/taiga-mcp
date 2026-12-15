@@ -90,12 +90,8 @@ async fn stdio_handshake_and_tools_list() {
     };
 
     assert_eq!(tools.len(), 189);
-    assert!(
-        tools
-            .iter()
-            .any(|tool| tool["name"] == "taiga_projects_list")
-    );
-    assert!(tools.iter().any(|tool| tool["name"] == "taiga_search"));
+    assert!(tools.iter().any(|tool| tool["name"] == "projects_list"));
+    assert!(tools.iter().any(|tool| tool["name"] == "search"));
     for tool in &tools {
         for hint in [
             "readOnlyHint",
@@ -118,7 +114,7 @@ async fn stdio_handshake_and_tools_list() {
             "id": 3,
             "method": "tools/call",
             "params": {
-                "name": "taiga_projects_list",
+                "name": "projects_list",
                 "arguments": {}
             }
         }),

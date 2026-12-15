@@ -12,7 +12,7 @@ use crate::tools::{body, create_body, fetch_list, update_body, with_filters};
 #[tool_router(router = roles_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_roles_list",
+        name = "roles_list",
         description = "List project roles, optionally filtered by project.",
         annotations(
             read_only_hint = true,
@@ -40,7 +40,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_roles_create",
+        name = "roles_create",
         description = "Create a project role with permissions and order.",
         annotations(
             read_only_hint = false,
@@ -64,7 +64,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_roles_get",
+        name = "roles_get",
         description = "Get a role by id.",
         annotations(
             read_only_hint = true,
@@ -82,7 +82,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_roles_update",
+        name = "roles_update",
         description = "Partially update a role.",
         annotations(
             read_only_hint = false,
@@ -109,7 +109,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_roles_delete",
+        name = "roles_delete",
         description = "Delete a role. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,

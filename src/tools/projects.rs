@@ -17,7 +17,7 @@ use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body
 #[tool_router(router = projects_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_projects_list",
+        name = "projects_list",
         description = "List Taiga projects with optional filters and pagination.",
         annotations(
             read_only_hint = true,
@@ -51,7 +51,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_create",
+        name = "projects_create",
         description = "Create a Taiga project. Requires at least a name.",
         annotations(
             read_only_hint = false,
@@ -75,7 +75,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_get",
+        name = "projects_get",
         description = "Get a project by id.",
         annotations(
             read_only_hint = true,
@@ -93,7 +93,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_get_by_slug",
+        name = "projects_get_by_slug",
         description = "Get a project by its slug.",
         annotations(
             read_only_hint = true,
@@ -112,7 +112,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_update",
+        name = "projects_update",
         description = "Partially update a project. `version` must be the current project version.",
         annotations(
             read_only_hint = false,
@@ -139,7 +139,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_delete",
+        name = "projects_delete",
         description = "Delete a project permanently. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -164,7 +164,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_stats",
+        name = "projects_stats",
         description = "Get project statistics.",
         annotations(
             read_only_hint = true,
@@ -182,7 +182,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_member_stats",
+        name = "projects_member_stats",
         description = "Get per-member statistics for a project.",
         annotations(
             read_only_hint = true,
@@ -206,7 +206,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_issues_stats",
+        name = "projects_issues_stats",
         description = "Get issue statistics for a project.",
         annotations(
             read_only_hint = true,
@@ -230,7 +230,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_create_tag",
+        name = "projects_create_tag",
         description = "Create a tag in a project.",
         annotations(
             read_only_hint = false,
@@ -258,7 +258,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_edit_tag",
+        name = "projects_edit_tag",
         description = "Edit a project tag.",
         annotations(
             read_only_hint = false,
@@ -287,7 +287,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_delete_tag",
+        name = "projects_delete_tag",
         description = "Delete a project tag.",
         annotations(
             read_only_hint = false,
@@ -312,7 +312,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_like",
+        name = "projects_like",
         description = "Like a project.",
         annotations(
             read_only_hint = false,
@@ -334,7 +334,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_unlike",
+        name = "projects_unlike",
         description = "Remove your like from a project.",
         annotations(
             read_only_hint = false,
@@ -359,7 +359,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_fans",
+        name = "projects_fans",
         description = "List project fans.",
         annotations(
             read_only_hint = true,
@@ -377,7 +377,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_watch",
+        name = "projects_watch",
         description = "Watch a project. notify_level: 1 = all, 2 = involved, 3 = none.",
         annotations(
             read_only_hint = false,
@@ -403,7 +403,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_unwatch",
+        name = "projects_unwatch",
         description = "Stop watching a project.",
         annotations(
             read_only_hint = false,
@@ -428,7 +428,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_projects_watchers",
+        name = "projects_watchers",
         description = "List project watchers.",
         annotations(
             read_only_hint = true,

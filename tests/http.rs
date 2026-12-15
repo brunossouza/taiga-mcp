@@ -115,7 +115,7 @@ async fn serves_mcp_over_streamable_http() {
     assert!(list.status().is_success());
     let text = list.text().await.unwrap();
     assert!(
-        text.contains("taiga_projects_list"),
+        text.contains("projects_list"),
         "tools/list did not include the project tools: {text}"
     );
 

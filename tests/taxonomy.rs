@@ -184,8 +184,8 @@ async fn resolver_404_explains_entity_mismatch() {
     assert_eq!(result.is_error, Some(true));
     let message = text(&result);
     assert!(message.contains("user story"), "{message}");
-    assert!(message.contains("taiga_resolver_task"), "{message}");
-    assert!(message.contains("taiga_tasks_get_by_ref"), "{message}");
+    assert!(message.contains("resolver_task"), "{message}");
+    assert!(message.contains("tasks_get_by_ref"), "{message}");
 }
 
 #[tokio::test]

@@ -63,7 +63,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_custom_attributes_create"
+    "name": "custom_attributes_create"
   },
   {
     "annotations": {
@@ -104,7 +104,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_custom_attributes_delete"
+    "name": "custom_attributes_delete"
   },
   {
     "annotations": {
@@ -145,7 +145,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_custom_attributes_get"
+    "name": "custom_attributes_get"
   },
   {
     "annotations": {
@@ -217,7 +217,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_custom_attributes_list"
+    "name": "custom_attributes_list"
   },
   {
     "annotations": {
@@ -283,7 +283,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_custom_attributes_update"
+    "name": "custom_attributes_update"
   },
   {
     "annotations": {
@@ -324,7 +324,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_custom_attributes_values_get"
+    "name": "custom_attributes_values_get"
   },
   {
     "annotations": {
@@ -385,7 +385,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_custom_attributes_values_update"
+    "name": "custom_attributes_values_update"
   },
   {
     "annotations": {
@@ -464,7 +464,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_attachment_create"
+    "name": "epics_attachment_create"
   },
   {
     "annotations": {
@@ -488,7 +488,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_attachment_delete"
+    "name": "epics_attachment_delete"
   },
   {
     "annotations": {
@@ -512,7 +512,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_attachment_get"
+    "name": "epics_attachment_get"
   },
   {
     "annotations": {
@@ -550,7 +550,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_attachment_update"
+    "name": "epics_attachment_update"
   },
   {
     "annotations": {
@@ -602,7 +602,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_attachments_list"
+    "name": "epics_attachments_list"
   },
   {
     "annotations": {
@@ -638,7 +638,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_bulk_create"
+    "name": "epics_bulk_create"
   },
   {
     "annotations": {
@@ -750,7 +750,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_create"
+    "name": "epics_create"
   },
   {
     "annotations": {
@@ -774,7 +774,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_delete"
+    "name": "epics_delete"
   },
   {
     "annotations": {
@@ -798,7 +798,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_downvote"
+    "name": "epics_downvote"
   },
   {
     "annotations": {
@@ -822,7 +822,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_filters_data"
+    "name": "epics_filters_data"
   },
   {
     "annotations": {
@@ -846,7 +846,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_get"
+    "name": "epics_get"
   },
   {
     "annotations": {
@@ -855,7 +855,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Get an epic by project id and reference number. Prefer this over `taiga_resolver_epic` plus `taiga_epics_get`.",
+    "description": "Get an epic by project id and reference number. Prefer this over `resolver_epic` plus `epics_get`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -876,7 +876,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_get_by_ref"
+    "name": "epics_get_by_ref"
   },
   {
     "annotations": {
@@ -963,7 +963,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_epics_list"
+    "name": "epics_list"
   },
   {
     "annotations": {
@@ -993,7 +993,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_related_userstories_add"
+    "name": "epics_related_userstories_add"
   },
   {
     "annotations": {
@@ -1028,7 +1028,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_related_userstories_bulk_create"
+    "name": "epics_related_userstories_bulk_create"
   },
   {
     "annotations": {
@@ -1052,7 +1052,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_related_userstories_list"
+    "name": "epics_related_userstories_list"
   },
   {
     "annotations": {
@@ -1082,7 +1082,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_related_userstories_remove"
+    "name": "epics_related_userstories_remove"
   },
   {
     "annotations": {
@@ -1106,7 +1106,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_unwatch"
+    "name": "epics_unwatch"
   },
   {
     "annotations": {
@@ -1215,7 +1215,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_update"
+    "name": "epics_update"
   },
   {
     "annotations": {
@@ -1239,7 +1239,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_upvote"
+    "name": "epics_upvote"
   },
   {
     "annotations": {
@@ -1263,7 +1263,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_voters"
+    "name": "epics_voters"
   },
   {
     "annotations": {
@@ -1295,7 +1295,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_watch"
+    "name": "epics_watch"
   },
   {
     "annotations": {
@@ -1319,7 +1319,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_epics_watchers"
+    "name": "epics_watchers"
   },
   {
     "annotations": {
@@ -1372,7 +1372,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_history_comment_create"
+    "name": "history_comment_create"
   },
   {
     "annotations": {
@@ -1418,7 +1418,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_history_comment_delete"
+    "name": "history_comment_delete"
   },
   {
     "annotations": {
@@ -1469,7 +1469,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_history_comment_edit"
+    "name": "history_comment_edit"
   },
   {
     "annotations": {
@@ -1515,7 +1515,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_history_comment_undelete"
+    "name": "history_comment_undelete"
   },
   {
     "annotations": {
@@ -1561,7 +1561,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_history_comment_versions"
+    "name": "history_comment_versions"
   },
   {
     "annotations": {
@@ -1602,7 +1602,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_history_get"
+    "name": "history_get"
   },
   {
     "annotations": {
@@ -1681,7 +1681,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_attachment_create"
+    "name": "issues_attachment_create"
   },
   {
     "annotations": {
@@ -1705,7 +1705,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_attachment_delete"
+    "name": "issues_attachment_delete"
   },
   {
     "annotations": {
@@ -1729,7 +1729,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_attachment_get"
+    "name": "issues_attachment_get"
   },
   {
     "annotations": {
@@ -1767,7 +1767,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_attachment_update"
+    "name": "issues_attachment_update"
   },
   {
     "annotations": {
@@ -1819,7 +1819,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_attachments_list"
+    "name": "issues_attachments_list"
   },
   {
     "annotations": {
@@ -1876,7 +1876,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_bulk_create"
+    "name": "issues_bulk_create"
   },
   {
     "annotations": {
@@ -1991,7 +1991,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_create"
+    "name": "issues_create"
   },
   {
     "annotations": {
@@ -2015,7 +2015,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_delete"
+    "name": "issues_delete"
   },
   {
     "annotations": {
@@ -2039,7 +2039,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_downvote"
+    "name": "issues_downvote"
   },
   {
     "annotations": {
@@ -2063,7 +2063,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_filters_data"
+    "name": "issues_filters_data"
   },
   {
     "annotations": {
@@ -2087,7 +2087,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_get"
+    "name": "issues_get"
   },
   {
     "annotations": {
@@ -2096,7 +2096,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Get an issue by project id and reference number. Prefer this over `taiga_resolver_issue` plus `taiga_issues_get`.",
+    "description": "Get an issue by project id and reference number. Prefer this over `resolver_issue` plus `issues_get`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -2117,7 +2117,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_get_by_ref"
+    "name": "issues_get_by_ref"
   },
   {
     "annotations": {
@@ -2284,7 +2284,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_list"
+    "name": "issues_list"
   },
   {
     "annotations": {
@@ -2308,7 +2308,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_unwatch"
+    "name": "issues_unwatch"
   },
   {
     "annotations": {
@@ -2420,7 +2420,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_update"
+    "name": "issues_update"
   },
   {
     "annotations": {
@@ -2444,7 +2444,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_upvote"
+    "name": "issues_upvote"
   },
   {
     "annotations": {
@@ -2468,7 +2468,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_voters"
+    "name": "issues_voters"
   },
   {
     "annotations": {
@@ -2500,7 +2500,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_watch"
+    "name": "issues_watch"
   },
   {
     "annotations": {
@@ -2524,7 +2524,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_issues_watchers"
+    "name": "issues_watchers"
   },
   {
     "annotations": {
@@ -2576,7 +2576,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_memberships_bulk_create"
+    "name": "memberships_bulk_create"
   },
   {
     "annotations": {
@@ -2611,7 +2611,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_memberships_create"
+    "name": "memberships_create"
   },
   {
     "annotations": {
@@ -2635,7 +2635,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_memberships_delete"
+    "name": "memberships_delete"
   },
   {
     "annotations": {
@@ -2659,7 +2659,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_memberships_get"
+    "name": "memberships_get"
   },
   {
     "annotations": {
@@ -2720,7 +2720,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_memberships_list"
+    "name": "memberships_list"
   },
   {
     "annotations": {
@@ -2750,7 +2750,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_memberships_update"
+    "name": "memberships_update"
   },
   {
     "annotations": {
@@ -2820,7 +2820,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_milestones_create"
+    "name": "milestones_create"
   },
   {
     "annotations": {
@@ -2844,7 +2844,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_milestones_delete"
+    "name": "milestones_delete"
   },
   {
     "annotations": {
@@ -2868,7 +2868,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_milestones_get"
+    "name": "milestones_get"
   },
   {
     "annotations": {
@@ -2934,7 +2934,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_milestones_list"
+    "name": "milestones_list"
   },
   {
     "annotations": {
@@ -2958,7 +2958,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_milestones_stats"
+    "name": "milestones_stats"
   },
   {
     "annotations": {
@@ -2982,7 +2982,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_milestones_unwatch"
+    "name": "milestones_unwatch"
   },
   {
     "annotations": {
@@ -3052,7 +3052,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_milestones_update"
+    "name": "milestones_update"
   },
   {
     "annotations": {
@@ -3084,7 +3084,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_milestones_watch"
+    "name": "milestones_watch"
   },
   {
     "annotations": {
@@ -3108,7 +3108,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_milestones_watchers"
+    "name": "milestones_watchers"
   },
   {
     "annotations": {
@@ -3132,7 +3132,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_project_export"
+    "name": "project_export"
   },
   {
     "annotations": {
@@ -3141,12 +3141,12 @@
       "openWorldHint": true,
       "readOnlyHint": false
     },
-    "description": "Import a project from a dump produced by taiga_project_export.",
+    "description": "Import a project from a dump produced by project_export.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "dump": {
-          "description": "Project dump, as returned by `taiga_project_export`."
+          "description": "Project dump, as returned by `project_export`."
         }
       },
       "required": [
@@ -3154,7 +3154,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_project_import"
+    "name": "project_import"
   },
   {
     "annotations": {
@@ -3249,7 +3249,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_create"
+    "name": "projects_create"
   },
   {
     "annotations": {
@@ -3285,7 +3285,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_create_tag"
+    "name": "projects_create_tag"
   },
   {
     "annotations": {
@@ -3309,7 +3309,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_delete"
+    "name": "projects_delete"
   },
   {
     "annotations": {
@@ -3338,7 +3338,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_delete_tag"
+    "name": "projects_delete_tag"
   },
   {
     "annotations": {
@@ -3381,7 +3381,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_edit_tag"
+    "name": "projects_edit_tag"
   },
   {
     "annotations": {
@@ -3405,7 +3405,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_fans"
+    "name": "projects_fans"
   },
   {
     "annotations": {
@@ -3429,7 +3429,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_get"
+    "name": "projects_get"
   },
   {
     "annotations": {
@@ -3452,7 +3452,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_get_by_slug"
+    "name": "projects_get_by_slug"
   },
   {
     "annotations": {
@@ -3476,7 +3476,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_issues_stats"
+    "name": "projects_issues_stats"
   },
   {
     "annotations": {
@@ -3500,7 +3500,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_like"
+    "name": "projects_like"
   },
   {
     "annotations": {
@@ -3588,7 +3588,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_projects_list"
+    "name": "projects_list"
   },
   {
     "annotations": {
@@ -3612,7 +3612,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_member_stats"
+    "name": "projects_member_stats"
   },
   {
     "annotations": {
@@ -3636,7 +3636,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_stats"
+    "name": "projects_stats"
   },
   {
     "annotations": {
@@ -3660,7 +3660,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_unlike"
+    "name": "projects_unlike"
   },
   {
     "annotations": {
@@ -3684,7 +3684,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_unwatch"
+    "name": "projects_unwatch"
   },
   {
     "annotations": {
@@ -3769,7 +3769,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_update"
+    "name": "projects_update"
   },
   {
     "annotations": {
@@ -3801,7 +3801,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_watch"
+    "name": "projects_watch"
   },
   {
     "annotations": {
@@ -3825,7 +3825,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_projects_watchers"
+    "name": "projects_watchers"
   },
   {
     "annotations": {
@@ -3834,7 +3834,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve an epic reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the epic id is the `epic` field. Prefer `taiga_epics_get_by_ref` when you need the epic itself.",
+    "description": "Resolve an epic reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the epic id is the `epic` field. Prefer `epics_get_by_ref` when you need the epic itself.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -3854,7 +3854,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_resolver_epic"
+    "name": "resolver_epic"
   },
   {
     "annotations": {
@@ -3863,7 +3863,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve an issue reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the issue id is the `issue` field. Prefer `taiga_issues_get_by_ref` when you need the issue itself.",
+    "description": "Resolve an issue reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the issue id is the `issue` field. Prefer `issues_get_by_ref` when you need the issue itself.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -3883,7 +3883,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_resolver_issue"
+    "name": "resolver_issue"
   },
   {
     "annotations": {
@@ -3911,7 +3911,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_resolver_milestone"
+    "name": "resolver_milestone"
   },
   {
     "annotations": {
@@ -3934,7 +3934,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_resolver_project"
+    "name": "resolver_project"
   },
   {
     "annotations": {
@@ -3943,7 +3943,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve a task reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the task id is the `task` field. Prefer `taiga_tasks_get_by_ref` when you need the task itself. User story references use `taiga_resolver_userstory` or `taiga_userstories_get_by_ref`.",
+    "description": "Resolve a task reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the task id is the `task` field. Prefer `tasks_get_by_ref` when you need the task itself. User story references use `resolver_userstory` or `userstories_get_by_ref`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -3963,7 +3963,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_resolver_task"
+    "name": "resolver_task"
   },
   {
     "annotations": {
@@ -3972,7 +3972,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Resolve a user story reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the user story id is the `us` field. Prefer `taiga_userstories_get_by_ref` when you need the story itself. Task references use `taiga_resolver_task` or `taiga_tasks_get_by_ref`.",
+    "description": "Resolve a user story reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the user story id is the `us` field. Prefer `userstories_get_by_ref` when you need the story itself. Task references use `resolver_task` or `tasks_get_by_ref`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -3992,7 +3992,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_resolver_userstory"
+    "name": "resolver_userstory"
   },
   {
     "annotations": {
@@ -4020,7 +4020,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_resolver_wiki"
+    "name": "resolver_wiki"
   },
   {
     "annotations": {
@@ -4073,7 +4073,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_roles_create"
+    "name": "roles_create"
   },
   {
     "annotations": {
@@ -4097,7 +4097,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_roles_delete"
+    "name": "roles_delete"
   },
   {
     "annotations": {
@@ -4121,7 +4121,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_roles_get"
+    "name": "roles_get"
   },
   {
     "annotations": {
@@ -4174,7 +4174,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_roles_list"
+    "name": "roles_list"
   },
   {
     "annotations": {
@@ -4226,7 +4226,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_roles_update"
+    "name": "roles_update"
   },
   {
     "annotations": {
@@ -4255,7 +4255,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_search"
+    "name": "search"
   },
   {
     "annotations": {
@@ -4340,7 +4340,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_statuses_bulk_update_order"
+    "name": "statuses_bulk_update_order"
   },
   {
     "annotations": {
@@ -4444,7 +4444,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_statuses_create"
+    "name": "statuses_create"
   },
   {
     "annotations": {
@@ -4523,7 +4523,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_statuses_delete"
+    "name": "statuses_delete"
   },
   {
     "annotations": {
@@ -4594,7 +4594,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_statuses_get"
+    "name": "statuses_get"
   },
   {
     "annotations": {
@@ -4696,7 +4696,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_statuses_list"
+    "name": "statuses_list"
   },
   {
     "annotations": {
@@ -4799,7 +4799,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_statuses_update"
+    "name": "statuses_update"
   },
   {
     "annotations": {
@@ -4878,7 +4878,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_attachment_create"
+    "name": "tasks_attachment_create"
   },
   {
     "annotations": {
@@ -4902,7 +4902,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_attachment_delete"
+    "name": "tasks_attachment_delete"
   },
   {
     "annotations": {
@@ -4926,7 +4926,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_attachment_get"
+    "name": "tasks_attachment_get"
   },
   {
     "annotations": {
@@ -4964,7 +4964,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_attachment_update"
+    "name": "tasks_attachment_update"
   },
   {
     "annotations": {
@@ -5016,7 +5016,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_attachments_list"
+    "name": "tasks_attachments_list"
   },
   {
     "annotations": {
@@ -5068,7 +5068,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_bulk_create"
+    "name": "tasks_bulk_create"
   },
   {
     "annotations": {
@@ -5192,7 +5192,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_create"
+    "name": "tasks_create"
   },
   {
     "annotations": {
@@ -5216,7 +5216,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_delete"
+    "name": "tasks_delete"
   },
   {
     "annotations": {
@@ -5240,7 +5240,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_downvote"
+    "name": "tasks_downvote"
   },
   {
     "annotations": {
@@ -5264,7 +5264,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_filters_data"
+    "name": "tasks_filters_data"
   },
   {
     "annotations": {
@@ -5288,7 +5288,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_get"
+    "name": "tasks_get"
   },
   {
     "annotations": {
@@ -5297,7 +5297,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Get a task by project id and reference number. Prefer this over `taiga_resolver_task` plus `taiga_tasks_get`.",
+    "description": "Get a task by project id and reference number. Prefer this over `resolver_task` plus `tasks_get`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -5318,7 +5318,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_get_by_ref"
+    "name": "tasks_get_by_ref"
   },
   {
     "annotations": {
@@ -5472,7 +5472,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_list"
+    "name": "tasks_list"
   },
   {
     "annotations": {
@@ -5496,7 +5496,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_unwatch"
+    "name": "tasks_unwatch"
   },
   {
     "annotations": {
@@ -5617,7 +5617,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_update"
+    "name": "tasks_update"
   },
   {
     "annotations": {
@@ -5641,7 +5641,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_upvote"
+    "name": "tasks_upvote"
   },
   {
     "annotations": {
@@ -5665,7 +5665,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_voters"
+    "name": "tasks_voters"
   },
   {
     "annotations": {
@@ -5697,7 +5697,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_watch"
+    "name": "tasks_watch"
   },
   {
     "annotations": {
@@ -5721,7 +5721,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_tasks_watchers"
+    "name": "tasks_watchers"
   },
   {
     "annotations": {
@@ -5767,7 +5767,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_timeline_profile"
+    "name": "timeline_profile"
   },
   {
     "annotations": {
@@ -5813,7 +5813,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_timeline_project"
+    "name": "timeline_project"
   },
   {
     "annotations": {
@@ -5859,7 +5859,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_timeline_user"
+    "name": "timeline_user"
   },
   {
     "annotations": {
@@ -5883,7 +5883,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_users_contacts"
+    "name": "users_contacts"
   },
   {
     "annotations": {
@@ -5907,7 +5907,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_users_get"
+    "name": "users_get"
   },
   {
     "annotations": {
@@ -5931,7 +5931,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_users_liked"
+    "name": "users_liked"
   },
   {
     "annotations": {
@@ -5984,7 +5984,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_users_list"
+    "name": "users_list"
   },
   {
     "annotations": {
@@ -5998,7 +5998,7 @@
       "properties": {},
       "type": "object"
     },
-    "name": "taiga_users_me"
+    "name": "users_me"
   },
   {
     "annotations": {
@@ -6022,7 +6022,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_users_stats"
+    "name": "users_stats"
   },
   {
     "annotations": {
@@ -6046,7 +6046,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_users_voted"
+    "name": "users_voted"
   },
   {
     "annotations": {
@@ -6070,7 +6070,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_users_watched"
+    "name": "users_watched"
   },
   {
     "annotations": {
@@ -6149,7 +6149,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_attachment_create"
+    "name": "userstories_attachment_create"
   },
   {
     "annotations": {
@@ -6173,7 +6173,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_attachment_delete"
+    "name": "userstories_attachment_delete"
   },
   {
     "annotations": {
@@ -6197,7 +6197,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_attachment_get"
+    "name": "userstories_attachment_get"
   },
   {
     "annotations": {
@@ -6235,7 +6235,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_attachment_update"
+    "name": "userstories_attachment_update"
   },
   {
     "annotations": {
@@ -6287,7 +6287,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_attachments_list"
+    "name": "userstories_attachments_list"
   },
   {
     "annotations": {
@@ -6323,7 +6323,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_bulk_create"
+    "name": "userstories_bulk_create"
   },
   {
     "annotations": {
@@ -6380,7 +6380,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_bulk_update_backlog_order"
+    "name": "userstories_bulk_update_backlog_order"
   },
   {
     "annotations": {
@@ -6443,7 +6443,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_bulk_update_kanban_order"
+    "name": "userstories_bulk_update_kanban_order"
   },
   {
     "annotations": {
@@ -6502,7 +6502,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_bulk_update_milestone"
+    "name": "userstories_bulk_update_milestone"
   },
   {
     "annotations": {
@@ -6557,7 +6557,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_bulk_update_sprint_order"
+    "name": "userstories_bulk_update_sprint_order"
   },
   {
     "annotations": {
@@ -6698,7 +6698,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_create"
+    "name": "userstories_create"
   },
   {
     "annotations": {
@@ -6722,7 +6722,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_delete"
+    "name": "userstories_delete"
   },
   {
     "annotations": {
@@ -6746,7 +6746,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_downvote"
+    "name": "userstories_downvote"
   },
   {
     "annotations": {
@@ -6770,7 +6770,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_filters_data"
+    "name": "userstories_filters_data"
   },
   {
     "annotations": {
@@ -6794,7 +6794,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_get"
+    "name": "userstories_get"
   },
   {
     "annotations": {
@@ -6803,7 +6803,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "Get a user story by project id and reference number. Prefer this over `taiga_resolver_userstory` plus `taiga_userstories_get`.",
+    "description": "Get a user story by project id and reference number. Prefer this over `resolver_userstory` plus `userstories_get`.",
     "input_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -6824,7 +6824,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_get_by_ref"
+    "name": "userstories_get_by_ref"
   },
   {
     "annotations": {
@@ -6981,7 +6981,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_list"
+    "name": "userstories_list"
   },
   {
     "annotations": {
@@ -7005,7 +7005,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_unwatch"
+    "name": "userstories_unwatch"
   },
   {
     "annotations": {
@@ -7143,7 +7143,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_update"
+    "name": "userstories_update"
   },
   {
     "annotations": {
@@ -7167,7 +7167,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_upvote"
+    "name": "userstories_upvote"
   },
   {
     "annotations": {
@@ -7191,7 +7191,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_voters"
+    "name": "userstories_voters"
   },
   {
     "annotations": {
@@ -7223,7 +7223,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_watch"
+    "name": "userstories_watch"
   },
   {
     "annotations": {
@@ -7247,7 +7247,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_userstories_watchers"
+    "name": "userstories_watchers"
   },
   {
     "annotations": {
@@ -7271,7 +7271,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_webhooklogs_get"
+    "name": "webhooklogs_get"
   },
   {
     "annotations": {
@@ -7324,7 +7324,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_webhooklogs_list"
+    "name": "webhooklogs_list"
   },
   {
     "annotations": {
@@ -7348,7 +7348,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_webhooklogs_resend"
+    "name": "webhooklogs_resend"
   },
   {
     "annotations": {
@@ -7387,7 +7387,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_webhooks_create"
+    "name": "webhooks_create"
   },
   {
     "annotations": {
@@ -7411,7 +7411,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_webhooks_delete"
+    "name": "webhooks_delete"
   },
   {
     "annotations": {
@@ -7435,7 +7435,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_webhooks_get"
+    "name": "webhooks_get"
   },
   {
     "annotations": {
@@ -7488,7 +7488,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_webhooks_list"
+    "name": "webhooks_list"
   },
   {
     "annotations": {
@@ -7512,7 +7512,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_webhooks_test"
+    "name": "webhooks_test"
   },
   {
     "annotations": {
@@ -7560,7 +7560,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_webhooks_update"
+    "name": "webhooks_update"
   },
   {
     "annotations": {
@@ -7639,7 +7639,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_attachment_create"
+    "name": "wiki_attachment_create"
   },
   {
     "annotations": {
@@ -7663,7 +7663,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_attachment_delete"
+    "name": "wiki_attachment_delete"
   },
   {
     "annotations": {
@@ -7701,7 +7701,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_attachment_update"
+    "name": "wiki_attachment_update"
   },
   {
     "annotations": {
@@ -7753,7 +7753,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_attachments_list"
+    "name": "wiki_attachments_list"
   },
   {
     "annotations": {
@@ -7797,7 +7797,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_create"
+    "name": "wiki_create"
   },
   {
     "annotations": {
@@ -7821,7 +7821,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_delete"
+    "name": "wiki_delete"
   },
   {
     "annotations": {
@@ -7845,7 +7845,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_get"
+    "name": "wiki_get"
   },
   {
     "annotations": {
@@ -7874,7 +7874,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_get_by_slug"
+    "name": "wiki_get_by_slug"
   },
   {
     "annotations": {
@@ -7915,7 +7915,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_links_create"
+    "name": "wiki_links_create"
   },
   {
     "annotations": {
@@ -7939,7 +7939,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_links_delete"
+    "name": "wiki_links_delete"
   },
   {
     "annotations": {
@@ -7963,7 +7963,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_links_get"
+    "name": "wiki_links_get"
   },
   {
     "annotations": {
@@ -8016,7 +8016,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_wiki_links_list"
+    "name": "wiki_links_list"
   },
   {
     "annotations": {
@@ -8059,7 +8059,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_links_update"
+    "name": "wiki_links_update"
   },
   {
     "annotations": {
@@ -8112,7 +8112,7 @@
       },
       "type": "object"
     },
-    "name": "taiga_wiki_list"
+    "name": "wiki_list"
   },
   {
     "annotations": {
@@ -8136,7 +8136,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_unwatch"
+    "name": "wiki_unwatch"
   },
   {
     "annotations": {
@@ -8179,7 +8179,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_update"
+    "name": "wiki_update"
   },
   {
     "annotations": {
@@ -8211,7 +8211,7 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_watch"
+    "name": "wiki_watch"
   },
   {
     "annotations": {
@@ -8235,6 +8235,6 @@
       ],
       "type": "object"
     },
-    "name": "taiga_wiki_watchers"
+    "name": "wiki_watchers"
   }
 ]

@@ -15,7 +15,7 @@ use crate::tools::{body, create_body, fetch_list, update_body, with_filters};
 #[tool_router(router = webhooks_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_webhooks_list",
+        name = "webhooks_list",
         description = "List webhooks, optionally filtered by project.",
         annotations(
             read_only_hint = true,
@@ -43,7 +43,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_webhooks_create",
+        name = "webhooks_create",
         description = "Create a project webhook.",
         annotations(
             read_only_hint = false,
@@ -67,7 +67,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_webhooks_get",
+        name = "webhooks_get",
         description = "Get a webhook by id.",
         annotations(
             read_only_hint = true,
@@ -85,7 +85,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_webhooks_update",
+        name = "webhooks_update",
         description = "Partially update a webhook.",
         annotations(
             read_only_hint = false,
@@ -112,7 +112,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_webhooks_delete",
+        name = "webhooks_delete",
         description = "Delete a webhook. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -137,7 +137,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_webhooks_test",
+        name = "webhooks_test",
         description = "Send a test payload to a webhook.",
         annotations(
             read_only_hint = false,
@@ -159,7 +159,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_webhooklogs_list",
+        name = "webhooklogs_list",
         description = "List webhook delivery logs, optionally filtered by webhook.",
         annotations(
             read_only_hint = true,
@@ -187,7 +187,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_webhooklogs_get",
+        name = "webhooklogs_get",
         description = "Get a webhook delivery log by id.",
         annotations(
             read_only_hint = true,
@@ -208,7 +208,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_webhooklogs_resend",
+        name = "webhooklogs_resend",
         description = "Resend a failed webhook delivery.",
         annotations(
             read_only_hint = false,

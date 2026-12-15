@@ -16,7 +16,7 @@ use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body
 #[tool_router(router = issues_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_issues_list",
+        name = "issues_list",
         description = "List issues of a project with filters and pagination.",
         annotations(
             read_only_hint = true,
@@ -65,7 +65,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_create",
+        name = "issues_create",
         description = "Create an issue in a project.",
         annotations(
             read_only_hint = false,
@@ -89,7 +89,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_get",
+        name = "issues_get",
         description = "Get an issue by id.",
         annotations(
             read_only_hint = true,
@@ -107,8 +107,8 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_get_by_ref",
-        description = "Get an issue by project id and reference number. Prefer this over `taiga_resolver_issue` plus `taiga_issues_get`.",
+        name = "issues_get_by_ref",
+        description = "Get an issue by project id and reference number. Prefer this over `resolver_issue` plus `issues_get`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -128,7 +128,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_update",
+        name = "issues_update",
         description = "Partially update an issue. `version` must be current.",
         annotations(
             read_only_hint = false,
@@ -155,7 +155,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_delete",
+        name = "issues_delete",
         description = "Delete an issue. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -177,7 +177,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_bulk_create",
+        name = "issues_bulk_create",
         description = "Create several issues from a newline-separated subject list.",
         annotations(
             read_only_hint = false,
@@ -201,7 +201,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_filters_data",
+        name = "issues_filters_data",
         description = "Get the filter options available for issues of a project.",
         annotations(
             read_only_hint = true,
@@ -220,7 +220,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_upvote",
+        name = "issues_upvote",
         description = "Vote an issue.",
         annotations(
             read_only_hint = false,
@@ -242,7 +242,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_downvote",
+        name = "issues_downvote",
         description = "Remove your vote from an issue.",
         annotations(
             read_only_hint = false,
@@ -267,7 +267,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_voters",
+        name = "issues_voters",
         description = "List issue voters.",
         annotations(
             read_only_hint = true,
@@ -285,7 +285,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_watch",
+        name = "issues_watch",
         description = "Watch an issue. notify_level: 1 = all, 2 = involved, 3 = none.",
         annotations(
             read_only_hint = false,
@@ -311,7 +311,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_unwatch",
+        name = "issues_unwatch",
         description = "Stop watching an issue.",
         annotations(
             read_only_hint = false,
@@ -333,7 +333,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_watchers",
+        name = "issues_watchers",
         description = "List issue watchers.",
         annotations(
             read_only_hint = true,
@@ -354,7 +354,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_attachments_list",
+        name = "issues_attachments_list",
         description = "List attachments of an issue.",
         annotations(
             read_only_hint = true,
@@ -383,7 +383,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_attachment_get",
+        name = "issues_attachment_get",
         description = "Get an issue attachment by id.",
         annotations(
             read_only_hint = true,

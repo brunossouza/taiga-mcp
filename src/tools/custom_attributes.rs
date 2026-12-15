@@ -16,7 +16,7 @@ use crate::tools::{fetch_list, object, opt_value, with_filters};
 #[tool_router(router = custom_attributes_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_custom_attributes_list",
+        name = "custom_attributes_list",
         description = "List custom attribute definitions for epic, userstory, task or issue.",
         annotations(
             read_only_hint = true,
@@ -44,7 +44,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_custom_attributes_create",
+        name = "custom_attributes_create",
         description = "Create a custom attribute definition for an entity.",
         annotations(
             read_only_hint = false,
@@ -75,7 +75,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_custom_attributes_get",
+        name = "custom_attributes_get",
         description = "Get a custom attribute definition by id.",
         annotations(
             read_only_hint = true,
@@ -99,7 +99,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_custom_attributes_update",
+        name = "custom_attributes_update",
         description = "Partially update a custom attribute definition.",
         annotations(
             read_only_hint = false,
@@ -132,7 +132,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_custom_attributes_delete",
+        name = "custom_attributes_delete",
         description = "Delete a custom attribute definition. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -157,7 +157,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_custom_attributes_values_get",
+        name = "custom_attributes_values_get",
         description = "Get the custom attribute values of a specific epic, user story, task or issue.",
         annotations(
             read_only_hint = true,
@@ -181,7 +181,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_custom_attributes_values_update",
+        name = "custom_attributes_values_update",
         description = "Update custom attribute values. `version` must be current.",
         annotations(
             read_only_hint = false,

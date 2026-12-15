@@ -18,7 +18,7 @@ use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body
 #[tool_router(router = userstories_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_userstories_list",
+        name = "userstories_list",
         description = "List user stories of a project with filters and pagination.",
         annotations(
             read_only_hint = true,
@@ -67,7 +67,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_create",
+        name = "userstories_create",
         description = "Create a user story in a project.",
         annotations(
             read_only_hint = false,
@@ -91,7 +91,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_get",
+        name = "userstories_get",
         description = "Get a user story by id.",
         annotations(
             read_only_hint = true,
@@ -112,8 +112,8 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_get_by_ref",
-        description = "Get a user story by project id and reference number. Prefer this over `taiga_resolver_userstory` plus `taiga_userstories_get`.",
+        name = "userstories_get_by_ref",
+        description = "Get a user story by project id and reference number. Prefer this over `resolver_userstory` plus `userstories_get`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -133,7 +133,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_update",
+        name = "userstories_update",
         description = "Partially update a user story. `version` must be current.",
         annotations(
             read_only_hint = false,
@@ -160,7 +160,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_delete",
+        name = "userstories_delete",
         description = "Delete a user story. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -185,7 +185,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_bulk_create",
+        name = "userstories_bulk_create",
         description = "Create several user stories from a newline-separated subject list.",
         annotations(
             read_only_hint = false,
@@ -209,7 +209,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_bulk_update_backlog_order",
+        name = "userstories_bulk_update_backlog_order",
         description = "Reorder several user stories in the backlog.",
         annotations(
             read_only_hint = false,
@@ -236,7 +236,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_bulk_update_sprint_order",
+        name = "userstories_bulk_update_sprint_order",
         description = "Reorder several user stories inside a sprint.",
         annotations(
             read_only_hint = false,
@@ -263,7 +263,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_bulk_update_kanban_order",
+        name = "userstories_bulk_update_kanban_order",
         description = "Reorder several user stories on the kanban board.",
         annotations(
             read_only_hint = false,
@@ -290,7 +290,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_bulk_update_milestone",
+        name = "userstories_bulk_update_milestone",
         description = "Move several user stories to a milestone (sprint).",
         annotations(
             read_only_hint = false,
@@ -318,7 +318,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_filters_data",
+        name = "userstories_filters_data",
         description = "Get the filter options available for user stories of a project.",
         annotations(
             read_only_hint = true,
@@ -337,7 +337,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_upvote",
+        name = "userstories_upvote",
         description = "Vote a user story.",
         annotations(
             read_only_hint = false,
@@ -362,7 +362,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_downvote",
+        name = "userstories_downvote",
         description = "Remove your vote from a user story.",
         annotations(
             read_only_hint = false,
@@ -390,7 +390,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_voters",
+        name = "userstories_voters",
         description = "List user story voters.",
         annotations(
             read_only_hint = true,
@@ -411,7 +411,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_watch",
+        name = "userstories_watch",
         description = "Watch a user story. notify_level: 1 = all, 2 = involved, 3 = none.",
         annotations(
             read_only_hint = false,
@@ -437,7 +437,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_unwatch",
+        name = "userstories_unwatch",
         description = "Stop watching a user story.",
         annotations(
             read_only_hint = false,
@@ -462,7 +462,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_watchers",
+        name = "userstories_watchers",
         description = "List user story watchers.",
         annotations(
             read_only_hint = true,
@@ -486,7 +486,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_attachments_list",
+        name = "userstories_attachments_list",
         description = "List attachments of a user story.",
         annotations(
             read_only_hint = true,
@@ -515,7 +515,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_attachment_get",
+        name = "userstories_attachment_get",
         description = "Get a user story attachment by id.",
         annotations(
             read_only_hint = true,

@@ -291,7 +291,7 @@ fn guess_mime(filename: &str) -> String {
 #[tool_router(router = attachments_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_userstories_attachment_create",
+        name = "userstories_attachment_create",
         description = "Upload an attachment to a user story (file_path or content_base64).",
         annotations(
             read_only_hint = false,
@@ -308,7 +308,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_attachment_update",
+        name = "userstories_attachment_update",
         description = "Update a user story attachment description or deprecation flag.",
         annotations(
             read_only_hint = false,
@@ -325,7 +325,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_userstories_attachment_delete",
+        name = "userstories_attachment_delete",
         description = "Delete a user story attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -342,7 +342,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_attachment_create",
+        name = "tasks_attachment_create",
         description = "Upload an attachment to a task (file_path or content_base64).",
         annotations(
             read_only_hint = false,
@@ -359,7 +359,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_attachment_update",
+        name = "tasks_attachment_update",
         description = "Update a task attachment description or deprecation flag.",
         annotations(
             read_only_hint = false,
@@ -376,7 +376,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_attachment_delete",
+        name = "tasks_attachment_delete",
         description = "Delete a task attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -393,7 +393,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_attachment_create",
+        name = "issues_attachment_create",
         description = "Upload an attachment to an issue (file_path or content_base64).",
         annotations(
             read_only_hint = false,
@@ -410,7 +410,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_attachment_update",
+        name = "issues_attachment_update",
         description = "Update an issue attachment description or deprecation flag.",
         annotations(
             read_only_hint = false,
@@ -427,7 +427,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_issues_attachment_delete",
+        name = "issues_attachment_delete",
         description = "Delete an issue attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -444,7 +444,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_attachment_create",
+        name = "epics_attachment_create",
         description = "Upload an attachment to an epic (file_path or content_base64).",
         annotations(
             read_only_hint = false,
@@ -461,7 +461,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_attachment_update",
+        name = "epics_attachment_update",
         description = "Update an epic attachment description or deprecation flag.",
         annotations(
             read_only_hint = false,
@@ -478,7 +478,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_attachment_delete",
+        name = "epics_attachment_delete",
         description = "Delete an epic attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -495,7 +495,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_attachment_create",
+        name = "wiki_attachment_create",
         description = "Upload an attachment to a wiki page (file_path or content_base64).",
         annotations(
             read_only_hint = false,
@@ -512,7 +512,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_attachment_update",
+        name = "wiki_attachment_update",
         description = "Update a wiki attachment description or deprecation flag.",
         annotations(
             read_only_hint = false,
@@ -529,7 +529,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_attachment_delete",
+        name = "wiki_attachment_delete",
         description = "Delete a wiki attachment. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,

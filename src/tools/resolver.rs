@@ -32,7 +32,7 @@ fn finish_resolver(
 #[tool_router(router = resolver_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_resolver_project",
+        name = "resolver_project",
         description = "Resolve a project slug to its numeric id. `project` must be the slug, not the numeric id.",
         annotations(
             read_only_hint = true,
@@ -49,13 +49,13 @@ impl TaigaServer {
         query.insert("project", &params.project);
         finish_resolver(
             self.client().get("/resolver", &query).await,
-            "Project slug not found. Check the slug returned by `taiga_projects_list`.",
+            "Project slug not found. Check the slug returned by `projects_list`.",
         )
     }
 
     #[tool(
-        name = "taiga_resolver_userstory",
-        description = "Resolve a user story reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the user story id is the `us` field. Prefer `taiga_userstories_get_by_ref` when you need the story itself. Task references use `taiga_resolver_task` or `taiga_tasks_get_by_ref`.",
+        name = "resolver_userstory",
+        description = "Resolve a user story reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the user story id is the `us` field. Prefer `userstories_get_by_ref` when you need the story itself. Task references use `resolver_task` or `tasks_get_by_ref`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -73,13 +73,13 @@ impl TaigaServer {
             .insert("us", params.r#ref);
         finish_resolver(
             self.client().get("/resolver", &query).await,
-            "User story not found. Check the project slug and that `ref` is a user story reference; task references use `taiga_resolver_task` or `taiga_tasks_get_by_ref`.",
+            "User story not found. Check the project slug and that `ref` is a user story reference; task references use `resolver_task` or `tasks_get_by_ref`.",
         )
     }
 
     #[tool(
-        name = "taiga_resolver_issue",
-        description = "Resolve an issue reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the issue id is the `issue` field. Prefer `taiga_issues_get_by_ref` when you need the issue itself.",
+        name = "resolver_issue",
+        description = "Resolve an issue reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the issue id is the `issue` field. Prefer `issues_get_by_ref` when you need the issue itself.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -102,8 +102,8 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_resolver_task",
-        description = "Resolve a task reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the task id is the `task` field. Prefer `taiga_tasks_get_by_ref` when you need the task itself. User story references use `taiga_resolver_userstory` or `taiga_userstories_get_by_ref`.",
+        name = "resolver_task",
+        description = "Resolve a task reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the task id is the `task` field. Prefer `tasks_get_by_ref` when you need the task itself. User story references use `resolver_userstory` or `userstories_get_by_ref`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -121,13 +121,13 @@ impl TaigaServer {
             .insert("task", params.r#ref);
         finish_resolver(
             self.client().get("/resolver", &query).await,
-            "Task not found. Check the project slug and that `ref` is a task reference; user story references use `taiga_resolver_userstory` or `taiga_userstories_get_by_ref`.",
+            "Task not found. Check the project slug and that `ref` is a task reference; user story references use `resolver_userstory` or `userstories_get_by_ref`.",
         )
     }
 
     #[tool(
-        name = "taiga_resolver_epic",
-        description = "Resolve an epic reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the epic id is the `epic` field. Prefer `taiga_epics_get_by_ref` when you need the epic itself.",
+        name = "resolver_epic",
+        description = "Resolve an epic reference (`ref`) to its id using the project slug. Returns Taiga's resolver object where the epic id is the `epic` field. Prefer `epics_get_by_ref` when you need the epic itself.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -150,7 +150,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_resolver_milestone",
+        name = "resolver_milestone",
         description = "Resolve a milestone slug to its id using the project slug. Returns Taiga's resolver object containing the resolved milestone id.",
         annotations(
             read_only_hint = true,
@@ -174,7 +174,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_resolver_wiki",
+        name = "resolver_wiki",
         description = "Resolve a wiki page slug to its id using the project slug. Returns Taiga's resolver object containing the resolved wiki page id.",
         annotations(
             read_only_hint = true,

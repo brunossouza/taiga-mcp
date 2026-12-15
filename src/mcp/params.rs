@@ -965,7 +965,7 @@ pub struct ExportParams {
 
 #[derive(Debug, Clone, Deserialize, Serialize, JsonSchema)]
 pub struct ImportParams {
-    /// Project dump, as returned by `taiga_project_export`.
+    /// Project dump, as returned by `project_export`.
     pub dump: Value,
 }
 
