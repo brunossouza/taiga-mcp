@@ -12,7 +12,7 @@ use crate::tools::{fetch_list, with_filters};
 #[tool_router(router = users_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_users_list",
+        name = "users_list",
         description = "List users, optionally filtered by project.",
         annotations(
             read_only_hint = true,
@@ -40,7 +40,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_users_get",
+        name = "users_get",
         description = "Get a user by id.",
         annotations(
             read_only_hint = true,
@@ -58,7 +58,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_users_me",
+        name = "users_me",
         description = "Get the authenticated user profile.",
         annotations(
             read_only_hint = true,
@@ -72,7 +72,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_users_stats",
+        name = "users_stats",
         description = "Get statistics for a user.",
         annotations(
             read_only_hint = true,
@@ -90,7 +90,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_users_liked",
+        name = "users_liked",
         description = "List projects liked by a user.",
         annotations(
             read_only_hint = true,
@@ -108,7 +108,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_users_voted",
+        name = "users_voted",
         description = "List items voted by a user.",
         annotations(
             read_only_hint = true,
@@ -126,7 +126,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_users_watched",
+        name = "users_watched",
         description = "List items watched by a user.",
         annotations(
             read_only_hint = true,
@@ -144,7 +144,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_users_contacts",
+        name = "users_contacts",
         description = "List contacts of a user.",
         annotations(
             read_only_hint = true,

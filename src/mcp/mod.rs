@@ -17,6 +17,11 @@ use crate::tools::CORE_TOOLS;
 
 pub use policy::Policy;
 
+/// Resolves a legacy prefixed tool name to its canonical name.
+pub(crate) fn canonical_tool_name(name: &str) -> &str {
+    name.strip_prefix("taiga_").unwrap_or(name)
+}
+
 /// The MCP server: owns the Taiga client plus runtime policy.
 #[derive(Clone)]
 pub struct TaigaServer {
@@ -85,7 +90,7 @@ impl TaigaServer {
         }
 
         for name in &self.config.disabled_tools {
-            router.disable_route(name.clone());
+            router.disable_route(canonical_tool_name(name).to_owned());
         }
 
         router
@@ -97,7 +102,7 @@ impl TaigaServer {
     name = "taiga-mcp",
     instructions = "Taiga project management tools (Taiga API v1).\n\n\
         Conventions:\n\
-        - Tool names are taiga_<domain>_<action> (projects, userstories, tasks, issues).\n\
+        - Tool names are <domain>_<action> (projects, userstories, tasks, issues).\n\
         - Updates require the current `version` of the object (optimistic concurrency control).\n\
           Call the matching *_get tool first and send its `version`. On a version conflict,\n\
           re-fetch the object and retry with the new version.\n\
@@ -108,4 +113,16 @@ impl TaigaServer {
         - Write tools fail when the server runs with TAIGA_READ_ONLY; delete tools additionally\n\
           require TAIGA_ENABLE_DESTRUCTIVE=true."
 )]
-impl rmcp::ServerHandler for TaigaServer {}
+impl rmcp::ServerHandler for TaigaServer {
+    async fn call_tool(
+        &self,
+        mut request: rmcp::model::CallToolRequestParams,
+        context: rmcp::service::RequestContext<rmcp::RoleServer>,
+    ) -> Result<rmcp::model::CallToolResponse, rmcp::ErrorData> {
+        request.name =
+            std::borrow::Cow::Owned(canonical_tool_name(request.name.as_ref()).to_owned());
+        let tool_call_context =
+            rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
+        self.tool_router().call(tool_call_context).await
+    }
+}

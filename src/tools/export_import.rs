@@ -14,7 +14,7 @@ use crate::mcp::response;
 #[tool_router(router = export_import_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_project_export",
+        name = "project_export",
         description = "Export a project. Returns the dump (sync) or an accepted export job (async).",
         annotations(
             read_only_hint = false,
@@ -35,8 +35,8 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_project_import",
-        description = "Import a project from a dump produced by taiga_project_export.",
+        name = "project_import",
+        description = "Import a project from a dump produced by project_export.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,

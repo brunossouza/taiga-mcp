@@ -16,7 +16,7 @@ use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body
 #[tool_router(router = tasks_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_tasks_list",
+        name = "tasks_list",
         description = "List tasks of a project with filters and pagination.",
         annotations(
             read_only_hint = true,
@@ -65,7 +65,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_create",
+        name = "tasks_create",
         description = "Create a task in a project.",
         annotations(
             read_only_hint = false,
@@ -89,7 +89,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_get",
+        name = "tasks_get",
         description = "Get a task by id.",
         annotations(
             read_only_hint = true,
@@ -107,8 +107,8 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_get_by_ref",
-        description = "Get a task by project id and reference number. Prefer this over `taiga_resolver_task` plus `taiga_tasks_get`.",
+        name = "tasks_get_by_ref",
+        description = "Get a task by project id and reference number. Prefer this over `resolver_task` plus `tasks_get`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -128,7 +128,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_update",
+        name = "tasks_update",
         description = "Partially update a task. `version` must be current.",
         annotations(
             read_only_hint = false,
@@ -155,7 +155,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_delete",
+        name = "tasks_delete",
         description = "Delete a task. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -175,7 +175,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_bulk_create",
+        name = "tasks_bulk_create",
         description = "Create several tasks from a newline-separated subject list. Taiga requires `milestone_id`; `user_story_id` is sent as `us_id`.",
         annotations(
             read_only_hint = false,
@@ -202,7 +202,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_filters_data",
+        name = "tasks_filters_data",
         description = "Get the filter options available for tasks of a project.",
         annotations(
             read_only_hint = true,
@@ -221,7 +221,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_upvote",
+        name = "tasks_upvote",
         description = "Vote a task.",
         annotations(
             read_only_hint = false,
@@ -243,7 +243,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_downvote",
+        name = "tasks_downvote",
         description = "Remove your vote from a task.",
         annotations(
             read_only_hint = false,
@@ -265,7 +265,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_voters",
+        name = "tasks_voters",
         description = "List task voters.",
         annotations(
             read_only_hint = true,
@@ -283,7 +283,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_watch",
+        name = "tasks_watch",
         description = "Watch a task. notify_level: 1 = all, 2 = involved, 3 = none.",
         annotations(
             read_only_hint = false,
@@ -306,7 +306,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_unwatch",
+        name = "tasks_unwatch",
         description = "Stop watching a task.",
         annotations(
             read_only_hint = false,
@@ -328,7 +328,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_watchers",
+        name = "tasks_watchers",
         description = "List task watchers.",
         annotations(
             read_only_hint = true,
@@ -346,7 +346,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_attachments_list",
+        name = "tasks_attachments_list",
         description = "List attachments of a task.",
         annotations(
             read_only_hint = true,
@@ -375,7 +375,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_tasks_attachment_get",
+        name = "tasks_attachment_get",
         description = "Get a task attachment by id.",
         annotations(
             read_only_hint = true,

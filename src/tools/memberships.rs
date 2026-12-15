@@ -15,7 +15,7 @@ use crate::tools::{body, create_body, fetch_list, update_body, with_filters};
 #[tool_router(router = memberships_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_memberships_list",
+        name = "memberships_list",
         description = "List project memberships, optionally filtered by project or role.",
         annotations(
             read_only_hint = true,
@@ -45,7 +45,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_memberships_create",
+        name = "memberships_create",
         description = "Invite a user (username or email) to a project with a role.",
         annotations(
             read_only_hint = false,
@@ -69,7 +69,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_memberships_get",
+        name = "memberships_get",
         description = "Get a membership by id.",
         annotations(
             read_only_hint = true,
@@ -90,7 +90,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_memberships_update",
+        name = "memberships_update",
         description = "Change the role of a member.",
         annotations(
             read_only_hint = false,
@@ -117,7 +117,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_memberships_delete",
+        name = "memberships_delete",
         description = "Remove a member from a project (reversible by inviting again).",
         annotations(
             read_only_hint = false,
@@ -142,7 +142,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_memberships_bulk_create",
+        name = "memberships_bulk_create",
         description = "Invite several users to a project at once.",
         annotations(
             read_only_hint = false,

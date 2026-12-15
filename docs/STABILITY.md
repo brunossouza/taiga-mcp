@@ -5,7 +5,7 @@ A partir da **1.0.0**, a superfície pública do `taiga-mcp` é estável e segue
 
 ## O que é público
 
-1. **Nome das tools** (`taiga_*`).
+1. **Nome das tools** (`<domain>_<action>`).
 2. **JSON Schema de entrada** de cada tool: nomes de campos, tipos, obrigatoriedade,
    enums e descrições.
 3. **Descrição e instruções do servidor**, na medida em que afetam a escolha da tool
@@ -29,6 +29,10 @@ destinatários externos podem executar ações arbitrárias. Escritas não são
 declaradas idempotentes sem garantia sobre os efeitos da API e seus eventos.
 As políticas `TAIGA_READ_ONLY` e `TAIGA_ENABLE_DESTRUCTIVE` continuam independentes
 dos hints.
+
+Os nomes legados com prefixo `taiga_` continuam aceitos temporariamente em
+`tools/call`, mas não são anunciados em `tools/list` e não fazem parte do catálogo
+canônico. Clientes devem migrar para os nomes sem prefixo.
 
 ## Como as mudanças são classificadas
 
