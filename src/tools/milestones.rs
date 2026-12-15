@@ -15,7 +15,7 @@ use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body
 #[tool_router(router = milestones_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_milestones_list",
+        name = "milestones_list",
         description = "List milestones (sprints) of a project, optionally only open or closed.",
         annotations(
             read_only_hint = true,
@@ -46,7 +46,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_milestones_create",
+        name = "milestones_create",
         description = "Create a milestone (sprint) with start and finish dates.",
         annotations(
             read_only_hint = false,
@@ -70,7 +70,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_milestones_get",
+        name = "milestones_get",
         description = "Get a milestone by id.",
         annotations(
             read_only_hint = true,
@@ -88,7 +88,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_milestones_update",
+        name = "milestones_update",
         description = "Partially update a milestone (name, dates, disponibility, closed).",
         annotations(
             read_only_hint = false,
@@ -115,7 +115,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_milestones_delete",
+        name = "milestones_delete",
         description = "Delete a milestone. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -140,7 +140,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_milestones_stats",
+        name = "milestones_stats",
         description = "Get milestone statistics.",
         annotations(
             read_only_hint = true,
@@ -161,7 +161,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_milestones_watch",
+        name = "milestones_watch",
         description = "Watch a milestone. notify_level: 1 = all, 2 = involved, 3 = none.",
         annotations(
             read_only_hint = false,
@@ -187,7 +187,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_milestones_unwatch",
+        name = "milestones_unwatch",
         description = "Stop watching a milestone.",
         annotations(
             read_only_hint = false,
@@ -212,7 +212,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_milestones_watchers",
+        name = "milestones_watchers",
         description = "List milestone watchers.",
         annotations(
             read_only_hint = true,

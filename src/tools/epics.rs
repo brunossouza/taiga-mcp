@@ -17,7 +17,7 @@ use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body
 #[tool_router(router = epics_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_epics_list",
+        name = "epics_list",
         description = "List epics by project (id or slug) with filters and pagination.",
         annotations(
             read_only_hint = true,
@@ -53,7 +53,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_create",
+        name = "epics_create",
         description = "Create an epic in a project.",
         annotations(
             read_only_hint = false,
@@ -77,7 +77,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_get",
+        name = "epics_get",
         description = "Get an epic by id.",
         annotations(
             read_only_hint = true,
@@ -95,8 +95,8 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_get_by_ref",
-        description = "Get an epic by project id and reference number. Prefer this over `taiga_resolver_epic` plus `taiga_epics_get`.",
+        name = "epics_get_by_ref",
+        description = "Get an epic by project id and reference number. Prefer this over `resolver_epic` plus `epics_get`.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -116,7 +116,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_update",
+        name = "epics_update",
         description = "Partially update an epic. `version` must be current.",
         annotations(
             read_only_hint = false,
@@ -143,7 +143,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_delete",
+        name = "epics_delete",
         description = "Delete an epic. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -163,7 +163,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_bulk_create",
+        name = "epics_bulk_create",
         description = "Create several epics from a newline-separated subject list.",
         annotations(
             read_only_hint = false,
@@ -187,7 +187,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_filters_data",
+        name = "epics_filters_data",
         description = "Get the filter options available for epics of a project.",
         annotations(
             read_only_hint = true,
@@ -206,7 +206,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_related_userstories_list",
+        name = "epics_related_userstories_list",
         description = "List the user stories related to an epic.",
         annotations(
             read_only_hint = true,
@@ -230,7 +230,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_related_userstories_add",
+        name = "epics_related_userstories_add",
         description = "Relate an existing user story to an epic.",
         annotations(
             read_only_hint = false,
@@ -261,7 +261,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_related_userstories_remove",
+        name = "epics_related_userstories_remove",
         description = "Unlink a user story from an epic (reversible).",
         annotations(
             read_only_hint = false,
@@ -289,7 +289,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_related_userstories_bulk_create",
+        name = "epics_related_userstories_bulk_create",
         description = "Create user stories from a newline-separated list and relate them to an epic.",
         annotations(
             read_only_hint = false,
@@ -320,7 +320,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_upvote",
+        name = "epics_upvote",
         description = "Vote an epic.",
         annotations(
             read_only_hint = false,
@@ -342,7 +342,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_downvote",
+        name = "epics_downvote",
         description = "Remove your vote from an epic.",
         annotations(
             read_only_hint = false,
@@ -364,7 +364,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_voters",
+        name = "epics_voters",
         description = "List epic voters.",
         annotations(
             read_only_hint = true,
@@ -382,7 +382,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_watch",
+        name = "epics_watch",
         description = "Watch an epic. notify_level: 1 = all, 2 = involved, 3 = none.",
         annotations(
             read_only_hint = false,
@@ -405,7 +405,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_unwatch",
+        name = "epics_unwatch",
         description = "Stop watching an epic.",
         annotations(
             read_only_hint = false,
@@ -427,7 +427,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_watchers",
+        name = "epics_watchers",
         description = "List epic watchers.",
         annotations(
             read_only_hint = true,
@@ -445,7 +445,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_attachments_list",
+        name = "epics_attachments_list",
         description = "List attachments of an epic.",
         annotations(
             read_only_hint = true,
@@ -474,7 +474,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_epics_attachment_get",
+        name = "epics_attachment_get",
         description = "Get an epic attachment by id.",
         annotations(
             read_only_hint = true,

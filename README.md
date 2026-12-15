@@ -16,9 +16,12 @@ com paridade de nomes de tools no conjunto principal.
   timeout por requisição e semáforo de concorrência.
 - **API estável**: nomes e schemas das tools são o contrato público a partir da 1.0.0
   (veja [docs/STABILITY.md](docs/STABILITY.md)).
-- Os 69 tools de paridade principal mantêm os mesmos nomes do servidor de referência.
+- Os 69 tools de paridade principal mantêm a mesma cobertura do servidor de referência,
+  com nomes canônicos sem o prefixo `taiga_`.
+- Os nomes antigos com prefixo `taiga_` continuam aceitos temporariamente em chamadas,
+  mas não aparecem em `tools/list`; migre para os nomes sem prefixo.
 - Statuses e custom attributes são consolidados em tools genéricas com enum
-  (`taiga_statuses_*` e `taiga_custom_attributes_*`) em vez de dezenas de tools
+  (`statuses_*` e `custom_attributes_*`) em vez de dezenas de tools
   quase idênticas.
 - Cliente HTTP com login/refresh de token, `Retry-After`, backoff, controle de concorrência e limite de resposta.
 - Concorrência otimista (OCC): updates exigem `version`; conflitos retornam mensagem acionável.
@@ -178,30 +181,30 @@ publique a porta apenas na interface desejada (ex.: `-p 127.0.0.1:8080:8080`).
 
 | Domínio | Tools | Exemplos |
 | --- | --- | --- |
-| Projects | 18 | `taiga_projects_list`, `taiga_projects_create`, `taiga_projects_stats`, `taiga_projects_create_tag` |
-| User stories | 19 (+1) | `taiga_userstories_list`, `taiga_userstories_bulk_update_backlog_order`, `taiga_userstories_update` |
-| Tasks | 16 | `taiga_tasks_create`, `taiga_tasks_filters_data`, `taiga_tasks_watch` |
-| Issues | 16 | `taiga_issues_create`, `taiga_issues_bulk_create`, `taiga_issues_voters` |
-| Epics | 23 | `taiga_epics_create`, `taiga_epics_related_userstories_add`, `taiga_epics_filters_data` |
-| Milestones | 9 | `taiga_milestones_create`, `taiga_milestones_stats`, `taiga_milestones_watch` |
-| Wiki | 18 | `taiga_wiki_create`, `taiga_wiki_get_by_slug`, `taiga_wiki_links_create` |
-| Memberships | 6 | `taiga_memberships_create`, `taiga_memberships_bulk_create`, `taiga_memberships_update` |
-| Roles | 5 | `taiga_roles_create`, `taiga_roles_update`, `taiga_roles_delete` |
-| Users | 8 | `taiga_users_me`, `taiga_users_stats`, `taiga_users_contacts` |
-| Statuses/taxonomias | 6 | `taiga_statuses_list`, `taiga_statuses_bulk_update_order` (enum: statuses, tipos, prioridades, severidades, points) |
-| Custom attributes | 7 | `taiga_custom_attributes_create`, `taiga_custom_attributes_values_update` (enum: epic, userstory, task, issue) |
-| Resolver | 7 | `taiga_resolver_project`, `taiga_resolver_userstory`, `taiga_resolver_wiki` |
-| Search / Timeline | 4 | `taiga_search`, `taiga_timeline_project` |
-| History | 6 | `taiga_history_get`, `taiga_history_comment_create`, `taiga_history_comment_undelete` (enum: userstory, task, issue, wiki) |
-| Webhooks | 9 | `taiga_webhooks_create`, `taiga_webhooks_test`, `taiga_webhooklogs_resend` |
-| Export/Import | 2 | `taiga_project_export`, `taiga_project_import` |
-| Anexos | 15 extras | `taiga_userstories_attachment_create`, `taiga_epics_attachment_update`, `taiga_wiki_attachment_delete` |
+| Projects | 18 | `projects_list`, `projects_create`, `projects_stats`, `projects_create_tag` |
+| User stories | 19 (+1) | `userstories_list`, `userstories_bulk_update_backlog_order`, `userstories_update` |
+| Tasks | 16 | `tasks_create`, `tasks_filters_data`, `tasks_watch` |
+| Issues | 16 | `issues_create`, `issues_bulk_create`, `issues_voters` |
+| Epics | 23 | `epics_create`, `epics_related_userstories_add`, `epics_filters_data` |
+| Milestones | 9 | `milestones_create`, `milestones_stats`, `milestones_watch` |
+| Wiki | 18 | `wiki_create`, `wiki_get_by_slug`, `wiki_links_create` |
+| Memberships | 6 | `memberships_create`, `memberships_bulk_create`, `memberships_update` |
+| Roles | 5 | `roles_create`, `roles_update`, `roles_delete` |
+| Users | 8 | `users_me`, `users_stats`, `users_contacts` |
+| Statuses/taxonomias | 6 | `statuses_list`, `statuses_bulk_update_order` (enum: statuses, tipos, prioridades, severidades, points) |
+| Custom attributes | 7 | `custom_attributes_create`, `custom_attributes_values_update` (enum: epic, userstory, task, issue) |
+| Resolver | 7 | `resolver_project`, `resolver_userstory`, `resolver_wiki` |
+| Search / Timeline | 4 | `search`, `timeline_project` |
+| History | 6 | `history_get`, `history_comment_create`, `history_comment_undelete` (enum: userstory, task, issue, wiki) |
+| Webhooks | 9 | `webhooks_create`, `webhooks_test`, `webhooklogs_resend` |
+| Export/Import | 2 | `project_export`, `project_import` |
+| Anexos | 15 extras | `userstories_attachment_create`, `epics_attachment_update`, `wiki_attachment_delete` |
 
 Referência completa, gerada do catálogo: [docs/tools.md](docs/tools.md).
 
 Convenções:
 
-- **Updates exigem `version`.** Chame `taiga_*_get`, envie o `version` retornado; em
+- **Updates exigem `version`.** Chame `*_get`, envie o `version` retornado; em
   conflito (409) recarregue e repita.
 - **Paginação:** `page`, `page_size`, `all`. Respostas paginadas vêm como
   `{"data": [...], "pagination": {...}}`; com `all=true` (ou quando o Taiga não

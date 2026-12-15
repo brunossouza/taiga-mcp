@@ -23,7 +23,7 @@ fn docs_path() -> PathBuf {
 }
 
 fn domain(name: &str) -> &str {
-    name.split('_').nth(1).unwrap_or("other")
+    name.split('_').next().unwrap_or("other")
 }
 
 fn render() -> String {

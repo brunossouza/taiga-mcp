@@ -3,6 +3,14 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.0.0] - 2026-12-15
+
+### Alterado
+
+- **Breaking:** as 189 tools agora são anunciadas sem o prefixo `taiga_`
+  (`projects_list`, `userstories_create`, etc.). Os nomes antigos continuam
+  aceitos temporariamente apenas como aliases em `tools/call`.
+
 ## [2.1.0] - 2026-12-14
 
 ### Alterado
@@ -10,9 +18,9 @@ e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 - Descrições das tools e skill `taiga` esclarecem os contratos: envelope de
   listagens paginadas versus array puro (`all=true` ou sem metadados de paginação),
   `project` como id numérico nas tools normais e slug nos resolvers, uso de
-  `taiga_*_get_by_ref` em vez de resolver + get, formato dos objetos retornados por
-  `taiga_resolver_*`, refs de task separadas das de user story e parâmetro `text` de
-  `taiga_search`.
+  `*_get_by_ref` em vez de resolver + get, formato dos objetos retornados por
+  `resolver_*`, refs de task separadas das de user story e parâmetro `text` de
+  `search`.
 - `docs/tools.md` e snapshot de assinaturas atualizados para as novas descrições.
 - `README.md` e `docs/STABILITY.md` documentam explicitamente o formato das
   listagens não paginadas.
@@ -28,8 +36,8 @@ e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
-- Campo opcional `milestone_id` em `taiga_tasks_bulk_create` (exigido pelo
-  endpoint de bulk atual do Taiga) e `move_to` em `taiga_statuses_delete`,
+- Campo opcional `milestone_id` em `tasks_bulk_create` (exigido pelo
+  endpoint de bulk atual do Taiga) e `move_to` em `statuses_delete`,
   enviado como query `moveTo`.
 - Campos opcionais de ordenação (`milestone_id`, `after_userstory_id`,
   `before_userstory_id`) no reorder de backlog e `status_id`, `swimlane_id`,
@@ -37,28 +45,28 @@ e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Alterado
 
-- **Breaking:** `taiga_userstories_bulk_update_backlog_order`,
-  `taiga_userstories_bulk_update_sprint_order` e
-  `taiga_userstories_bulk_update_kanban_order` passam a receber
+- **Breaking:** `userstories_bulk_update_backlog_order`,
+  `userstories_bulk_update_sprint_order` e
+  `userstories_bulk_update_kanban_order` passam a receber
   `bulk_userstories` como lista de IDs (substituindo `bulk_stories` com
   `{us_id, order}`), alinhados à API do Taiga. Kanban exige `status_id` e sprint
   exige `milestone_id`; o reorder de sprint usa
   `/userstories/bulk_update_backlog_order`.
-- **Breaking:** o campo `points` de `taiga_userstories_create` e
-  `taiga_userstories_update` passa a mapear `role_id -> points_id` (inteiros),
+- **Breaking:** o campo `points` de `userstories_create` e
+  `userstories_update` passa a mapear `role_id -> points_id` (inteiros),
   conforme o `RolePointsField` do Taiga.
-- `taiga_project_import` envia o dump como arquivo multipart `dump.json` no
+- `project_import` envia o dump como arquivo multipart `dump.json` no
   campo `dump`, formato exigido pelo backend.
 - Snapshot de assinaturas e `docs/tools.md` atualizados.
 
 ### Corrigido
 
-- Criações e bulk creates (`taiga_*_create` e `taiga_*_bulk_create`) omitem
+- Criações e bulk creates (`*_create` e `*_bulk_create`) omitem
   campos opcionais não informados em vez de serializá-los como `null`, evitando
   erro HTTP 500 (`watchers`) e HTTP 400 (`us_order`, `taskboard_order`) no Taiga.
-- `taiga_tasks_bulk_create` mapeia `user_story_id` para `us_id`.
-- `taiga_epics_related_userstories_add` inclui o `epic` id no corpo.
-- `taiga_statuses_delete` envia o parâmetro `moveTo`, obrigatório para remover
+- `tasks_bulk_create` mapeia `user_story_id` para `us_id`.
+- `epics_related_userstories_add` inclui o `epic` id no corpo.
+- `statuses_delete` envia o parâmetro `moveTo`, obrigatório para remover
   itens de taxonomias.
 - Testes de regressão para corpos exatos de criação, bulk, ordenação,
   taxonomias, épicos, importação e pontos de user story.
@@ -84,7 +92,7 @@ e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
 ### Corrigido
 
-- Atualizações parciais (`taiga_*_update`) passam a enviar somente os campos
+- Atualizações parciais (`*_update`) passam a enviar somente os campos
   informados no `PATCH`. O Taiga trata `PATCH` como atualização parcial e retorna
   erro quando recebe `null` nos campos não alterados; antes, o MCP enviava `null`
   em todos os campos `Option` não preenchidos nas 13 chamadas de atualização.
@@ -93,7 +101,7 @@ e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 ### Documentação
 
 - Skill `taiga` descrevendo os fluxos `criar`, `puxar` e `concluir` sobre as tools
-  `taiga_*`, com prévia e confirmação explícita antes de qualquer escrita.
+  `*`, com prévia e confirmação explícita antes de qualquer escrita.
 
 ## [1.0.3] - 2026-12-10
 
@@ -146,7 +154,7 @@ Primeiro release estável. A superfície pública (nomes, descrições e JSON Sc
 
 ### Congelado
 
-- Nomes das 189 tools (`taiga_*`).
+- Nomes das 189 tools (`*`).
 - JSON Schema de entrada de cada tool (campos, tipos, obrigatoriedade, enums).
 - Formato de resposta: JSON puro; envelope `data`/`pagination` em listagens paginadas.
 - Variáveis de ambiente e flags documentadas.
@@ -216,7 +224,7 @@ Primeiro release estável. A superfície pública (nomes, descrições e JSON Sc
 ### Alterado
 
 - Conjunto exposto passa de 172 para 189 tools.
-- `taiga_webhooks_delete` exige `TAIGA_ENABLE_DESTRUCTIVE`; comentários são reversíveis
+- `webhooks_delete` exige `TAIGA_ENABLE_DESTRUCTIVE`; comentários são reversíveis
   (exclusão/restauração) e exigem apenas escrita habilitada.
 
 ## [0.5.0] - 2026-12-10
@@ -252,8 +260,8 @@ Primeiro release estável. A superfície pública (nomes, descrições e JSON Sc
 ### Alterado
 
 - Conjunto exposto passa de 111 para 148 tools.
-- `taiga_wiki_update` exige `version` (OCC).
-- `taiga_memberships_delete` é tratado como operação reversível (exige apenas
+- `wiki_update` exige `version` (OCC).
+- `memberships_delete` é tratado como operação reversível (exige apenas
   `TAIGA_READ_ONLY` desligado); `roles_delete`, `wiki_delete` e `wiki_links_delete`
   exigem `TAIGA_ENABLE_DESTRUCTIVE`.
 
@@ -279,7 +287,7 @@ Primeiro release estável. A superfície pública (nomes, descrições e JSON Sc
 ### Adicionado
 
 - Upload, edição e exclusão de anexos para user stories, tasks e issues
-  (9 tools: `taiga_{userstories,tasks,issues}_attachment_{create,update,delete}`).
+  (9 tools: `{userstories,tasks,issues}_attachment_{create,update,delete}`).
 - Upload por `file_path` restrito a `TAIGA_ALLOWED_UPLOAD_DIRS` (proteção contra
   path traversal) ou por `content_base64`, inclusive com prefixo `data:` URI.
 - Limite de tamanho (`TAIGA_MAX_UPLOAD_BYTES`), inferência de MIME por extensão e
@@ -303,7 +311,7 @@ Primeiro release estável. A superfície pública (nomes, descrições e JSON Sc
     filtros, votos, watch, anexos (list/get).
   - Tasks: CRUD, `get_by_ref`, bulk create, filtros, votos, watch, anexos (list/get).
   - Issues: CRUD, `get_by_ref`, bulk create, filtros, votos, watch, anexos (list/get).
-- Extra: `taiga_userstories_bulk_update_milestone`.
+- Extra: `userstories_bulk_update_milestone`.
 - Cliente HTTP com login, refresh automático em 401, single-flight de autenticação,
   retry em 429/5xx, `Retry-After`, backoff com jitter e semáforo de concorrência.
 - Concorrência otimista: `version` obrigatório em updates; 409 vira erro acionável.

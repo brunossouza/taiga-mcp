@@ -16,7 +16,7 @@ use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body
 #[tool_router(router = wiki_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_wiki_list",
+        name = "wiki_list",
         description = "List wiki pages of a project with pagination.",
         annotations(
             read_only_hint = true,
@@ -44,7 +44,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_create",
+        name = "wiki_create",
         description = "Create a wiki page with markdown content.",
         annotations(
             read_only_hint = false,
@@ -68,7 +68,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_get",
+        name = "wiki_get",
         description = "Get a wiki page by id.",
         annotations(
             read_only_hint = true,
@@ -86,7 +86,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_get_by_slug",
+        name = "wiki_get_by_slug",
         description = "Get a wiki page by slug inside a project.",
         annotations(
             read_only_hint = true,
@@ -107,7 +107,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_update",
+        name = "wiki_update",
         description = "Partially update a wiki page. `version` must be current.",
         annotations(
             read_only_hint = false,
@@ -131,7 +131,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_delete",
+        name = "wiki_delete",
         description = "Delete a wiki page. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
@@ -151,7 +151,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_watch",
+        name = "wiki_watch",
         description = "Watch a wiki page. notify_level: 1 = all, 2 = involved, 3 = none.",
         annotations(
             read_only_hint = false,
@@ -174,7 +174,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_unwatch",
+        name = "wiki_unwatch",
         description = "Stop watching a wiki page.",
         annotations(
             read_only_hint = false,
@@ -196,7 +196,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_watchers",
+        name = "wiki_watchers",
         description = "List wiki page watchers.",
         annotations(
             read_only_hint = true,
@@ -214,7 +214,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_attachments_list",
+        name = "wiki_attachments_list",
         description = "List attachments of a wiki page.",
         annotations(
             read_only_hint = true,
@@ -243,7 +243,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_links_list",
+        name = "wiki_links_list",
         description = "List wiki navigation links of a project.",
         annotations(
             read_only_hint = true,
@@ -271,7 +271,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_links_create",
+        name = "wiki_links_create",
         description = "Create a wiki link.",
         annotations(
             read_only_hint = false,
@@ -295,7 +295,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_links_get",
+        name = "wiki_links_get",
         description = "Get a wiki link by id.",
         annotations(
             read_only_hint = true,
@@ -313,7 +313,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_links_update",
+        name = "wiki_links_update",
         description = "Partially update a wiki link.",
         annotations(
             read_only_hint = false,
@@ -340,7 +340,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_wiki_links_delete",
+        name = "wiki_links_delete",
         description = "Delete a wiki link. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,

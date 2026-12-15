@@ -136,7 +136,7 @@ async fn tasks_bulk_create_omits_unset_fields() {
 }
 
 #[tokio::test]
-async fn tasks_bulk_create_surfaces_taiga_validation_error() {
+async fn tasks_bulk_create_surfaces_validation_error() {
     let (mock, server) = fixture().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/tasks/bulk_create"))

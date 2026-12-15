@@ -57,15 +57,23 @@ fn core_toolset_hides_extras() {
 }
 
 #[test]
+fn listed_tool_names_have_no_legacy_prefix() {
+    let server = TaigaServer::new(config(&[])).unwrap();
+    let names = tool_names(&server);
+    assert_eq!(names.len(), CORE_TOOLS.len() + EXTRA_TOOLS.len());
+    assert!(names.iter().all(|name| !name.starts_with("taiga_")));
+}
+
+#[test]
 fn disabled_tools_are_not_listed() {
     let server = TaigaServer::new(config(&[(
         "TAIGA_DISABLED_TOOLS",
-        "taiga_projects_delete,taiga_issues_delete",
+        "taiga_projects_delete,issues_delete",
     )]))
     .unwrap();
     let names = tool_names(&server);
-    assert!(!names.iter().any(|name| name == "taiga_projects_delete"));
-    assert!(!names.iter().any(|name| name == "taiga_issues_delete"));
+    assert!(!names.iter().any(|name| name == "projects_delete"));
+    assert!(!names.iter().any(|name| name == "issues_delete"));
     assert_eq!(names.len(), CORE_TOOLS.len() + EXTRA_TOOLS.len() - 2);
 }
 
@@ -92,16 +100,16 @@ fn representative_annotations_describe_effects_not_policy_guards() {
     let server = TaigaServer::new(config(&[])).unwrap();
     let router = server.tool_router();
     for (name, read_only, destructive, idempotent) in [
-        ("taiga_projects_list", true, false, true),
-        ("taiga_projects_create", false, false, false),
-        ("taiga_projects_update", false, true, false),
-        ("taiga_history_comment_create", false, false, false),
-        ("taiga_history_comment_delete", false, true, false),
-        ("taiga_webhooks_test", false, true, false),
-        ("taiga_webhooklogs_resend", false, true, false),
-        ("taiga_project_export", false, false, false),
-        ("taiga_userstories_attachment_create", false, false, false),
-        ("taiga_userstories_attachment_delete", false, true, false),
+        ("projects_list", true, false, true),
+        ("projects_create", false, false, false),
+        ("projects_update", false, true, false),
+        ("history_comment_create", false, false, false),
+        ("history_comment_delete", false, true, false),
+        ("webhooks_test", false, true, false),
+        ("webhooklogs_resend", false, true, false),
+        ("project_export", false, false, false),
+        ("userstories_attachment_create", false, false, false),
+        ("userstories_attachment_delete", false, true, false),
     ] {
         let tool = router.get(name).expect("tool exists");
         let hints = tool.annotations.as_ref().expect("tool annotations");
@@ -133,12 +141,12 @@ fn update_tools_require_version() {
     let server = TaigaServer::new(config(&[])).unwrap();
     let router = server.tool_router();
     for name in [
-        "taiga_projects_update",
-        "taiga_userstories_update",
-        "taiga_tasks_update",
-        "taiga_issues_update",
-        "taiga_epics_update",
-        "taiga_wiki_update",
+        "projects_update",
+        "userstories_update",
+        "tasks_update",
+        "issues_update",
+        "epics_update",
+        "wiki_update",
     ] {
         let tool = router.get(name).expect("tool exists");
         let required = tool

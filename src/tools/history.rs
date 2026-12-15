@@ -15,7 +15,7 @@ use crate::tools::object;
 #[tool_router(router = history_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_history_get",
+        name = "history_get",
         description = "Get the change history of a user story, task, issue or wiki page.",
         annotations(
             read_only_hint = true,
@@ -39,7 +39,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_history_comment_create",
+        name = "history_comment_create",
         description = "Add a comment to an entity (posted through a PATCH with the current version).",
         annotations(
             read_only_hint = false,
@@ -70,7 +70,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_history_comment_versions",
+        name = "history_comment_versions",
         description = "List the versions of a history comment.",
         annotations(
             read_only_hint = true,
@@ -100,7 +100,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_history_comment_edit",
+        name = "history_comment_edit",
         description = "Edit a history comment.",
         annotations(
             read_only_hint = false,
@@ -136,7 +136,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_history_comment_delete",
+        name = "history_comment_delete",
         description = "Delete a history comment (reversible with undelete).",
         annotations(
             read_only_hint = false,
@@ -171,7 +171,7 @@ impl TaigaServer {
     }
 
     #[tool(
-        name = "taiga_history_comment_undelete",
+        name = "history_comment_undelete",
         description = "Restore a deleted comment.",
         annotations(
             read_only_hint = false,

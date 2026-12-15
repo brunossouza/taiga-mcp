@@ -12,7 +12,7 @@ use crate::mcp::response;
 #[tool_router(router = search_router, vis = "pub(crate)")]
 impl TaigaServer {
     #[tool(
-        name = "taiga_search",
+        name = "search",
         description = "Search across user stories, tasks, issues and wiki pages of a project. `project` is the numeric project id and the search term goes in `text`.",
         annotations(
             read_only_hint = true,

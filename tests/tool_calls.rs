@@ -55,7 +55,7 @@ async fn response(
 }
 
 #[tokio::test]
-async fn every_named_tool_calls_the_expected_taiga_endpoint() {
+async fn every_named_tool_calls_the_expected_endpoint() {
     let cases: Vec<Case> = serde_json::from_str(cases::CASES).expect("valid tool cases");
     let names: BTreeSet<&str> = cases.iter().map(|case| case.name.as_str()).collect();
     let expected: BTreeSet<&str> = CORE_TOOLS.iter().chain(EXTRA_TOOLS).copied().collect();
@@ -156,6 +156,33 @@ async fn every_named_tool_calls_the_expected_taiga_endpoint() {
         assert!(text.contains(expected_text), "{}: {text}", case.name);
         drop(guard);
     }
+
+    let legacy_guard = Mock::given(method("GET"))
+        .and(path("/api/v1/projects"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({"marker": "legacy-ok"})))
+        .expect(1)
+        .mount_as_scoped(&mock)
+        .await;
+    let legacy_id = cases.len() as u64 + 2;
+    write_line(
+        &mut stdin,
+        &json!({
+            "jsonrpc": "2.0", "id": legacy_id, "method": "tools/call",
+            "params": {"name": "taiga_projects_list", "arguments": {}}
+        }),
+    )
+    .await;
+    let legacy_result = response(&mut lines, legacy_id).await;
+    assert!(
+        legacy_result.get("error").is_none() && legacy_result["result"]["isError"] != true,
+        "legacy alias failed: {legacy_result}"
+    );
+    assert!(
+        legacy_result["result"]["content"][0]["text"]
+            .as_str()
+            .is_some_and(|text| text.contains("legacy-ok"))
+    );
+    drop(legacy_guard);
 
     drop(stdin);
     let status = tokio::time::timeout(Duration::from_secs(5), child.wait())
