@@ -75,6 +75,17 @@ Requisito de compilação: Rust 1.88+ (edition 2024).
 Linux (x86_64/aarch64), macOS (x86_64/aarch64) e Windows (x86_64) em
 [Releases](https://github.com/brunossouza/taiga-mcp/releases), com checksums SHA-256.
 
+### skill para agentes (opcional)
+
+Instale a skill `taiga` (fluxos `criar`, `puxar` e `concluir`) no seu agente com:
+
+```bash
+npx skills add brunossouza/taiga-mcp --skill taiga
+```
+
+A skill fica em [`skills/taiga/SKILL.md`](skills/taiga/SKILL.md) e pressupõe o
+servidor `taiga-mcp` configurado no cliente MCP.
+
 ## Configuração
 
 Três variáveis são obrigatórias:
