@@ -288,6 +288,49 @@ pub(crate) fn create_body(mut value: Value) -> Value {
     value
 }
 
+/// Creates a resource and, when `watchers` is provided, applies it with a
+/// follow-up PATCH. Taiga validates `watchers` on POST but its watched-resource
+/// serializer ignores the field while creating, so a POST alone never sets
+/// watchers (PATCH replaces the watcher list and requires the current version).
+pub(crate) async fn create_with_watchers(
+    server: &TaigaServer,
+    path: &str,
+    mut body: Value,
+    watchers: Option<Vec<i64>>,
+) -> CallToolResult {
+    if let Value::Object(map) = &mut body {
+        map.remove("watchers");
+    }
+    let created = match server.client().post(path, &body).await {
+        Ok(created) => created,
+        Err(error) => return response::error(&error),
+    };
+    let Some(watchers) = watchers else {
+        return response::ok(created.data);
+    };
+    let id = created.data.get("id").and_then(Value::as_i64);
+    let version = created.data.get("version").and_then(Value::as_i64);
+    let (Some(id), Some(version)) = (id, version) else {
+        return response::error_message(
+            "Resource was created, but the response did not include id/version to apply watchers.",
+        );
+    };
+    let payload = object(vec![
+        ("version", Value::from(version)),
+        ("watchers", serde_json::json!(watchers)),
+    ]);
+    match server
+        .client()
+        .patch(&format!("{path}/{id}"), &payload)
+        .await
+    {
+        Ok(updated) => response::ok(updated.data),
+        Err(error) => response::error_message(format!(
+            "Resource {id} was created, but applying watchers failed: {error}"
+        )),
+    }
+}
+
 pub(crate) fn with_filters(query: Query, filters: &Option<Filters>) -> Query {
     let mut query = query;
     if let Some(filters) = filters {

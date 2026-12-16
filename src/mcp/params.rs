@@ -584,6 +584,8 @@ pub enum TaxonomyResource {
     TaskStatus,
     /// Issue statuses (`/issue-statuses`).
     IssueStatus,
+    /// Epic statuses (`/epic-statuses`).
+    EpicStatus,
     /// Issue types (`/issue-types`).
     IssueType,
     /// Issue priorities (`/priorities`).
@@ -600,6 +602,7 @@ impl TaxonomyResource {
             Self::UserStoryStatus => "/userstory-statuses",
             Self::TaskStatus => "/task-statuses",
             Self::IssueStatus => "/issue-statuses",
+            Self::EpicStatus => "/epic-statuses",
             Self::IssueType => "/issue-types",
             Self::Priority => "/priorities",
             Self::Severity => "/severities",
@@ -612,6 +615,7 @@ impl TaxonomyResource {
             Self::UserStoryStatus => "bulk_userstory_statuses",
             Self::TaskStatus => "bulk_task_statuses",
             Self::IssueStatus => "bulk_issue_statuses",
+            Self::EpicStatus => "bulk_epic_statuses",
             Self::IssueType => "bulk_issue_types",
             Self::Priority => "bulk_priorities",
             Self::Severity => "bulk_severities",

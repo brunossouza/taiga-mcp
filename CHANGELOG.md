@@ -3,6 +3,22 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.1.0] - 2026-12-16
+
+### Adicionado
+
+- Valor `epic_status` em `TaxonomyResource`, habilitando `statuses_list`,
+  `statuses_create`, `statuses_get`, `statuses_update`, `statuses_delete` e
+  `statuses_bulk_update_order` para `/epic-statuses` (campo de bulk
+  `bulk_epic_statuses`).
+
+### Corrigido
+
+- Parâmetro `watchers` nas tools de criação (`epics_create`,
+  `userstories_create`, `tasks_create`, `issues_create`, `milestones_create` e
+  `wiki_create`) agora é aplicado via `PATCH` após a criação, pois o Taiga
+  ignora `watchers` no `POST`.
+
 ## [3.0.0] - 2026-12-15
 
 ### Alterado
