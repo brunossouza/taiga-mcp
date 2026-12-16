@@ -223,3 +223,39 @@ async fn delete_epic_requires_destructive_opt_in() {
     assert_eq!(result.is_error, Some(true));
     assert!(text(&result).contains("TAIGA_ENABLE_DESTRUCTIVE"));
 }
+
+#[tokio::test]
+async fn epic_create_applies_watchers_with_patch() {
+    let (mock, server) = fixture().await;
+    Mock::given(method("POST"))
+        .and(path("/api/v1/epics"))
+        .and(body_json(json!({
+            "project": 1,
+            "subject": "Com watchers",
+            "description": "epic description",
+            "color": "#ABCABC",
+            "tags": ["ux"]
+        })))
+        .respond_with(ResponseTemplate::new(201).set_body_json(json!({"id": 15, "version": 1})))
+        .mount(&mock)
+        .await;
+    Mock::given(method("PATCH"))
+        .and(path("/api/v1/epics/15"))
+        .and(body_json(json!({"version": 1, "watchers": [14]})))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_json(json!({"id": 15, "version": 2, "watchers": [14]})),
+        )
+        .mount(&mock)
+        .await;
+
+    let mut params = epic_create();
+    params.subject = "Com watchers".to_string();
+    params.watchers = Some(vec![14]);
+    let result = server.epics_create(Parameters(params)).await;
+    assert_ne!(result.is_error, Some(true), "{}", text(&result));
+    assert!(
+        text(&result).contains("\"watchers\": [\n    14\n  ]")
+            || text(&result).contains("[\n    14\n  ]")
+    );
+}

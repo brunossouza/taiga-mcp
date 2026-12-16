@@ -10,7 +10,10 @@ use crate::mcp::params::{
     IdParams, MilestoneCreateParams, MilestoneListParams, MilestoneUpdateParams, WatchParams,
 };
 use crate::mcp::{TaigaServer, response};
-use crate::tools::{body, create_body, fetch_list, object, opt_value, update_body, with_filters};
+use crate::tools::{
+    body, create_body, create_with_watchers, fetch_list, object, opt_value, update_body,
+    with_filters,
+};
 
 #[tool_router(router = milestones_router, vis = "pub(crate)")]
 impl TaigaServer {
@@ -62,11 +65,8 @@ impl TaigaServer {
         if let Err(error) = self.policy().ensure_write() {
             return response::error(&error);
         }
-        response::finish(
-            self.client()
-                .post("/milestones", &create_body(body(&params)))
-                .await,
-        )
+        let watchers = params.watchers.clone();
+        create_with_watchers(self, "/milestones", create_body(body(&params)), watchers).await
     }
 
     #[tool(
