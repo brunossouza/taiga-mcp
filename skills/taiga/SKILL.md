@@ -26,7 +26,7 @@ Sem subcomando, pergunte qual fluxo o usuário quer.
    - statuses de user story e task: `statuses_list(resource="user_story_status"|"task_status", project=<project_id>)`;
    - pontos: `statuses_list(resource="points", project=<project_id>)`;
    - papéis: `roles_list(project=<project_id>)`;
-   - atributos personalizados: `custom_attributes_list(entity="userstory", project=<project_id>)`.
+   - atributos personalizados: `custom_attributes_list(entity="userstory"|"task", project=<project_id>)`, conforme os itens envolvidos.
 
 Para listagens, use `all=true` apenas quando precisar de todos os resultados; caso contrário, siga a paginação (`page`, `page_size`) e filtre pelo projeto/entidade. Não suponha suporte a shell ou a `jq` para processar respostas de tools.
 
@@ -67,10 +67,10 @@ Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha ta
 3. Consulte os statuses do projeto e prepare uma user story em estado inicial adequado; não presuma que um status chamado `New` ou um ID específico exista.
 4. Mostre a prévia completa: projeto, título, descrição, sprint, tags, épico candidato, responsável, status e tasks.
 5. Peça confirmação explícita antes de gravar qualquer dado.
-6. Depois do OK:
+6. Depois do OK, crie a user story e todas as tasks mostradas na prévia; não encerre o fluxo após criar apenas a user story:
    - crie a user story com `userstories_create` (project, subject e os campos escolhidos, como description, status, milestone, assigned_to e tags);
    - associe o épico confirmado com `epics_related_userstories_add`;
-   - crie cada task com `tasks_create` (project, subject, user_story e os campos escolhidos, como milestone, status e assigned_to).
+   - crie cada task da prévia com `tasks_create` (project, subject, user_story=<id da user story criada> e os campos escolhidos, como milestone, status e assigned_to). Se uma criação falhar, informe quais itens foram criados e quais falharam; não repita criações bem-sucedidas.
 7. Informe refs, links devolvidos e qualquer falha parcial. Não repita uma criação bem-sucedida só porque uma etapa posterior falhou.
 
 ## 5. Fluxo `puxar <#ref>`
@@ -93,13 +93,13 @@ Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha ta
    - tags que serão adicionadas, preservando as existentes;
    - pontos, se aplicáveis: consulte as opções com `statuses_list(resource="points", project=<project_id>)` e papéis com `roles_list(project=<project_id>)`; sugira valores compatíveis com esses resultados e com o escopo real, sem IDs fixos;
    - comentário com resumo, critérios atendidos, mudanças, como testar e pendências;
-   - campos personalizados relevantes: descubra nomes/IDs com `custom_attributes_list(entity="userstory", project=<project_id>)`; só proponha valores disponíveis e conhecidos. Não presuma campos de Git, linhas de código ou horas.
+   - Custom Fields: consulte as definições com `custom_attributes_list(entity="userstory"|"task", project=<project_id>)` e os valores atuais com `custom_attributes_values_get(entity="userstory"|"task", id=<id>)` para a user story e cada task em conclusão. Considere o tipo, as opções disponíveis e o valor atual de cada campo. Proponha preenchimento quando o valor puder ser deduzido do trabalho realmente realizado; preserve valores existentes sem motivo comprovado para alterá-los. Não invente dados de Git, linhas de código, horas ou qualquer outro valor. Se um campo aplicável não puder ser preenchido com segurança, pergunte o valor ao usuário antes de preparar a atualização.
 5. Peça confirmação explícita para todas as alterações antes de gravar, inclusive status, pontos, tags, comentário e atributos.
 6. Depois do OK, atualize com tools e dados atuais:
    - `userstories_update` com o ID, `version` atual e o mapa completo de `points`/lista completa de `tags` sempre que esses campos forem alterados;
    - `tasks_update` para cada task que realmente deve mudar, cada uma com seu ID e `version` atual;
    - `history_comment_create(entity="userstory", id=<id>, comment=<texto>, version=<version_atual>)`;
-   - se atributos personalizados forem confirmados, obtenha os valores com `custom_attributes_values_get(entity="userstory", id=<id>)` e atualize com `custom_attributes_values_update`, usando a versão atual retornada e `attributes_values` com os IDs de atributo como chaves string.
+   - para cada user story ou task com Custom Fields confirmados para alteração, releia os valores imediatamente antes de gravar com `custom_attributes_values_get(entity="userstory"|"task", id=<id>)` e atualize com `custom_attributes_values_update`, usando o `version` atual retornado e `attributes_values` com os IDs dos atributos como chaves string. Preserve os demais valores existentes e aplique apenas as alterações confirmadas.
 7. Se houver conflito de versão, releia o item, reaplique apenas as alterações confirmadas e peça nova confirmação se a prévia mudar.
 
 ## 7. Regras gerais
@@ -107,6 +107,7 @@ Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha ta
 - Nenhuma escrita no Taiga sem prévia e confirmação explícita, inclusive comentários, associação de épico e alterações de status.
 - Use os nomes exatos das tools MCP `*` e os schemas anunciados pelo servidor. Statuses e atributos são APIs unificadas: use `statuses_*` com `resource` e `custom_attributes_*` com `entity`; histórico/comentários usam `history_*`.
 - Updates exigem o `version` atual. Releia imediatamente antes de atualizar; não reutilize versões antigas nem invente valores de status, papel, ponto ou atributo.
+- Custom Fields podem existir em user stories e tasks; consulte a entidade correta e respeite tipos, opções e valores já definidos. Não grave valor inferido sem mostrá-lo na prévia e obter confirmação.
 - Preserve campos existentes que não foram pedidos para alteração. Nunca inclua dados pessoais desnecessários, tokens ou segredos em descrições e comentários.
 
 ### Contratos das tools e erros comuns
