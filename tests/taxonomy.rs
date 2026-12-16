@@ -278,3 +278,50 @@ async fn taxonomy_delete_sends_move_to_query() {
     assert_ne!(result.is_error, Some(true), "{}", text(&result));
     assert!(text(&result).contains("deleted"));
 }
+
+#[tokio::test]
+async fn lists_epic_statuses() {
+    let (mock, server) = fixture().await;
+    Mock::given(method("GET"))
+        .and(path("/api/v1/epic-statuses"))
+        .and(query_param("project", "1"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!([{"id": 7, "name": "Open"}])))
+        .mount(&mock)
+        .await;
+
+    let result = server
+        .statuses_list(Parameters(TaxonomyListParams {
+            resource: TaxonomyResource::EpicStatus,
+            project: Some(1),
+            page: None,
+            page_size: None,
+            all: None,
+            filters: None,
+        }))
+        .await;
+    assert_ne!(result.is_error, Some(true), "{}", text(&result));
+    assert!(text(&result).contains("Open"));
+}
+
+#[tokio::test]
+async fn bulk_reorders_epic_statuses() {
+    let (mock, server) = fixture().await;
+    Mock::given(method("POST"))
+        .and(path("/api/v1/epic-statuses/bulk_update_order"))
+        .and(body_partial_json(json!({
+            "project": 1,
+            "bulk_epic_statuses": [[1, 10], [2, 5]]
+        })))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!([{"id": 1}])))
+        .mount(&mock)
+        .await;
+
+    let result = server
+        .statuses_bulk_update_order(Parameters(TaxonomyBulkOrderParams {
+            resource: TaxonomyResource::EpicStatus,
+            project: 1,
+            bulk_orders: vec![[1, 10], [2, 5]],
+        }))
+        .await;
+    assert_ne!(result.is_error, Some(true), "{}", text(&result));
+}

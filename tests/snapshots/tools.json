@@ -4286,6 +4286,11 @@
               "type": "string"
             },
             {
+              "const": "epic_status",
+              "description": "Epic statuses (`/epic-statuses`).",
+              "type": "string"
+            },
+            {
               "const": "issue_type",
               "description": "Issue types (`/issue-types`).",
               "type": "string"
@@ -4368,6 +4373,11 @@
             {
               "const": "issue_status",
               "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "epic_status",
+              "description": "Epic statuses (`/epic-statuses`).",
               "type": "string"
             },
             {
@@ -4475,6 +4485,11 @@
               "type": "string"
             },
             {
+              "const": "epic_status",
+              "description": "Epic statuses (`/epic-statuses`).",
+              "type": "string"
+            },
+            {
               "const": "issue_type",
               "description": "Issue types (`/issue-types`).",
               "type": "string"
@@ -4554,6 +4569,11 @@
               "type": "string"
             },
             {
+              "const": "epic_status",
+              "description": "Epic statuses (`/epic-statuses`).",
+              "type": "string"
+            },
+            {
               "const": "issue_type",
               "description": "Issue types (`/issue-types`).",
               "type": "string"
@@ -4603,7 +4623,7 @@
       "openWorldHint": true,
       "readOnlyHint": true
     },
-    "description": "List a taxonomy: user_story_status, task_status, issue_status, issue_type, priority, severity or points.",
+    "description": "List a taxonomy. `resource` accepts: user_story_status, task_status, issue_status, epic_status, issue_type, priority, severity, points.",
     "input_schema": {
       "$defs": {
         "TaxonomyResource": {
@@ -4622,6 +4642,11 @@
             {
               "const": "issue_status",
               "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "epic_status",
+              "description": "Epic statuses (`/epic-statuses`).",
               "type": "string"
             },
             {
@@ -4724,6 +4749,11 @@
             {
               "const": "issue_status",
               "description": "Issue statuses (`/issue-statuses`).",
+              "type": "string"
+            },
+            {
+              "const": "epic_status",
+              "description": "Epic statuses (`/epic-statuses`).",
               "type": "string"
             },
             {

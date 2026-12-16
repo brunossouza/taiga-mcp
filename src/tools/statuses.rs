@@ -17,7 +17,7 @@ use crate::tools::{body, fetch_list, object, opt_value, update_body, with_filter
 impl TaigaServer {
     #[tool(
         name = "statuses_list",
-        description = "List a taxonomy: user_story_status, task_status, issue_status, issue_type, priority, severity or points.",
+        description = "List a taxonomy. `resource` accepts: user_story_status, task_status, issue_status, epic_status, issue_type, priority, severity, points.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,

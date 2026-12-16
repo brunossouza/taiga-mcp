@@ -674,7 +674,7 @@ Parâmetros obrigatórios: resource, id
 
 ### `statuses_list`
 
-List a taxonomy: user_story_status, task_status, issue_status, issue_type, priority, severity or points.
+List a taxonomy. `resource` accepts: user_story_status, task_status, issue_status, epic_status, issue_type, priority, severity, points.
 
 Parâmetros obrigatórios: resource
 
