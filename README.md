@@ -3,10 +3,12 @@
 Servidor [MCP](https://modelcontextprotocol.io) para o [Taiga](https://taiga.io), escrito em Rust.
 Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stories, tasks e issues.
 
+**Idiomas:** Português (Brasil) · [English](https://github.com/brunossouza/taiga-mcp/wiki/en/Home)
+
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v1.0.0
+## Estado atual — v3.1.0
 
 - **189 tools** cobrindo projects, user stories, tasks, issues, epics, milestones, wiki,
   memberships, roles, users, statuses/taxonomias, custom attributes, resolver, search,
@@ -22,7 +24,9 @@ com paridade de nomes de tools no conjunto principal.
   mas não aparecem em `tools/list`; migre para os nomes sem prefixo.
 - Statuses e custom attributes são consolidados em tools genéricas com enum
   (`statuses_*` e `custom_attributes_*`) em vez de dezenas de tools
-  quase idênticas.
+  quase idênticas; taxonomias incluem `epic_status` (`/epic-statuses`).
+- `watchers` nas tools de criação é aplicado via `PATCH` após o `POST`, pois o
+  Taiga ignora o campo no create.
 - Cliente HTTP com login/refresh de token, `Retry-After`, backoff, controle de concorrência e limite de resposta.
 - Concorrência otimista (OCC): updates exigem `version`; conflitos retornam mensagem acionável.
 - Paginação com `page`/`page_size`/`all` e envelope com metadados `x-pagination-*`.
@@ -45,10 +49,10 @@ O mise baixa o binário do GitHub Releases correspondente à sua plataforma
 (Linux e macOS em x86_64/aarch64, Windows em x86_64) e o coloca no `PATH`:
 
 ```bash
-taiga-mcp --version   # taiga-mcp 1.0.0
+taiga-mcp --version   # taiga-mcp 3.1.0
 ```
 
-Para fixar uma versão: `mise use -g github:brunossouza/taiga-mcp@1.0.0`.
+Para fixar uma versão: `mise use -g github:brunossouza/taiga-mcp@3.1.0`.
 
 > Se você usa `minimum_release_age` (cooldown de releases novas), a versão recém-publicada
 > pode ficar oculta até passar o período. Libere pontualmente com
@@ -191,7 +195,7 @@ publique a porta apenas na interface desejada (ex.: `-p 127.0.0.1:8080:8080`).
 | Memberships | 6 | `memberships_create`, `memberships_bulk_create`, `memberships_update` |
 | Roles | 5 | `roles_create`, `roles_update`, `roles_delete` |
 | Users | 8 | `users_me`, `users_stats`, `users_contacts` |
-| Statuses/taxonomias | 6 | `statuses_list`, `statuses_bulk_update_order` (enum: statuses, tipos, prioridades, severidades, points) |
+| Statuses/taxonomias | 6 | `statuses_list`, `statuses_bulk_update_order` (enum: `user_story_status`, `task_status`, `issue_status`, `epic_status`, `issue_type`, `priority`, `severity`, `points`) |
 | Custom attributes | 7 | `custom_attributes_create`, `custom_attributes_values_update` (enum: epic, userstory, task, issue) |
 | Resolver | 7 | `resolver_project`, `resolver_userstory`, `resolver_wiki` |
 | Search / Timeline | 4 | `search`, `timeline_project` |
@@ -212,6 +216,12 @@ Convenções:
   `Array.isArray(r) ? r : r.data` em scripts de Code Mode.
 - **Filtros:** campos tipados + `filters` para qualquer filtro do Taiga
   (`{"status__is_closed": false, "assigned_to": 12}`).
+- **Taxonomias:** as tools `statuses_*` aceitam `resource` como
+  `user_story_status`, `task_status`, `issue_status`, `epic_status`,
+  `issue_type`, `priority`, `severity` ou `points`.
+- **Watchers na criação:** `watchers` em `*_create` é aplicado com um `PATCH`
+  logo após o `POST`; se o `PATCH` falhar, o recurso já foi criado e o erro
+  informa o id.
 - **Escrita:** bloqueada com `TAIGA_READ_ONLY=true`; deletes exigem
   `TAIGA_ENABLE_DESTRUCTIVE=true`.
 - **Anexos:** envie por `file_path` (dentro de `TAIGA_ALLOWED_UPLOAD_DIRS`) ou
@@ -256,7 +266,7 @@ TAIGA_E2E_USERNAME=user TAIGA_E2E_PASSWORD=secret \
 O teste cria um projeto temporário, user story (com update via OCC), task, issue,
 consulta stats e busca, e remove o projeto no final.
 
-## Roadmap
+## Roadmap e histórico
 
 | Versão | Escopo |
 | --- | --- |
@@ -270,6 +280,14 @@ consulta stats e busca, e remove o projeto no final.
 | 0.8.0 | snapshot de assinaturas, conformidade MCP e E2E opcional |
 | 0.8.1 | empacotamento Podman (`Containerfile`, `compose.yaml`) |
 | 1.0.0 | contrato público congelado (nomes + schemas) e política de estabilidade |
+| 1.1.0 | anotações MCP explícitas nas 189 tools e teste de conformidade das chamadas |
+| 2.0.0 | payloads alinhados à API do Taiga (bulk reorder, points por role, import multipart, campos opcionais omitidos) |
+| 2.1.0 | contratos das tools esclarecidos e orientação em erros 404 do resolver |
+| 3.0.0 | nomes canônicos sem prefixo `taiga_` (breaking) |
+| 3.1.0 | suporte a `epic_status` em `TaxonomyResource` e aplicação de `watchers` via PATCH na criação |
+
+Histórico completo em [CHANGELOG.md](CHANGELOG.md) e na página
+[Changelog da wiki](https://github.com/brunossouza/taiga-mcp/wiki/Changelog).
 
 > O servidor de referência expõe ~227 tools porque gera 42 tools de statuses e 28 de
 > custom attributes em loop. Aqui os mesmos domínios são atendidos por 13 tools
