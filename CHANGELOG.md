@@ -3,6 +3,15 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+
+- Valor `epic_status` em `TaxonomyResource`, habilitando `statuses_list`,
+  `statuses_create`, `statuses_get`, `statuses_update`, `statuses_delete` e
+  `statuses_bulk_update_order` para `/epic-statuses` (campo de bulk
+  `bulk_epic_statuses`).
+
 ## [3.0.0] - 2026-12-15
 
 ### Alterado
