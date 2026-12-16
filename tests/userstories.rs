@@ -10,6 +10,7 @@ use taiga_mcp::TaigaServer;
 use taiga_mcp::config::Config;
 use taiga_mcp::mcp::params::{
     UserStoryBulkKanbanOrderParams, UserStoryBulkOrderParams, UserStoryBulkSprintOrderParams,
+    UserStoryCreateParams,
 };
 
 fn config(base_url: &str) -> Config {
@@ -123,4 +124,51 @@ async fn sprint_order_uses_backlog_endpoint_with_milestone() {
         }))
         .await;
     assert_ne!(result.is_error, Some(true), "{}", text(&result));
+}
+
+#[tokio::test]
+async fn userstory_create_applies_watchers_with_patch() {
+    let (mock, server) = fixture().await;
+    Mock::given(method("POST"))
+        .and(path("/api/v1/userstories"))
+        .and(body_json(json!({
+            "project": 1,
+            "subject": "Com watchers"
+        })))
+        .respond_with(ResponseTemplate::new(201).set_body_json(json!({"id": 21, "version": 1})))
+        .mount(&mock)
+        .await;
+    Mock::given(method("PATCH"))
+        .and(path("/api/v1/userstories/21"))
+        .and(body_json(json!({"version": 1, "watchers": [14]})))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_json(json!({"id": 21, "version": 2, "watchers": [14]})),
+        )
+        .mount(&mock)
+        .await;
+
+    let result = server
+        .userstories_create(Parameters(UserStoryCreateParams {
+            project: 1,
+            subject: "Com watchers".to_string(),
+            description: None,
+            status: None,
+            assigned_to: None,
+            milestone: None,
+            tags: None,
+            points: None,
+            is_blocked: None,
+            blocked_note: None,
+            client_requirement: None,
+            team_requirement: None,
+            external_reference: None,
+            sprint_order: None,
+            backlog_order: None,
+            kanban_order: None,
+            watchers: Some(vec![14]),
+        }))
+        .await;
+    assert_ne!(result.is_error, Some(true), "{}", text(&result));
+    assert!(text(&result).contains("14"));
 }
