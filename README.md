@@ -8,14 +8,16 @@ Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stor
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v3.1.0
+## Estado atual — v3.1.1
 
 - **189 tools** cobrindo projects, user stories, tasks, issues, epics, milestones, wiki,
   memberships, roles, users, statuses/taxonomias, custom attributes, resolver, search,
   timeline, history/comentários, webhooks, export/import e anexos.
 - Dois transportes: **stdio** (padrão) e **Streamable HTTP** em `/mcp`.
-- Hardening: validação de `Host`, limite de corpo, shutdown gracioso (SIGINT/SIGTERM),
-  timeout por requisição e semáforo de concorrência.
+- Hardening: validação de `Host` e `Origin`, limite de corpo, limite de resposta
+  aplicado durante o streaming, uploads restritos a arquivos regulares em
+  `TAIGA_ALLOWED_UPLOAD_DIRS`, shutdown gracioso (SIGINT/SIGTERM), timeout por
+  requisição e semáforo de concorrência.
 - **API estável**: nomes e schemas das tools são o contrato público a partir da 1.0.0
   (veja [docs/STABILITY.md](docs/STABILITY.md)).
 - Os 69 tools de paridade principal mantêm a mesma cobertura do servidor de referência,
@@ -27,7 +29,7 @@ com paridade de nomes de tools no conjunto principal.
   quase idênticas; taxonomias incluem `epic_status` (`/epic-statuses`).
 - `watchers` nas tools de criação é aplicado via `PATCH` após o `POST`, pois o
   Taiga ignora o campo no create.
-- Cliente HTTP com login/refresh de token, `Retry-After`, backoff, controle de concorrência e limite de resposta.
+- Cliente HTTP com login/refresh de token, `Retry-After`, backoff, controle de concorrência e limite de resposta aplicado em streaming.
 - Concorrência otimista (OCC): updates exigem `version`; conflitos retornam mensagem acionável.
 - Paginação com `page`/`page_size`/`all` e envelope com metadados `x-pagination-*`.
 - Política de segurança: `TAIGA_READ_ONLY` e `TAIGA_ENABLE_DESTRUCTIVE`.
@@ -49,10 +51,10 @@ O mise baixa o binário do GitHub Releases correspondente à sua plataforma
 (Linux e macOS em x86_64/aarch64, Windows em x86_64) e o coloca no `PATH`:
 
 ```bash
-taiga-mcp --version   # taiga-mcp 3.1.0
+taiga-mcp --version   # taiga-mcp 3.1.1
 ```
 
-Para fixar uma versão: `mise use -g github:brunossouza/taiga-mcp@3.1.0`.
+Para fixar uma versão: `mise use -g github:brunossouza/taiga-mcp@3.1.1`.
 
 > Se você usa `minimum_release_age` (cooldown de releases novas), a versão recém-publicada
 > pode ficar oculta até passar o período. Libere pontualmente com
@@ -92,7 +94,7 @@ Três variáveis são obrigatórias:
 
 | Variável | Descrição |
 | --- | --- |
-| `TAIGA_URL` | URL da instância, ex.: `https://taiga.example.com` |
+| `TAIGA_URL` | URL da instância, ex.: `https://taiga.example.com` (com `http://` e credenciais/token, o servidor registra aviso em stderr) |
 | `TAIGA_USERNAME` | Usuário |
 | `TAIGA_PASSWORD` | Senha |
 
@@ -107,7 +109,7 @@ Opcionais:
 | `TAIGA_PAGE_SIZE` | `50` | Itens por página |
 | `TAIGA_MAX_RETRIES` | `2` | Tentativas em 429/5xx |
 | `TAIGA_CONCURRENCY` | `8` | Requisições simultâneas |
-| `TAIGA_MAX_RESPONSE_BYTES` | `8388608` | Limite de corpo (8 MiB) |
+| `TAIGA_MAX_RESPONSE_BYTES` | `8388608` | Limite de corpo aplicado em `Content-Length` e durante o streaming (8 MiB) |
 | `TAIGA_MAX_PAGINATION_PAGES` | `20` | Cap de páginas ao usar `all=true` |
 | `TAIGA_TOOLSET` | `full` | `core` (69) ou `full` |
 | `TAIGA_READ_ONLY` | `false` | Bloqueia qualquer escrita |
@@ -156,7 +158,8 @@ taiga-mcp --transport http --bind 0.0.0.0:8080
 | `--max-body-bytes` | `TAIGA_HTTP_MAX_BODY_BYTES` | `8388608` | limite de corpo por requisição |
 
 Proteções: requisições com `Host` fora da allowlist são rejeitadas (anti DNS rebinding),
-o corpo é limitado e o processo encerra graciosamente em SIGINT/SIGTERM.
+requisições de navegador com header `Origin` são rejeitadas, o corpo é limitado e o
+processo encerra graciosamente em SIGINT/SIGTERM.
 
 ## Contêiner (Podman e Docker)
 
@@ -235,9 +238,10 @@ Convenções:
   informa o id.
 - **Escrita:** bloqueada com `TAIGA_READ_ONLY=true`; deletes exigem
   `TAIGA_ENABLE_DESTRUCTIVE=true`.
-- **Anexos:** envie por `file_path` (dentro de `TAIGA_ALLOWED_UPLOAD_DIRS`) ou
-  `content_base64` (+ `filename`). Limite em `TAIGA_MAX_UPLOAD_BYTES`; MIME inferido
-  pela extensão quando `content_type` não é informado.
+- **Anexos:** envie por `file_path` (arquivo regular dentro de `TAIGA_ALLOWED_UPLOAD_DIRS`;
+  symlinks, diretórios e FIFOs são rejeitados) ou `content_base64` (+ `filename`).
+  Limite em `TAIGA_MAX_UPLOAD_BYTES`; MIME inferido pela extensão quando
+  `content_type` não é informado.
 
 ## Desenvolvimento
 
@@ -254,7 +258,7 @@ cargo test
 | Unidades (config, erros, MIME, política) | `src/**` | não |
 | Cliente HTTP (`wiremock`, auth/retry/OCC/paginação) | `tests/client.rs` | não |
 | Tools por domínio (`wiremock`) | `tests/{tools,attachments,epics,collab,taxonomy,ops}.rs` | não |
-| Transporte HTTP (initialize, sessão, `Host` forjado) | `tests/http.rs` | não |
+| Transporte HTTP (initialize, sessão, `Host` forjado e `Origin` de navegador) | `tests/http.rs` | não |
 | Conformidade MCP via binário stdio | `tests/stdio.rs` | não |
 | **Snapshot das 189 assinaturas de tools** | `tests/schema.rs` + `tests/snapshots/tools.json` | não |
 | E2E opcional | `tests/e2e.rs` | **sim** |
@@ -296,6 +300,7 @@ consulta stats e busca, e remove o projeto no final.
 | 2.1.0 | contratos das tools esclarecidos e orientação em erros 404 do resolver |
 | 3.0.0 | nomes canônicos sem prefixo `taiga_` (breaking) |
 | 3.1.0 | suporte a `epic_status` em `TaxonomyResource` e aplicação de `watchers` via PATCH na criação |
+| 3.1.1 | hardening de segurança: limite de resposta em streaming, uploads sem TOCTOU/FIFO, validação de `Origin`, aviso de `http://` e env não-UTF-8 tolerado |
 
 Histórico completo em [CHANGELOG.md](CHANGELOG.md) e na página
 [Changelog da wiki](https://github.com/brunossouza/taiga-mcp/wiki/Changelog).
