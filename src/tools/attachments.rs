@@ -8,6 +8,7 @@ use reqwest::multipart::{Form, Part};
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::CallToolResult;
 use rmcp::{tool, tool_router};
+use tokio::io::AsyncReadExt;
 
 use crate::error::TaigaError;
 use crate::mcp::params::{AttachmentCreateParams, AttachmentUpdateParams, IdParams};
@@ -166,9 +167,19 @@ async fn load_upload(
                     canonical.display()
                 )));
             }
-            let metadata = tokio::fs::metadata(&canonical)
+            // Open once and validate/read the opened descriptor so a path swap
+            // between the checks and the read cannot redirect or resize it.
+            let file = open_allowed_file(&canonical).await?;
+            let metadata = file
+                .metadata()
                 .await
                 .map_err(|error| TaigaError::Upload(format!("cannot stat file: {error}")))?;
+            if !metadata.is_file() {
+                return Err(TaigaError::Upload(format!(
+                    "'{}' is not a regular file",
+                    canonical.display()
+                )));
+            }
             if metadata.len() > config.max_upload_bytes {
                 return Err(TaigaError::TooLarge(format!(
                     "file has {} bytes (limit {})",
@@ -176,9 +187,18 @@ async fn load_upload(
                     config.max_upload_bytes
                 )));
             }
-            let bytes = tokio::fs::read(&canonical)
+            let mut bytes = Vec::new();
+            file.take(config.max_upload_bytes.saturating_add(1))
+                .read_to_end(&mut bytes)
                 .await
                 .map_err(|error| TaigaError::Upload(format!("cannot read file: {error}")))?;
+            if bytes.len() as u64 > config.max_upload_bytes {
+                return Err(TaigaError::TooLarge(format!(
+                    "file grew to {} bytes (limit {})",
+                    bytes.len(),
+                    config.max_upload_bytes
+                )));
+            }
             let filename = params
                 .filename
                 .clone()
@@ -236,7 +256,22 @@ async fn load_upload(
 
 fn is_inside(path: &Path, dir: &Path) -> bool {
     let allowed = std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf());
-    path.starts_with(allowed)
+    path != allowed.as_path() && path.starts_with(&allowed)
+}
+
+/// Opens a canonicalized upload path, refusing symlinks and blocking special files.
+async fn open_allowed_file(canonical: &Path) -> Result<tokio::fs::File, TaigaError> {
+    let mut options = tokio::fs::OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    {
+        // O_NOFOLLOW rejects a symlink swapped in after `canonicalize`; O_NONBLOCK
+        // keeps a FIFO from hanging the open before it can be rejected.
+        options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
+    }
+    options.open(canonical).await.map_err(|error| {
+        TaigaError::Upload(format!("cannot read '{}': {error}", canonical.display()))
+    })
 }
 
 /// Strips an optional `data:<mime>;base64,` prefix.
