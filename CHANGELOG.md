@@ -3,6 +3,14 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.1.2] - 2026-12-17
+
+### Corrigido
+
+- `projects_delete_tag` agora exige `TAIGA_ENABLE_DESTRUCTIVE=true`, usando a
+  mesma guarda destrutiva das demais exclusões; descrição da tool, snapshot do
+  catálogo e `docs/tools.md` atualizados.
+
 ## [3.1.1] - 2026-12-17
 
 ### Corrigido
