@@ -3,6 +3,34 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.1.1] - 2026-12-17
+
+### Corrigido
+
+- `TAIGA_MAX_RESPONSE_BYTES` agora é aplicado em `Content-Length` e durante o
+  streaming do corpo, abortando respostas grandes ou comprimidas antes de
+  bufferizar o payload inteiro.
+- Uploads por `file_path` abrem o arquivo uma única vez, validam tipo regular e
+  tamanho no descritor aberto e leem de forma limitada (symlinks são rejeitados e
+  FIFOs não bloqueiam no Unix).
+- Requisições HTTP com header `Origin` de navegador são rejeitadas pela validação
+  de origem do transporte Streamable HTTP.
+- Variáveis de ambiente não-UTF-8 são ignoradas em vez de encerrar por panic.
+
+### Alterado
+
+- `TAIGA_URL` com `http://` e credenciais/token passa a registrar aviso em
+  stderr de que os segredos trafegam sem TLS.
+- `TAIGA_ALLOWED_UPLOAD_DIRS` exige descendente estrito do diretório permitido.
+- README, `SECURITY.md` e wiki documentam o endurecimento de respostas, uploads,
+  transporte HTTP e uso de HTTPS.
+
+### Documentação
+
+- Skill `taiga` esclarece o tratamento de Custom Fields em user stories e tasks
+  (definições, valores atuais, `version` e preservação de valores existentes) e
+  o fluxo de criação de tasks após criar a user story.
+
 ## [3.1.0] - 2026-12-16
 
 ### Adicionado
