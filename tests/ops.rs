@@ -10,7 +10,7 @@ use taiga_mcp::TaigaServer;
 use taiga_mcp::config::Config;
 use taiga_mcp::mcp::params::{
     ExportParams, HistoryCommentCreateParams, HistoryCommentParams, HistoryEntity, HistoryParams,
-    IdParams, ImportParams, WebhookCreateParams, WebhookLogListParams,
+    IdParams, ImportParams, ProjectTagDeleteParams, WebhookCreateParams, WebhookLogListParams,
 };
 
 fn config(base_url: &str) -> Config {
@@ -198,6 +198,19 @@ async fn imports_project_dump() {
         }))
         .await;
     assert_ne!(result.is_error, Some(true), "{}", text(&result));
+}
+
+#[tokio::test]
+async fn project_delete_tag_requires_destructive_opt_in() {
+    let (_mock, server) = fixture().await;
+    let result = server
+        .projects_delete_tag(Parameters(ProjectTagDeleteParams {
+            id: 1,
+            tag: "legacy".to_string(),
+        }))
+        .await;
+    assert_eq!(result.is_error, Some(true));
+    assert!(text(&result).contains("TAIGA_ENABLE_DESTRUCTIVE"));
 }
 
 #[tokio::test]

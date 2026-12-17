@@ -474,7 +474,7 @@ Parâmetros obrigatórios: id
 
 ### `projects_delete_tag`
 
-Delete a project tag.
+Delete a project tag. Requires TAIGA_ENABLE_DESTRUCTIVE=true.
 
 Parâmetros obrigatórios: id, tag
 

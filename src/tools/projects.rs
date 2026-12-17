@@ -288,7 +288,7 @@ impl TaigaServer {
 
     #[tool(
         name = "projects_delete_tag",
-        description = "Delete a project tag.",
+        description = "Delete a project tag. Requires TAIGA_ENABLE_DESTRUCTIVE=true.",
         annotations(
             read_only_hint = false,
             destructive_hint = true,
@@ -300,7 +300,7 @@ impl TaigaServer {
         &self,
         Parameters(params): Parameters<ProjectTagDeleteParams>,
     ) -> CallToolResult {
-        if let Err(error) = self.policy().ensure_write() {
+        if let Err(error) = self.policy().ensure_destructive() {
             return response::error(&error);
         }
         let payload = object(vec![("tag", Value::String(params.tag))]);
