@@ -309,8 +309,6 @@ Histórico completo em [CHANGELOG.md](CHANGELOG.md) e na página
 > custom attributes em loop. Aqui os mesmos domínios são atendidos por 13 tools
 > genéricas, reduzindo o consumo de contexto sem perder cobertura.
 
-Detalhes em [`.opencode/plan/`](.opencode/plan).
-
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
