@@ -238,3 +238,64 @@ async fn rejects_oversized_responses() {
     .unwrap();
     assert!(client.get("/projects", &Query::new()).await.is_err());
 }
+
+#[tokio::test]
+async fn aborts_streamed_responses_at_the_limit() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let total: usize = 16 * 1024 * 1024;
+
+    let server = tokio::spawn(async move {
+        let (mut socket, _) = listener.accept().await.unwrap();
+        let mut request = Vec::new();
+        let mut buf = [0u8; 1024];
+        while !request.ends_with(b"\r\n\r\n") {
+            let read = socket.read(&mut buf).await.unwrap_or(0);
+            if read == 0 {
+                break;
+            }
+            request.extend_from_slice(&buf[..read]);
+        }
+        socket
+            .write_all(
+                b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\n\r\n",
+            )
+            .await
+            .unwrap();
+        let chunk = vec![b'x'; 1024];
+        let framing = format!("{:x}\r\n", chunk.len());
+        let mut written = 0usize;
+        while written < total {
+            if socket.write_all(framing.as_bytes()).await.is_err()
+                || socket.write_all(&chunk).await.is_err()
+                || socket.write_all(b"\r\n").await.is_err()
+            {
+                break;
+            }
+            written += chunk.len();
+        }
+        written
+    });
+
+    let config = Config::from_map(&BTreeMap::from([
+        ("TAIGA_URL".to_string(), format!("http://{address}")),
+        ("TAIGA_API_TOKEN".to_string(), "token".to_string()),
+        ("TAIGA_MAX_RESPONSE_BYTES".to_string(), "256".to_string()),
+    ]))
+    .unwrap();
+    let client = TaigaClient::new(&config).unwrap();
+
+    let error = client
+        .get("/projects", &Query::new())
+        .await
+        .expect_err("oversized streamed response must fail");
+    assert!(error.to_string().contains("limit 256"), "{error}");
+
+    let written = server.await.unwrap();
+    assert!(
+        written < total / 2,
+        "client buffered the whole streamed body before rejecting it ({written} bytes written)"
+    );
+}

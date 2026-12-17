@@ -370,18 +370,34 @@ impl TaigaClient {
         verb: Verb,
         path: &str,
         status: StatusCode,
-        response: Response,
+        mut response: Response,
     ) -> Result<ApiResponse, TaigaError> {
         let pagination = Pagination::from_headers(response.headers());
-        let bytes = response.bytes().await?;
-        if bytes.len() > self.max_response_bytes {
+        if let Some(length) = response.content_length()
+            && length > self.max_response_bytes as u64
+        {
             return Err(TaigaError::TooLarge(format!(
-                "{} {} returned {} bytes (limit {})",
+                "{} {} returned {length} bytes (limit {})",
                 verb.as_str(),
                 path,
-                bytes.len(),
                 self.max_response_bytes
             )));
+        }
+        // Enforce the cap while streaming the body so an oversized (or compressed)
+        // response is never buffered in full before being rejected.
+        let mut bytes = Vec::new();
+        while let Some(chunk) = response.chunk().await? {
+            let total = bytes.len().saturating_add(chunk.len());
+            if total > self.max_response_bytes {
+                return Err(TaigaError::TooLarge(format!(
+                    "{} {} exceeded {} bytes (limit {})",
+                    verb.as_str(),
+                    path,
+                    total,
+                    self.max_response_bytes
+                )));
+            }
+            bytes.extend_from_slice(&chunk);
         }
 
         if status == StatusCode::CONFLICT {
