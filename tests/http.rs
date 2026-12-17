@@ -145,3 +145,27 @@ async fn rejects_forged_host_header() {
 
     handle.abort();
 }
+
+#[tokio::test]
+async fn rejects_browser_origin_header() {
+    let (address, handle) = spawn_http().await;
+    let client = reqwest::Client::new();
+    let url = format!("http://{address}/mcp");
+
+    let response = client
+        .post(&url)
+        .header("content-type", "application/json")
+        .header("accept", "application/json, text/event-stream")
+        .header("origin", "https://evil.example")
+        .json(&initialize_body())
+        .send()
+        .await
+        .expect("initialize request");
+    assert!(
+        !response.status().is_success(),
+        "request with browser Origin was accepted: {}",
+        response.status()
+    );
+
+    handle.abort();
+}
