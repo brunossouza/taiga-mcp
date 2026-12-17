@@ -149,6 +149,85 @@ async fn uploads_file_from_allowed_dir() {
 }
 
 #[tokio::test]
+async fn rejects_oversized_file_from_allowed_dir() {
+    let allowed = temp_dir("allow-big");
+    let file = allowed.join("big.bin");
+    std::fs::write(&file, vec![0u8; 64]).unwrap();
+
+    let (_mock, server) = fixture(&[
+        ("TAIGA_ALLOWED_UPLOAD_DIRS", allowed.to_str().unwrap()),
+        ("TAIGA_MAX_UPLOAD_BYTES", "8"),
+    ])
+    .await;
+    let mut params = base64_params();
+    params.content_base64 = None;
+    params.file_path = Some(file.to_str().unwrap().to_string());
+    params.filename = None;
+
+    let result = server.tasks_attachment_create(Parameters(params)).await;
+    assert_eq!(result.is_error, Some(true));
+    assert!(text(&result).contains("limit 8"), "{}", text(&result));
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn rejects_directory_upload_target() {
+    let allowed = temp_dir("allow-dir");
+    let dir = allowed.join("nested");
+    std::fs::create_dir_all(&dir).unwrap();
+
+    let (_mock, server) =
+        fixture(&[("TAIGA_ALLOWED_UPLOAD_DIRS", allowed.to_str().unwrap())]).await;
+    let mut params = base64_params();
+    params.content_base64 = None;
+    params.file_path = Some(dir.to_str().unwrap().to_string());
+    params.filename = None;
+
+    let result = server.tasks_attachment_create(Parameters(params)).await;
+    assert_eq!(result.is_error, Some(true));
+    assert!(
+        text(&result).contains("not a regular file"),
+        "{}",
+        text(&result)
+    );
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn rejects_fifo_upload_target_without_blocking() {
+    let allowed = temp_dir("allow-fifo");
+    let fifo = allowed.join("pipe");
+    let created = std::process::Command::new("mkfifo")
+        .arg(&fifo)
+        .status()
+        .map(|status| status.success())
+        .unwrap_or(false);
+    if !created {
+        return;
+    }
+
+    let (_mock, server) =
+        fixture(&[("TAIGA_ALLOWED_UPLOAD_DIRS", allowed.to_str().unwrap())]).await;
+    let mut params = base64_params();
+    params.content_base64 = None;
+    params.file_path = Some(fifo.to_str().unwrap().to_string());
+    params.filename = None;
+
+    let result = tokio::time::timeout(
+        std::time::Duration::from_secs(5),
+        server.tasks_attachment_create(Parameters(params)),
+    )
+    .await
+    .expect("fifo upload must not block");
+    assert_eq!(result.is_error, Some(true));
+    assert!(
+        text(&result).contains("not a regular file"),
+        "{}",
+        text(&result)
+    );
+}
+
+#[tokio::test]
 async fn rejects_oversized_base64_payload() {
     let (_mock, server) = fixture(&[("TAIGA_MAX_UPLOAD_BYTES", "8")]).await;
     let mut params = base64_params();

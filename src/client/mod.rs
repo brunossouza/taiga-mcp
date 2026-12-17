@@ -10,7 +10,7 @@ use reqwest::header::{ACCEPT_LANGUAGE, AUTHORIZATION};
 use reqwest::{Client, Method, Response, StatusCode};
 use serde_json::Value;
 
-use crate::config::Config;
+use crate::config::{AuthMode, Config};
 use crate::error::{TaigaError, truncate_body};
 
 pub use auth::AuthClient;
@@ -165,6 +165,12 @@ impl TaigaClient {
             .build()?;
 
         let auth = AuthClient::new(&http, &config.base_url, config.auth.clone());
+
+        if config.base_url.starts_with("http://") && !matches!(config.auth, AuthMode::Anonymous) {
+            tracing::warn!(
+                "TAIGA_URL uses plain http://; credentials and tokens will be sent unencrypted"
+            );
+        }
 
         Ok(Self {
             http,
@@ -370,18 +376,34 @@ impl TaigaClient {
         verb: Verb,
         path: &str,
         status: StatusCode,
-        response: Response,
+        mut response: Response,
     ) -> Result<ApiResponse, TaigaError> {
         let pagination = Pagination::from_headers(response.headers());
-        let bytes = response.bytes().await?;
-        if bytes.len() > self.max_response_bytes {
+        if let Some(length) = response.content_length()
+            && length > self.max_response_bytes as u64
+        {
             return Err(TaigaError::TooLarge(format!(
-                "{} {} returned {} bytes (limit {})",
+                "{} {} returned {length} bytes (limit {})",
                 verb.as_str(),
                 path,
-                bytes.len(),
                 self.max_response_bytes
             )));
+        }
+        // Enforce the cap while streaming the body so an oversized (or compressed)
+        // response is never buffered in full before being rejected.
+        let mut bytes = Vec::new();
+        while let Some(chunk) = response.chunk().await? {
+            let total = bytes.len().saturating_add(chunk.len());
+            if total > self.max_response_bytes {
+                return Err(TaigaError::TooLarge(format!(
+                    "{} {} exceeded {} bytes (limit {})",
+                    verb.as_str(),
+                    path,
+                    total,
+                    self.max_response_bytes
+                )));
+            }
+            bytes.extend_from_slice(&chunk);
         }
 
         if status == StatusCode::CONFLICT {

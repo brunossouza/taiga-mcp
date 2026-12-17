@@ -10,6 +10,10 @@ use rmcp::transport::streamable_http_server::{StreamableHttpServerConfig, Stream
 use crate::mcp::TaigaServer;
 
 /// Builds the transport configuration used by [`http_router`].
+///
+/// Origin validation is enforced with an empty allowlist, so browser requests
+/// carrying an `Origin` header are rejected (non-browser MCP clients are
+/// unaffected).
 pub fn build_config(
     allowed_hosts: Vec<String>,
     max_body_bytes: usize,
@@ -17,6 +21,7 @@ pub fn build_config(
     StreamableHttpServerConfig::default()
         .with_allowed_hosts(allowed_hosts)
         .with_max_request_body_bytes(max_body_bytes)
+        .enforce_origin_validation()
 }
 
 /// Builds the axum router exposing MCP at `/mcp`.

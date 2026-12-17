@@ -127,7 +127,10 @@ impl fmt::Debug for Config {
 impl Config {
     /// Reads the configuration from the process environment.
     pub fn from_env() -> Result<Self, TaigaError> {
-        let map: BTreeMap<String, String> = std::env::vars().collect();
+        // Skip non-UTF-8 variables instead of panicking; config values are expected to be UTF-8.
+        let map: BTreeMap<String, String> = std::env::vars_os()
+            .filter_map(|(key, value)| Some((key.into_string().ok()?, value.into_string().ok()?)))
+            .collect();
         Self::from_map(&map)
     }
 

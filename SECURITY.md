@@ -29,7 +29,8 @@ Não abra issue pública antes do aviso.
   `TAIGA_MAX_UPLOAD_BYTES`; alternativa é `content_base64`.
 - **Respostas limitadas**: `TAIGA_MAX_RESPONSE_BYTES` evita consumo de memória por
   payloads inesperados; paginação tem cap em `TAIGA_MAX_PAGINATION_PAGES`.
-- **HTTP**: allowlist de `Host` (anti DNS rebinding), limite de corpo
+- **HTTP**: allowlist de `Host` (anti DNS rebinding), validação de `Origin`
+  (rejeita requisições de navegador), limite de corpo
   (`TAIGA_HTTP_MAX_BODY_BYTES`), shutdown gracioso. Não há autenticação própria do
   servidor MCP — proteja a porta com rede privada, proxy autenticado ou mTLS.
 - **TLS**: `reqwest` com `rustls` e `webpki-roots`; nenhuma dependência de OpenSSL.
