@@ -10,7 +10,7 @@ use reqwest::header::{ACCEPT_LANGUAGE, AUTHORIZATION};
 use reqwest::{Client, Method, Response, StatusCode};
 use serde_json::Value;
 
-use crate::config::Config;
+use crate::config::{AuthMode, Config};
 use crate::error::{TaigaError, truncate_body};
 
 pub use auth::AuthClient;
@@ -165,6 +165,12 @@ impl TaigaClient {
             .build()?;
 
         let auth = AuthClient::new(&http, &config.base_url, config.auth.clone());
+
+        if config.base_url.starts_with("http://") && !matches!(config.auth, AuthMode::Anonymous) {
+            tracing::warn!(
+                "TAIGA_URL uses plain http://; credentials and tokens will be sent unencrypted"
+            );
+        }
 
         Ok(Self {
             http,
