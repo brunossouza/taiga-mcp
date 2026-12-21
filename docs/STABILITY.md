@@ -35,8 +35,8 @@ Os nomes legados com prefixo `taiga_` não são aceitos em `tools/call` nem em
 inicialização; clientes e configurações devem usar os nomes canônicos sem prefixo.
 Por exemplo, use `projects_list` em chamadas MCP e `projects_delete` em
 `TAIGA_DISABLED_TOOLS`, em vez de `taiga_projects_list` e
-`taiga_projects_delete`. Essa remoção é incompatível e está registrada como
-mudança não lançada no changelog.
+`taiga_projects_delete`. Essa remoção é incompatível e está registrada no
+changelog da versão 4.0.0.
 
 ## Como as mudanças são classificadas
 
