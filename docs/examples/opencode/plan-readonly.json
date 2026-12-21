@@ -1,0 +1,459 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "taiga-mcp": {
+        "type": "local",
+        "command": [
+          "taiga-mcp"
+        ],
+        "environment": {
+          "TAIGA_URL": "{env:TAIGA_URL}",
+          "TAIGA_USERNAME": "{env:TAIGA_USERNAME}",
+          "TAIGA_PASSWORD": "{env:TAIGA_PASSWORD}"
+        }
+      }
+    }
+  },
+  "agents": {
+    "plan": {
+      "permissions": [
+        {
+          "action": "taiga-mcp_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "taiga-mcp_custom_attributes_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_custom_attributes_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_custom_attributes_values_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_attachment_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_attachments_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_filters_data",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_get_by_ref",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_related_userstories_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_voters",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_epics_watchers",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_history_comment_versions",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_history_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_issues_attachment_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_issues_attachments_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_issues_filters_data",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_issues_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_issues_get_by_ref",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_issues_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_issues_voters",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_issues_watchers",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_memberships_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_memberships_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_milestones_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_milestones_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_milestones_stats",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_milestones_watchers",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_projects_fans",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_projects_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_projects_get_by_slug",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_projects_issues_stats",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_projects_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_projects_member_stats",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_projects_stats",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_projects_watchers",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_resolver_epic",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_resolver_issue",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_resolver_milestone",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_resolver_project",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_resolver_task",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_resolver_userstory",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_resolver_wiki",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_roles_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_roles_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_search",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_statuses_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_statuses_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_tasks_attachment_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_tasks_attachments_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_tasks_filters_data",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_tasks_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_tasks_get_by_ref",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_tasks_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_tasks_voters",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_tasks_watchers",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_timeline_profile",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_timeline_project",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_timeline_user",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_users_contacts",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_users_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_users_liked",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_users_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_users_me",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_users_stats",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_users_voted",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_users_watched",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_userstories_attachment_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_userstories_attachments_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_userstories_filters_data",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_userstories_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_userstories_get_by_ref",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_userstories_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_userstories_voters",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_userstories_watchers",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_webhooklogs_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_webhooklogs_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_webhooks_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_webhooks_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_wiki_attachments_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_wiki_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_wiki_get_by_slug",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_wiki_links_get",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_wiki_links_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_wiki_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "taiga-mcp_wiki_watchers",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
+    }
+  }
+}
