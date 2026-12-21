@@ -1,7 +1,7 @@
 ---
 name: taiga
-description: Trabalha com projetos Taiga — cria user stories e tasks a partir de um plano, inicia uma US por referência e atualiza o trabalho ao concluir. Use quando o usuário mencionar Taiga, uma US/task por referência, sprint ou pedir para registrar/concluir trabalho.
-argument-hint: "criar <plano|arquivo> [projeto] | puxar <#ref> [projeto] | concluir <#ref> [projeto]"
+description: Trabalha com projetos Taiga — cria user stories e tasks a partir de um plano (uma US por projeto relacionado quando o workspace tem vários projetos), inicia uma US por referência e atualiza o trabalho ao concluir. Use quando o usuário mencionar Taiga, uma US/task por referência, sprint ou pedir para registrar/concluir trabalho.
+argument-hint: "criar <plano|arquivo> [projeto(s)] | puxar <#ref> [projeto] | concluir <#ref> [projeto]"
 ---
 
 # Skill Taiga — fluxo de trabalho com Taiga
@@ -9,13 +9,24 @@ argument-hint: "criar <plano|arquivo> [projeto] | puxar <#ref> [projeto] | concl
 Argumentos recebidos: `$ARGUMENTS`
 
 Subcomandos:
-- `criar [texto | caminho de arquivo] [projeto]` — transforma um plano/spec em user story e tasks; associa a uma sprint quando isso fizer parte do pedido ou do fluxo do projeto.
+- `criar [texto | caminho de arquivo] [projeto]` — transforma um plano/spec em uma user story e tasks por projeto relacionado; associa a uma sprint quando isso fizer parte do pedido ou do fluxo do projeto.
 - `puxar <#ref> [projeto]` — lê uma user story e inicia sua implementação.
 - `concluir <#ref> [projeto]` — prepara a atualização de status, comentário e campos de conclusão aplicáveis.
 
 Sem subcomando, pergunte qual fluxo o usuário quer.
 
 ## 1. Resolver o projeto e os dados atuais
+
+### 1.1 Vários projetos no workspace
+
+Quando a pasta de trabalho contiver mais de um projeto local (por exemplo, backend, frontend e projetos satélites):
+
+1. Descubra os projetos Taiga candidatos com `projects_list` (use `all=true` quando precisar de todos) e relacione as pastas locais aos projetos Taiga por nome/slug. Se o vínculo não for inequívoco ou não houver correspondência, pergunte ao usuário; não presuma o mapeamento pelo nome da pasta nem presuma slugs/IDs. Informe um projeto local sem projeto Taiga correspondente em vez de descartá-lo silenciosamente.
+2. Selecione apenas os projetos relacionados à demanda, com base no escopo do pedido ou em evidências do plano (pastas, serviços, componentes, APIs). Se não estiver claro quais projetos são afetados, pergunte antes de montar a prévia.
+3. Se o usuário indicar um único projeto explicitamente, limite a criação a ele, salvo se o pedido disser que a demanda abrange os projetos relacionados.
+4. Trate cada projeto de forma independente: resolva `id`, `slug`, statuses, pontos, papéis, tags, sprints, épicos, campos personalizados e convenções de título segundo as taxonomias e o contexto daquele projeto. Nunca reutilize IDs ou valores vistos em outro projeto.
+
+### 1.2 Dados do projeto
 
 1. Use o projeto explicitamente indicado no pedido ou estabelecido com clareza no contexto atual.
 2. Se houver apenas um candidato inequívoco, resolva-o com `resolver_project(project=<slug>)` ou consulte-o por `projects_list` / `projects_get_by_slug`. Se houver mais de um candidato ou nenhum, pergunte qual projeto usar antes de ler ou alterar itens.
@@ -35,6 +46,7 @@ Para listagens, use `all=true` apenas quando precisar de todos os resultados; ca
 - Se o pedido ou o fluxo do projeto exigir a sprint atual, selecione a única sprint aberta que contenha a data atual. Se houver várias candidatas ou nenhuma seleção clara, pergunte; não crie nem escolha uma sprint arbitrariamente.
 - Reutilize tags e convenções de título que já sejam evidentes no projeto ou tenham sido informadas pelo usuário. Não imponha formato de título, tag de sprint ou tag nova sem essa evidência.
 - Use os status e IDs retornados pelas taxonomias do projeto, identificando o status pelo nome e pelas propriedades (por exemplo, se é fechado). Não reutilize IDs vistos em outro projeto.
+- Em criações multi-projeto, resolva sprint, tags e convenções de título separadamente para cada projeto; uma escolha em um projeto não vale para os demais.
 - Ao informar links, prefira as URLs devolvidas pelo MCP. Não monte URLs com domínio ou caminho presumidos.
 
 ## 3. Conteúdo
@@ -58,24 +70,25 @@ Quando uma user story pedir uma descrição estruturada, use linguagem de negóc
 - [ ] <condição verificável>
 ```
 
-Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha tasks objetivas e diretamente ligadas à user story.
+Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha tasks objetivas e diretamente ligadas à user story. Em demanda multi-projeto, adapte a descrição e os critérios de aceite ao escopo de cada projeto, mantendo o contexto comum e sem copiar tasks de um projeto para outro.
 
 ## 4. Fluxo `criar`
 
 1. Leia o plano do argumento, arquivo indicado ou conversa atual.
-2. Resolva o projeto (§1), o usuário autenticado e, se aplicável, a sprint e um épico aberto relacionado (`epics_list(project=<project_id>)`). Só associe um épico após o usuário confirmar.
-3. Consulte os statuses do projeto e prepare uma user story em estado inicial adequado; não presuma que um status chamado `New` ou um ID específico exista.
-4. Mostre a prévia completa: projeto, título, descrição, sprint, tags, épico candidato, responsável, status e tasks.
-5. Peça confirmação explícita antes de gravar qualquer dado.
-6. Depois do OK, crie a user story e todas as tasks mostradas na prévia; não encerre o fluxo após criar apenas a user story:
+2. Identifique os projetos relacionados à demanda (§1.1), o usuário autenticado e, para cada projeto, se aplicável, a sprint e um épico aberto relacionado (`epics_list(project=<project_id>)`). Só associe um épico após o usuário confirmar.
+3. Para cada projeto relacionado, consulte os statuses e prepare uma user story própria em estado inicial adequado, com descrição adaptada ao escopo daquele projeto e tasks específicas dele. Não presuma que um status chamado `New` ou um ID específico exista.
+4. Mostre a prévia consolidada, agrupada por projeto, incluindo o mapeamento pasta local → projeto Taiga e a relação entre as US que serão criadas. Para cada projeto, exiba projeto, título, descrição, sprint, tags, épico candidato, responsável, status e tasks.
+5. Peça uma única confirmação explícita consolidada antes de gravar qualquer dado. Se o usuário confirmar apenas parte dos projetos, crie somente essa parte e não grave os demais.
+6. Depois do OK, crie as user stories e todas as tasks mostradas na prévia, projeto por projeto; não encerre o fluxo após criar apenas as user stories. Para cada projeto:
    - crie a user story com `userstories_create` (project, subject e os campos escolhidos, como description, status, milestone, assigned_to e tags);
    - associe o épico confirmado com `epics_related_userstories_add`;
-   - crie cada task da prévia com `tasks_create` (project, subject, user_story=<id da user story criada> e os campos escolhidos, como milestone, status e assigned_to). Se uma criação falhar, informe quais itens foram criados e quais falharam; não repita criações bem-sucedidas.
-7. Informe refs, links devolvidos e qualquer falha parcial. Não repita uma criação bem-sucedida só porque uma etapa posterior falhou.
+   - crie cada task da prévia com `tasks_create` (project, subject, user_story=<id da user story criada> e os campos escolhidos, como milestone, status e assigned_to);
+   - se a criação da user story de um projeto falhar, não tente criar as tasks desse projeto e continue os demais projetos. Informe quais itens foram criados e quais falharam; não repita criações bem-sucedidas.
+7. Informe refs e links devolvidos, agrupados por projeto, e qualquer falha parcial. Não repita uma criação bem-sucedida só porque uma etapa posterior falhou.
 
 ## 5. Fluxo `puxar <#ref>`
 
-1. Resolva o projeto antes de usar a referência. Converta `#ref` para o número esperado pela tool.
+1. Resolva o projeto antes de usar a referência; em workspace com vários projetos, refs podem colidir entre projetos, então exija projeto explícito ou pergunte qual projeto usar antes de ler ou alterar. Converta `#ref` para o número esperado pela tool.
 2. Leia a user story com `userstories_get_by_ref(project=<project_id>, ref=<ref>)` e as tasks com `tasks_list(project=<project_id>, user_story=<user_story_id>)`.
 3. Se precisar dos comentários/histórico, use `history_get(entity="userstory", id=<user_story_id>)`.
 4. Resuma objetivo, expectativa, critérios de aceite, tasks e seus statuses, épico e responsável.
@@ -108,7 +121,9 @@ Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha ta
 - Use os nomes exatos das tools MCP `*` e os schemas anunciados pelo servidor. Statuses e atributos são APIs unificadas: use `statuses_*` com `resource` e `custom_attributes_*` com `entity`; histórico/comentários usam `history_*`.
 - Updates exigem o `version` atual. Releia imediatamente antes de atualizar; não reutilize versões antigas nem invente valores de status, papel, ponto ou atributo.
 - Custom Fields podem existir em user stories e tasks; consulte a entidade correta e respeite tipos, opções e valores já definidos. Não grave valor inferido sem mostrá-lo na prévia e obter confirmação.
+- Em criações multi-projeto, use uma única prévia consolidada e uma única confirmação explícita cobrindo todas as US; não reutilize IDs, statuses, tags, sprints, épicos ou campos personalizados de um projeto em outro.
 - Preserve campos existentes que não foram pedidos para alteração. Nunca inclua dados pessoais desnecessários, tokens ou segredos em descrições e comentários.
+- Não crie comentários cruzados automaticamente entre as US relacionadas de projetos diferentes, a menos que o usuário peça.
 
 ### Contratos das tools e erros comuns
 
