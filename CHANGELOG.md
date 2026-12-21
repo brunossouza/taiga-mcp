@@ -3,13 +3,18 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [4.0.0] - 2026-12-21
 
 ### Removido
 
 - **Breaking:** aliases de tools com prefixo `taiga_` não são mais aceitos em
   `tools/call`. `TAIGA_DISABLED_TOOLS` também rejeita nomes com esse prefixo na
   inicialização; use os nomes canônicos, como `projects_delete`.
+
+### Alterado
+
+- Skill `taiga` detalha as regras de planejamento, responsáveis, tasks e Custom
+  Fields nos fluxos de criação, início e conclusão de user stories.
 
 ## [3.1.2] - 2026-12-17
 

@@ -8,7 +8,7 @@ Expõe a API REST v1 do Taiga para agentes de IA gerenciarem projetos, user stor
 Inspirado no servidor de referência [`illodev/taiga-mcp`](https://github.com/illodev/taiga-mcp),
 com paridade de nomes de tools no conjunto principal.
 
-## Estado atual — v3.1.1
+## Estado atual — v4.0.0
 
 - **189 tools** cobrindo projects, user stories, tasks, issues, epics, milestones, wiki,
   memberships, roles, users, statuses/taxonomias, custom attributes, resolver, search,
@@ -51,10 +51,10 @@ O mise baixa o binário do GitHub Releases correspondente à sua plataforma
 (Linux e macOS em x86_64/aarch64, Windows em x86_64) e o coloca no `PATH`:
 
 ```bash
-taiga-mcp --version   # taiga-mcp 3.1.1
+taiga-mcp --version   # taiga-mcp 4.0.0
 ```
 
-Para fixar uma versão: `mise use -g github:brunossouza/taiga-mcp@3.1.1`.
+Para fixar uma versão: `mise use -g github:brunossouza/taiga-mcp@4.0.0`.
 
 > Se você usa `minimum_release_age` (cooldown de releases novas), a versão recém-publicada
 > pode ficar oculta até passar o período. Libere pontualmente com
@@ -306,6 +306,8 @@ consulta stats e busca, e remove o projeto no final.
 | 3.0.0 | nomes canônicos sem prefixo `taiga_` (breaking) |
 | 3.1.0 | suporte a `epic_status` em `TaxonomyResource` e aplicação de `watchers` via PATCH na criação |
 | 3.1.1 | hardening de segurança: limite de resposta em streaming, uploads sem TOCTOU/FIFO, validação de `Origin`, aviso de `http://` e env não-UTF-8 tolerado |
+| 3.1.2 | guarda destrutiva para `projects_delete_tag` |
+| 4.0.0 | remoção dos aliases de tools com prefixo `taiga_` (breaking) e atualização dos fluxos da skill |
 
 Histórico completo em [CHANGELOG.md](CHANGELOG.md) e na página
 [Changelog da wiki](https://github.com/brunossouza/taiga-mcp/wiki/Changelog).
