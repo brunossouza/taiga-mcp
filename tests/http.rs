@@ -119,6 +119,24 @@ async fn serves_mcp_over_streamable_http() {
         "tools/list did not include the project tools: {text}"
     );
 
+    let legacy_call = client
+        .post(&url)
+        .header("content-type", "application/json")
+        .header("accept", "application/json, text/event-stream")
+        .header("mcp-session-id", &session)
+        .json(&json!({
+            "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+            "params": {"name": "taiga_projects_list", "arguments": {}}
+        }))
+        .send()
+        .await
+        .expect("legacy tools/call request");
+    let result = parse_json_or_sse(&legacy_call.text().await.unwrap());
+    assert!(
+        result.get("error").is_some() || result["result"]["isError"] == true,
+        "legacy alias should be rejected: {result}"
+    );
+
     handle.abort();
 }
 
