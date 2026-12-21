@@ -160,7 +160,7 @@ async fn every_named_tool_calls_the_expected_endpoint() {
     let legacy_guard = Mock::given(method("GET"))
         .and(path("/api/v1/projects"))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({"marker": "legacy-ok"})))
-        .expect(1)
+        .expect(0)
         .mount_as_scoped(&mock)
         .await;
     let legacy_id = cases.len() as u64 + 2;
@@ -174,13 +174,8 @@ async fn every_named_tool_calls_the_expected_endpoint() {
     .await;
     let legacy_result = response(&mut lines, legacy_id).await;
     assert!(
-        legacy_result.get("error").is_none() && legacy_result["result"]["isError"] != true,
-        "legacy alias failed: {legacy_result}"
-    );
-    assert!(
-        legacy_result["result"]["content"][0]["text"]
-            .as_str()
-            .is_some_and(|text| text.contains("legacy-ok"))
+        legacy_result.get("error").is_some() || legacy_result["result"]["isError"] == true,
+        "legacy alias should be rejected: {legacy_result}"
     );
     drop(legacy_guard);
 

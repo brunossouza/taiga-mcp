@@ -17,11 +17,6 @@ use crate::tools::CORE_TOOLS;
 
 pub use policy::Policy;
 
-/// Resolves a legacy prefixed tool name to its canonical name.
-pub(crate) fn canonical_tool_name(name: &str) -> &str {
-    name.strip_prefix("taiga_").unwrap_or(name)
-}
-
 /// The MCP server: owns the Taiga client plus runtime policy.
 #[derive(Clone)]
 pub struct TaigaServer {
@@ -32,6 +27,7 @@ pub struct TaigaServer {
 
 impl TaigaServer {
     pub fn new(config: Config) -> Result<Self, TaigaError> {
+        config.validate_disabled_tools()?;
         let client = TaigaClient::new(&config)?;
         let policy = Policy::from_config(&config);
         Ok(Self {
@@ -90,7 +86,7 @@ impl TaigaServer {
         }
 
         for name in &self.config.disabled_tools {
-            router.disable_route(canonical_tool_name(name).to_owned());
+            router.disable_route(name.to_owned());
         }
 
         router
@@ -116,11 +112,9 @@ impl TaigaServer {
 impl rmcp::ServerHandler for TaigaServer {
     async fn call_tool(
         &self,
-        mut request: rmcp::model::CallToolRequestParams,
+        request: rmcp::model::CallToolRequestParams,
         context: rmcp::service::RequestContext<rmcp::RoleServer>,
     ) -> Result<rmcp::model::CallToolResponse, rmcp::ErrorData> {
-        request.name =
-            std::borrow::Cow::Owned(canonical_tool_name(request.name.as_ref()).to_owned());
         let tool_call_context =
             rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
         self.tool_router().call(tool_call_context).await

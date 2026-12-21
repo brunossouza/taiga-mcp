@@ -15,6 +15,13 @@ Subcomandos:
 
 Sem subcomando, pergunte qual fluxo o usuário quer.
 
+## Regras prioritárias
+
+1. **Em modo de planejamento, nunca escreva no Taiga**, mesmo que o usuário peça ou confirme a escrita. São permitidas apenas consultas, análise e prévia. Não crie nem atualize US, tasks, atributos, comentários, vínculos, tags ou qualquer outro dado. Informe que a execução depende de sair do modo de planejamento; depois da troca, atualize os dados e obtenha confirmação explícita da prévia antes de gravar.
+2. Fora do modo de planejamento, toda escrita exige prévia e confirmação explícita, inclusive criação de tasks, comentários, associação de épico, campos personalizados e alterações de responsável ou status. Uma confirmação não autoriza mudanças diferentes das apresentadas.
+3. Em `criar`, `puxar` e `concluir`, consulte e trate todos os Custom Fields da US e das tasks envolvidas conforme §3.1. Ao concluir, nenhum campo aplicável pode permanecer sem valor verificável.
+4. Ao puxar, se o pedido não indicar outro responsável, atribua a US ao usuário autenticado, mesmo que já tenha outro responsável. Ao puxar ou concluir, crie as tasks necessárias que ainda não existam, atribuídas ao responsável resultante da US. Ao concluir, todas as tasks da US devem ficar em um status fechado.
+
 ## 1. Resolver o projeto e os dados atuais
 
 ### 1.1 Vários projetos no workspace
@@ -72,57 +79,74 @@ Quando uma user story pedir uma descrição estruturada, use linguagem de negóc
 
 Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha tasks objetivas e diretamente ligadas à user story. Em demanda multi-projeto, adapte a descrição e os critérios de aceite ao escopo de cada projeto, mantendo o contexto comum e sem copiar tasks de um projeto para outro.
 
+### 3.1 Custom Fields e métricas
+
+- Em cada fluxo, liste todas as definições de Custom Fields da US e das tasks do projeto. Para cada item existente envolvido, leia também seus valores com `custom_attributes_values_get`. Para itens ainda não criados, prepare os valores a partir das definições antes da criação.
+- Preencha todos os campos aplicáveis que estejam vazios, respeitando tipo e opções, com informações fornecidas pelo usuário ou comprovadas pelo contexto e pelo trabalho. Preserve valores existentes, inclusive `0` e `false`, salvo correção justificada e confirmada. Se não souber se um campo é aplicável, pergunte; não o descarte silenciosamente.
+- Na criação ou ao puxar, se um valor ainda não puder ser conhecido, informe-o na prévia como pendente e tente obtê-lo do usuário; não invente dados. A pendência pode ser adiada até a conclusão. Ao concluir, peça todos os valores aplicáveis ainda desconhecidos e interrompa a conclusão até obtê-los; não declare o fluxo concluído com campos pendentes.
+- Inclua na prévia os campos e valores a gravar, os existentes preservados e as pendências. Depois da confirmação e fora do modo de planejamento, grave os valores confirmados de cada item, inclusive recém-criado: leia `custom_attributes_values_get` imediatamente antes de `custom_attributes_values_update`, use a versão retornada e mescle os valores existentes com as alterações confirmadas, usando IDs dos atributos como chaves string. Campos personalizados são atualizados separadamente da criação da US ou task.
+- Quando houver solicitação ou campo para **total de linhas alteradas**, calcule `linhas adicionadas + linhas removidas`, não a diferença líquida. Determine e informe a fonte e o escopo da comparação por repositório e intervalo; inclua mudanças ainda não commitadas apenas se pertencerem ao escopo, sem contar alterações duas vezes. Para arquivos binários, dados indisponíveis ou escopo ambíguo, informe a limitação e peça orientação em vez de presumir zero ou inventar um total. Mostre os valores individuais e a soma na prévia.
+
+### 3.2 Tasks e responsável
+
+- Em `puxar` e `concluir`, liste todas as tasks da US, inclusive fechadas, seguindo a paginação. Compare-as com o plano, os critérios de aceite e, na conclusão, o trabalho comprovadamente realizado; proponha as tasks necessárias ainda não representadas. Não crie duplicatas: se a equivalência for incerta, pergunte. Não invente trabalho nem crie task artificial apenas para cumprir uma contagem.
+- As novas tasks ficam vinculadas à US e atribuídas ao `assigned_to` resultante da US. Se não houver responsável ao concluir, peça ao usuário que o indique antes de criar tasks; não presuma outro responsável. Preserve os responsáveis das tasks existentes, salvo pedido explícito de alteração.
+- Inclua na prévia cada task a criar, seu responsável, status e Custom Fields; indique também as tasks existentes que serão alteradas. Siga a confirmação e as regras de preenchimento e versão das demais operações.
+
 ## 4. Fluxo `criar`
 
 1. Leia o plano do argumento, arquivo indicado ou conversa atual.
 2. Identifique os projetos relacionados à demanda (§1.1), o usuário autenticado e, para cada projeto, se aplicável, a sprint e um épico aberto relacionado (`epics_list(project=<project_id>)`). Só associe um épico após o usuário confirmar.
 3. Para cada projeto relacionado, consulte os statuses e prepare uma user story própria em estado inicial adequado, com descrição adaptada ao escopo daquele projeto e tasks específicas dele. Não presuma que um status chamado `New` ou um ID específico exista.
-4. Mostre a prévia consolidada, agrupada por projeto, incluindo o mapeamento pasta local → projeto Taiga e a relação entre as US que serão criadas. Para cada projeto, exiba projeto, título, descrição, sprint, tags, épico candidato, responsável, status e tasks.
-5. Peça uma única confirmação explícita consolidada antes de gravar qualquer dado. Se o usuário confirmar apenas parte dos projetos, crie somente essa parte e não grave os demais.
-6. Depois do OK, crie as user stories e todas as tasks mostradas na prévia, projeto por projeto; não encerre o fluxo após criar apenas as user stories. Para cada projeto:
+4. Consulte e prepare os Custom Fields da US e das tasks (§3.1). Mostre a prévia consolidada, agrupada por projeto, incluindo o mapeamento pasta local → projeto Taiga e a relação entre as US que serão criadas. Para cada projeto, exiba projeto, título, descrição, sprint, tags, épico candidato, responsável, status, tasks, campos e pendências.
+5. Fora do modo de planejamento, peça uma única confirmação explícita consolidada antes de gravar qualquer dado. Se o usuário confirmar apenas parte dos projetos, crie somente essa parte e não grave os demais.
+6. Depois do OK e fora do modo de planejamento, crie as user stories e todas as tasks mostradas na prévia, projeto por projeto; não encerre o fluxo após criar apenas as user stories. Para cada projeto:
    - crie a user story com `userstories_create` (project, subject e os campos escolhidos, como description, status, milestone, assigned_to e tags);
    - associe o épico confirmado com `epics_related_userstories_add`;
    - crie cada task da prévia com `tasks_create` (project, subject, user_story=<id da user story criada> e os campos escolhidos, como milestone, status e assigned_to);
+   - preencha os Custom Fields confirmados da US e de cada task criada conforme §3.1;
    - se a criação da user story de um projeto falhar, não tente criar as tasks desse projeto e continue os demais projetos. Informe quais itens foram criados e quais falharam; não repita criações bem-sucedidas.
 7. Informe refs e links devolvidos, agrupados por projeto, e qualquer falha parcial. Não repita uma criação bem-sucedida só porque uma etapa posterior falhou.
 
 ## 5. Fluxo `puxar <#ref>`
 
 1. Resolva o projeto antes de usar a referência; em workspace com vários projetos, refs podem colidir entre projetos, então exija projeto explícito ou pergunte qual projeto usar antes de ler ou alterar. Converta `#ref` para o número esperado pela tool.
-2. Leia a user story com `userstories_get_by_ref(project=<project_id>, ref=<ref>)` e as tasks com `tasks_list(project=<project_id>, user_story=<user_story_id>)`.
+2. Leia a user story com `userstories_get_by_ref(project=<project_id>, ref=<ref>)` e todas as tasks com `tasks_list(project=<project_id>, user_story=<user_story_id>)`.
 3. Se precisar dos comentários/histórico, use `history_get(entity="userstory", id=<user_story_id>)`.
 4. Resuma objetivo, expectativa, critérios de aceite, tasks e seus statuses, épico e responsável.
-5. Consulte os statuses de user story/task do projeto. Mostre uma prévia das mudanças para iniciar (por exemplo, status equivalente a “In progress”) e atribua ao usuário autenticado apenas os itens sem responsável, se isso fizer parte do pedido. Inclua mudanças necessárias de sprint/tags sem apagar valores existentes.
-6. Peça confirmação antes de atualizar. Depois do OK, atualize cada item necessário com `userstories_update` / `tasks_update`, sempre com ID e `version` atuais.
-7. Use os critérios de aceite como checklist de implementação. Entre em plan mode se a mudança de código não for trivial.
+5. Consulte os statuses de US e task. Resolva o responsável indicado no pedido ou, na ausência dele, use `users_me` e proponha atribuir a US ao usuário autenticado, mesmo se já houver outro responsável. Verifique a participação no projeto quando necessário; se a atribuição não for possível, informe o bloqueio e pergunte. Preserve responsáveis das tasks existentes, salvo pedido explícito.
+6. Identifique as tasks faltantes conforme §3.2 e consulte os Custom Fields conforme §3.1. Mostre a prévia de responsável, status para iniciar, tasks a criar/alterar, campos e pendências. Inclua mudanças necessárias de sprint/tags sem apagar valores existentes.
+7. Use os critérios de aceite como checklist de implementação. Se a mudança de código não for trivial, planeje antes de qualquer escrita no Taiga; enquanto estiver em modo de planejamento, siga as regras prioritárias e não grave nada.
+8. Fora do modo de planejamento e após confirmação da prévia, atualize a US e as tasks existentes necessárias com `userstories_update` / `tasks_update`, crie as tasks faltantes confirmadas com `tasks_create` e preencha os Custom Fields confirmados conforme §3.1. Use IDs e versões atuais. Informe itens criados, atualizados, pendências e falhas parciais; não repita criações bem-sucedidas.
 
 ## 6. Fluxo `concluir <#ref>`
 
-1. Leia a user story e suas tasks usando as tools de consulta do fluxo `puxar`.
-2. Levante apenas o que foi realmente feito: arquivos/componentes alterados, testes executados e resultados. Não declare testes não executados nem invente informações de merge/commit.
-3. Determine, pelas taxonomias do projeto, um status adequado para handoff a teste/revisão. Se não houver um status inequívoco ou se o pedido implicar fechar definitivamente o item, confirme a escolha com o usuário; não escolha um status terminal por suposição.
-4. Prepare uma prévia que identifique:
-   - o status proposto para a user story e cada task em aberto;
-   - tags que serão adicionadas, preservando as existentes;
-   - pontos, se aplicáveis: consulte as opções com `statuses_list(resource="points", project=<project_id>)` e papéis com `roles_list(project=<project_id>)`; sugira valores compatíveis com esses resultados e com o escopo real, sem IDs fixos;
+1. Leia a US e todas as suas tasks usando as tools de consulta do fluxo `puxar`. Levante apenas o que foi realmente feito: arquivos/componentes alterados, testes executados e resultados. Não declare testes não executados nem invente informações de merge/commit.
+2. Identifique tasks faltantes e seu responsável conforme §3.2. Consulte os statuses de task do projeto e selecione um status com `is_closed=true`: prefira o status fechado inequivocamente correspondente a “Closed”; se não houver opção inequívoca, pergunte. Todas as tasks existentes ainda abertas e as novas deverão ficar fechadas, inclusive as atribuídas a outras pessoas; preserve os respectivos responsáveis. Mantenha tasks já fechadas em seu status, salvo pedido diferente.
+3. Determine separadamente o status da US pelas taxonomias do projeto: para handoff, proponha o status adequado a teste/revisão. Se não houver escolha inequívoca ou o pedido implicar fechar definitivamente a US, confirme a escolha com o usuário; fechar as tasks não implica fechar a US automaticamente.
+4. Consulte e prepare todos os Custom Fields da US e das tasks existentes e novas conforme §3.1. Solicite os valores aplicáveis não comprovados antes de concluir. Se houver impedimento para fechar uma task ou preencher campos, informe-o e não declare a conclusão como bem-sucedida.
+5. Prepare uma prévia que identifique:
+   - status proposto para a US e status fechado de cada task aberta ou a criar; tasks já fechadas que permanecerão como estão;
+   - tasks faltantes, vínculo com a US e responsável de cada uma; tags adicionadas, preservando as existentes;
+   - pontos, se aplicáveis: consulte `statuses_list(resource="points", project=<project_id>)` e `roles_list(project=<project_id>)`; sugira valores compatíveis com os resultados e o escopo real, sem IDs fixos;
    - comentário com resumo, critérios atendidos, mudanças, como testar e pendências;
-   - Custom Fields: consulte as definições com `custom_attributes_list(entity="userstory"|"task", project=<project_id>)` e os valores atuais com `custom_attributes_values_get(entity="userstory"|"task", id=<id>)` para a user story e cada task em conclusão. Considere o tipo, as opções disponíveis e o valor atual de cada campo. Proponha preenchimento quando o valor puder ser deduzido do trabalho realmente realizado; preserve valores existentes sem motivo comprovado para alterá-los. Não invente dados de Git, linhas de código, horas ou qualquer outro valor. Se um campo aplicável não puder ser preenchido com segurança, pergunte o valor ao usuário antes de preparar a atualização.
-5. Peça confirmação explícita para todas as alterações antes de gravar, inclusive status, pontos, tags, comentário e atributos.
-6. Depois do OK, atualize com tools e dados atuais:
-   - `userstories_update` com o ID, `version` atual e o mapa completo de `points`/lista completa de `tags` sempre que esses campos forem alterados;
-   - `tasks_update` para cada task que realmente deve mudar, cada uma com seu ID e `version` atual;
-   - `history_comment_create(entity="userstory", id=<id>, comment=<texto>, version=<version_atual>)`;
-   - para cada user story ou task com Custom Fields confirmados para alteração, releia os valores imediatamente antes de gravar com `custom_attributes_values_get(entity="userstory"|"task", id=<id>)` e atualize com `custom_attributes_values_update`, usando o `version` atual retornado e `attributes_values` com os IDs dos atributos como chaves string. Preserve os demais valores existentes e aplique apenas as alterações confirmadas.
-7. Se houver conflito de versão, releia o item, reaplique apenas as alterações confirmadas e peça nova confirmação se a prévia mudar.
+   - Custom Fields, valores preservados e valores propostos para cada item, além da fonte e cálculo de linhas alteradas quando aplicável.
+6. Fora do modo de planejamento, peça confirmação explícita para todas as alterações antes de gravar. Depois do OK:
+   - crie as tasks faltantes confirmadas com `tasks_create`, vinculadas à US e atribuídas ao seu responsável;
+   - preencha os Custom Fields confirmados da US e de cada task existente ou criada conforme §3.1;
+   - feche todas as tasks que ainda não estejam fechadas com `tasks_update`, usando ID e `version` atuais. Reconsulte as tasks para verificar que todas ficaram fechadas;
+   - somente após verificar os campos aplicáveis e o fechamento das tasks, atualize a US com `userstories_update`, usando ID e `version` atual e o mapa completo de `points`/lista completa de `tags` quando alterados;
+   - releia a versão atual da US após a atualização e registre o comentário confirmado com `history_comment_create(entity="userstory", id=<id>, comment=<texto>, version=<version_atual>)`.
+7. Se qualquer etapa falhar, informe os itens concluídos e os pendentes, sem declarar sucesso integral nem repetir criações bem-sucedidas. Em conflito de versão, releia o item, reaplique apenas alterações confirmadas e peça nova confirmação se a prévia mudar. Se surgirem novas tasks ou campos não previstos, refaça a prévia antes de alterá-los.
 
 ## 7. Regras gerais
 
-- Nenhuma escrita no Taiga sem prévia e confirmação explícita, inclusive comentários, associação de épico e alterações de status.
-- Use os nomes exatos das tools MCP `*` e os schemas anunciados pelo servidor. Statuses e atributos são APIs unificadas: use `statuses_*` com `resource` e `custom_attributes_*` com `entity`; histórico/comentários usam `history_*`.
+- Nenhuma escrita no Taiga em modo de planejamento; fora dele, nenhuma escrita sem prévia e confirmação explícita.
+- Use os nomes exatos das tools MCP e os schemas anunciados pelo servidor. Statuses e atributos são APIs unificadas: use `statuses_*` com `resource` e `custom_attributes_*` com `entity`; histórico/comentários usam `history_*`.
 - Updates exigem o `version` atual. Releia imediatamente antes de atualizar; não reutilize versões antigas nem invente valores de status, papel, ponto ou atributo.
 - Custom Fields podem existir em user stories e tasks; consulte a entidade correta e respeite tipos, opções e valores já definidos. Não grave valor inferido sem mostrá-lo na prévia e obter confirmação.
 - Em criações multi-projeto, use uma única prévia consolidada e uma única confirmação explícita cobrindo todas as US; não reutilize IDs, statuses, tags, sprints, épicos ou campos personalizados de um projeto em outro.
-- Preserve campos existentes que não foram pedidos para alteração. Nunca inclua dados pessoais desnecessários, tokens ou segredos em descrições e comentários.
+- Preserve campos existentes que não precisem mudar pelas regras desta skill nem tenham sido pedidos para alteração. Nunca inclua dados pessoais desnecessários, tokens ou segredos em descrições e comentários.
 - Não crie comentários cruzados automaticamente entre as US relacionadas de projetos diferentes, a menos que o usuário peça.
 
 ### Contratos das tools e erros comuns
@@ -132,4 +156,16 @@ Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha ta
 - **Referências:** prefira `userstories_get_by_ref`, `tasks_get_by_ref`, `issues_get_by_ref` e `epics_get_by_ref` com `project=<id>` e `ref=<ref>` em vez de resolver + get.
 - **`resolver_*`:** retornam um objeto (`project` + campo da entidade, ex.: `us`), não o id solto; use o campo correspondente como `id`.
 - **Refs por entidade:** refs de task não são refs de user story. Use `resolver_task` ou `tasks_get_by_ref` para tasks; `resolver_userstory` retorna 404 para refs de task.
-- **Busca:** `search` recebe `{project: <id>, text: "<termo>"}`; não existe parâmetro `query`.
+- **Busca:** consulte o schema atual de `search` antes de usá-la; não presuma parâmetros.
+
+### Cenários de verificação
+
+Antes de executar ou revisar o fluxo, confira estes comportamentos:
+
+- **Planejamento:** mesmo com um pedido explícito e uma confirmação, nenhuma tool de escrita é chamada; ao sair do modo, os dados são relidos e a prévia é confirmada.
+- **Atribuição:** ao puxar uma US atribuída a outra pessoa, sem responsável indicado no pedido, a prévia propõe o usuário autenticado; novas tasks ficam atribuídas a ele. Tasks existentes mantêm seus responsáveis.
+- **Tasks existentes:** tasks equivalentes, inclusive fechadas, não são recriadas. Tasks realmente faltantes são incluídas na prévia de `puxar` ou `concluir`.
+- **Conclusão:** todas as tasks abertas, inclusive de outras pessoas e as recém-criadas, ficam em status fechado; uma falha ou novo item inesperado impede declarar sucesso integral. O status da US é decidido separadamente.
+- **Campos:** definições e valores de US e tasks são consultados em cada fluxo; `0` e `false` são preservados. Valor desconhecido pode ficar pendente em `criar` ou `puxar`, mas bloqueia `concluir` até ser informado.
+- **Linhas:** para 120 adicionadas e 35 removidas, o total é 155; escopo incerto ou contagem indisponível não resulta em número inventado.
+- **Falha parcial:** depois de uma criação bem-sucedida, falhas posteriores não provocam recriação do mesmo item; informe claramente o que falta fazer.
