@@ -68,13 +68,25 @@ fn listed_tool_names_have_no_legacy_prefix() {
 fn disabled_tools_are_not_listed() {
     let server = TaigaServer::new(config(&[(
         "TAIGA_DISABLED_TOOLS",
-        "taiga_projects_delete,issues_delete",
+        "projects_delete,issues_delete",
     )]))
     .unwrap();
     let names = tool_names(&server);
     assert!(!names.iter().any(|name| name == "projects_delete"));
     assert!(!names.iter().any(|name| name == "issues_delete"));
     assert_eq!(names.len(), CORE_TOOLS.len() + EXTRA_TOOLS.len() - 2);
+}
+
+#[test]
+fn server_rejects_programmatically_configured_legacy_disabled_tools() {
+    let mut config = config(&[]);
+    config.disabled_tools.push("taiga_projects_delete".into());
+    let error = match TaigaServer::new(config) {
+        Ok(_) => panic!("legacy disabled tool name must be rejected"),
+        Err(error) => error.to_string(),
+    };
+    assert!(error.contains("TAIGA_DISABLED_TOOLS"));
+    assert!(error.contains("use 'projects_delete'"));
 }
 
 #[test]

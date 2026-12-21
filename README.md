@@ -22,8 +22,8 @@ com paridade de nomes de tools no conjunto principal.
   (veja [docs/STABILITY.md](docs/STABILITY.md)).
 - Os 69 tools de paridade principal mantêm a mesma cobertura do servidor de referência,
   com nomes canônicos sem o prefixo `taiga_`.
-- Os nomes antigos com prefixo `taiga_` continuam aceitos temporariamente em chamadas,
-  mas não aparecem em `tools/list`; migre para os nomes sem prefixo.
+- Chamadas e `TAIGA_DISABLED_TOOLS` aceitam somente nomes de tools sem o prefixo
+  `taiga_`; atualize configurações e clientes que usem nomes antigos.
 - Statuses e custom attributes são consolidados em tools genéricas com enum
   (`statuses_*` e `custom_attributes_*`) em vez de dezenas de tools
   quase idênticas; taxonomias incluem `epic_status` (`/epic-statuses`).
@@ -114,8 +114,13 @@ Opcionais:
 | `TAIGA_TOOLSET` | `full` | `core` (69) ou `full` |
 | `TAIGA_READ_ONLY` | `false` | Bloqueia qualquer escrita |
 | `TAIGA_ENABLE_DESTRUCTIVE` | `false` | Habilita deletes |
-| `TAIGA_DISABLED_TOOLS` | — | Lista separada por vírgula |
+| `TAIGA_DISABLED_TOOLS` | — | Nomes canônicos de tools separados por vírgula, sem `taiga_` |
 | `TAIGA_LOG_LEVEL` | `info` | Filtro de log (stderr) |
+
+Por exemplo, use `TAIGA_DISABLED_TOOLS=projects_delete,issues_delete` para
+desabilitar essas duas tools. Nomes legados como `taiga_projects_delete` são
+rejeitados na inicialização, em vez de serem ignorados silenciosamente. Nas
+chamadas MCP, use `projects_list` em vez de `taiga_projects_list`.
 
 ## Uso com clientes MCP
 

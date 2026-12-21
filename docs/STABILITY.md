@@ -30,9 +30,13 @@ declaradas idempotentes sem garantia sobre os efeitos da API e seus eventos.
 As políticas `TAIGA_READ_ONLY` e `TAIGA_ENABLE_DESTRUCTIVE` continuam independentes
 dos hints.
 
-Os nomes legados com prefixo `taiga_` continuam aceitos temporariamente em
-`tools/call`, mas não são anunciados em `tools/list` e não fazem parte do catálogo
-canônico. Clientes devem migrar para os nomes sem prefixo.
+Os nomes legados com prefixo `taiga_` não são aceitos em `tools/call` nem em
+`TAIGA_DISABLED_TOOLS`. Uma configuração com nomes legados é rejeitada na
+inicialização; clientes e configurações devem usar os nomes canônicos sem prefixo.
+Por exemplo, use `projects_list` em chamadas MCP e `projects_delete` em
+`TAIGA_DISABLED_TOOLS`, em vez de `taiga_projects_list` e
+`taiga_projects_delete`. Essa remoção é incompatível e está registrada como
+mudança não lançada no changelog.
 
 ## Como as mudanças são classificadas
 

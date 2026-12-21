@@ -166,7 +166,7 @@ impl Config {
         let max_retries = num(map, "TAIGA_MAX_RETRIES")?.unwrap_or(2).min(10);
         let concurrency = num(map, "TAIGA_CONCURRENCY")?.unwrap_or(8).clamp(1, 64);
 
-        Ok(Self {
+        let config = Self {
             base_url,
             auth,
             language: var(map, "TAIGA_LANGUAGE").map(ToString::to_string),
@@ -198,7 +198,20 @@ impl Config {
                         .collect()
                 })
                 .unwrap_or_default(),
-        })
+        };
+        config.validate_disabled_tools()?;
+        Ok(config)
+    }
+
+    pub(crate) fn validate_disabled_tools(&self) -> Result<(), TaigaError> {
+        for name in &self.disabled_tools {
+            if let Some(canonical) = name.strip_prefix("taiga_") {
+                return Err(TaigaError::Config(format!(
+                    "TAIGA_DISABLED_TOOLS does not accept the legacy name '{name}'; use '{canonical}'"
+                )));
+            }
+        }
+        Ok(())
     }
 
     /// Whether the given environment enables destructive operations.
@@ -331,6 +344,19 @@ mod tests {
         assert_eq!(cfg.toolset, Toolset::Core);
         assert!(cfg.read_only);
         assert_eq!(cfg.disabled_tools, vec!["a".to_string(), "b".to_string()]);
+    }
+
+    #[test]
+    fn rejects_legacy_disabled_tool_names() {
+        let mut map = base();
+        map.insert(
+            "TAIGA_DISABLED_TOOLS".into(),
+            "issues_delete, taiga_projects_delete".into(),
+        );
+        let error = Config::from_map(&map).unwrap_err().to_string();
+        assert!(error.contains("TAIGA_DISABLED_TOOLS"));
+        assert!(error.contains("taiga_projects_delete"));
+        assert!(error.contains("use 'projects_delete'"));
     }
 
     #[test]
