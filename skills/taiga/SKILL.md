@@ -26,9 +26,9 @@ Sem subcomando, pergunte qual fluxo o usuário quer.
 
 ### 1.1 Vários projetos no workspace
 
-Quando a pasta de trabalho contiver mais de um projeto local (por exemplo, backend, frontend e projetos satélites):
+Quando a pasta de trabalho contiver mais de um projeto local (repositórios distintos, serviços e projetos satélites):
 
-1. Descubra os projetos Taiga candidatos com `projects_list` (use `all=true` quando precisar de todos) e relacione as pastas locais aos projetos Taiga por nome/slug. Se o vínculo não for inequívoco ou não houver correspondência, pergunte ao usuário; não presuma o mapeamento pelo nome da pasta nem presuma slugs/IDs. Informe um projeto local sem projeto Taiga correspondente em vez de descartá-lo silenciosamente.
+1. Descubra os projetos Taiga candidatos com `projects_list` (use `all=true` quando precisar de todos) e relacione as pastas locais aos projetos Taiga por nome/slug. Identifique também o nome do repositório de cada projeto local (pelo repositório Git/remoto) para uso nas descrições (§3). Se o vínculo não for inequívoco ou não houver correspondência, pergunte ao usuário; não presuma o mapeamento pelo nome da pasta nem presuma slugs/IDs. Informe um projeto local sem projeto Taiga correspondente em vez de descartá-lo silenciosamente.
 2. Selecione apenas os projetos relacionados à demanda, com base no escopo do pedido ou em evidências do plano (pastas, serviços, componentes, APIs). Se não estiver claro quais projetos são afetados, pergunte antes de montar a prévia.
 3. Se o usuário indicar um único projeto explicitamente, limite a criação a ele, salvo se o pedido disser que a demanda abrange os projetos relacionados.
 4. Trate cada projeto de forma independente: resolva `id`, `slug`, statuses, pontos, papéis, tags, sprints, épicos, campos personalizados e convenções de título segundo as taxonomias e o contexto daquele projeto. Nunca reutilize IDs ou valores vistos em outro projeto.
@@ -79,6 +79,8 @@ Quando uma user story pedir uma descrição estruturada, use linguagem de negóc
 
 Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha tasks objetivas e diretamente ligadas à user story. Em demanda multi-projeto, adapte a descrição e os critérios de aceite ao escopo de cada projeto, mantendo o contexto comum e sem copiar tasks de um projeto para outro.
 
+Ao redigir descrições de user stories e tasks, identifique a aplicação pelo **nome do repositório** e não pelo caminho ou nome da pasta local. Sempre que a descrição referenciar a aplicação ou um componente alterado, referencie o repositório da aplicação correspondente. Obtenha o nome do repositório pelo repositório Git/remoto ou por evidência inequívoca do workspace; se não for possível determiná-lo com segurança, pergunte ao usuário antes de montar a prévia. O mapeamento entre pastas locais e projetos Taiga (§1.1) serve apenas para resolver o projeto e não deve ser reproduzido nas descrições.
+
 ### 3.1 Custom Fields e métricas
 
 - Em cada fluxo, liste todas as definições de Custom Fields da US e das tasks do projeto. Para cada item existente envolvido, leia também seus valores com `custom_attributes_values_get`. Para itens ainda não criados, prepare os valores a partir das definições antes da criação.
@@ -97,7 +99,7 @@ Inclua seções adicionais apenas quando houver conteúdo no pedido. Mantenha ta
 
 1. Leia o plano do argumento, arquivo indicado ou conversa atual.
 2. Identifique os projetos relacionados à demanda (§1.1), o usuário autenticado e, para cada projeto, se aplicável, a sprint e um épico aberto relacionado (`epics_list(project=<project_id>)`). Só associe um épico após o usuário confirmar.
-3. Para cada projeto relacionado, consulte os statuses e prepare uma user story própria em estado inicial adequado, com descrição adaptada ao escopo daquele projeto e tasks específicas dele. Não presuma que um status chamado `New` ou um ID específico exista.
+3. Para cada projeto relacionado, consulte os statuses e prepare uma user story própria em estado inicial adequado, com descrição adaptada ao escopo daquele projeto — referenciando o repositório da aplicação conforme §3 — e tasks específicas dele. Não presuma que um status chamado `New` ou um ID específico exista.
 4. Consulte e prepare os Custom Fields da US e das tasks (§3.1). Mostre a prévia consolidada, agrupada por projeto, incluindo o mapeamento pasta local → projeto Taiga e a relação entre as US que serão criadas. Para cada projeto, exiba projeto, título, descrição, sprint, tags, épico candidato, responsável, status, tasks, campos e pendências.
 5. Fora do modo de planejamento, peça uma única confirmação explícita consolidada antes de gravar qualquer dado. Se o usuário confirmar apenas parte dos projetos, crie somente essa parte e não grave os demais.
 6. Depois do OK e fora do modo de planejamento, crie as user stories e todas as tasks mostradas na prévia, projeto por projeto; não encerre o fluxo após criar apenas as user stories. Para cada projeto:
@@ -167,5 +169,6 @@ Antes de executar ou revisar o fluxo, confira estes comportamentos:
 - **Tasks existentes:** tasks equivalentes, inclusive fechadas, não são recriadas. Tasks realmente faltantes são incluídas na prévia de `puxar` ou `concluir`.
 - **Conclusão:** todas as tasks abertas, inclusive de outras pessoas e as recém-criadas, ficam em status fechado; uma falha ou novo item inesperado impede declarar sucesso integral. O status da US é decidido separadamente.
 - **Campos:** definições e valores de US e tasks são consultados em cada fluxo; `0` e `false` são preservados. Valor desconhecido pode ficar pendente em `criar` ou `puxar`, mas bloqueia `concluir` até ser informado.
+- **Repositório nas descrições:** descrições de US e tasks referenciam o nome do repositório da aplicação, não o caminho ou nome da pasta local (por exemplo, `backend`); se o repositório não for inequívoco, a prévia pergunta antes de usar um nome.
 - **Linhas:** para 120 adicionadas e 35 removidas, o total é 155; escopo incerto ou contagem indisponível não resulta em número inventado.
 - **Falha parcial:** depois de uma criação bem-sucedida, falhas posteriores não provocam recriação do mesmo item; informe claramente o que falta fazer.
